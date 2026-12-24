@@ -1,7 +1,7 @@
-// AN ANIMATED GIF, WRITTEN BY HAND, because it is what a README plays without asking: GitHub
-// gives it a pause button and leaves it stopped for whoever turned movement off, and any place
-// the link is pasted into shows it. The alternatives were a program of 200 MB on the machine
-// of whoever changes a number, and one more on the runner that does it on Mondays.
+// AN ANIMATED GIF, WRITTEN BY HAND. It is the one moving picture that plays by itself in a
+// README and in whatever place somebody drops the file into. The alternative was a video
+// program on the machine of whoever changes a number, and on the runner that does it on
+// Mondays.
 //
 // Two halves: the 256 colors all the frames share, and the frames, each with only what
 // changed since the one before.

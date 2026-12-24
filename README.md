@@ -67,8 +67,8 @@ Click a number, or walk to it with the arrow keys and press Enter, and it prints
 - **the filing**: its number at the CVM, the version, the day it was received and the link to
   download it.
 
-A cell with no number has one too, and it is the most useful kind: it does the refused sum
-from the filed digits, strikes out what it would give, and says why.
+A cell with no number has one too. When the table refused a result, the receipt does that sum
+from the filed digits, strikes out what it gives, and says why.
 
 Where a ratio misleads is not optional. The schema in `conteudo/glossario.ts` asks for it, and
 for what the ratio does not say, and the build stops for an indicator that comes without them.
@@ -244,7 +244,7 @@ npm run dev                          # the site, at localhost:3000/assay/en/
 npm run verificar                    # the whole gate, the same one CI runs
 node ferramental/coletar.mjs         # collects from the CVM again: the data, the receipts and the numbers in this file
 node ferramental/diferenca.mjs       # what that collection changed, company by company
-node ferramental/vitrine.mjs         # takes the pictures above again, from the built page
+node ferramental/vitrine.mjs         # takes again the pictures above that are behind the data
 ```
 
 What the gate checks, and how the pictures are made, is in [CONTRIBUTING.md](CONTRIBUTING.md).
