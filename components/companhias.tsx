@@ -10,7 +10,7 @@ import {
   type Companhia,
   type Indicador,
 } from '@/conteudo/indicadores'
-import { avisosDe, filtrar, ordenar, outraJanela } from '@/lib/tabela'
+import { avisosDe, emReais, filtrar, ordenar, outraJanela } from '@/lib/tabela'
 
 /**
  * THE TABLE. It comes FIRST on the page, before the glossary and before any
@@ -38,11 +38,6 @@ const VEZES = new Intl.NumberFormat('pt-BR', {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 })
-const BILHOES = new Intl.NumberFormat('pt-BR', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-})
-
 const formatar = (valor: number, unidade: string) =>
   unidade === 'porcento' ? PORCENTO.format(valor) : VEZES.format(valor)
 
@@ -184,7 +179,7 @@ export function Companhias() {
                   <Avisos companhia={c} />
                 </td>
                 <td className="p-3 text-right font-mono text-xs whitespace-nowrap text-[var(--tinta-suave)]">
-                  {c.receita === null ? r.semValor : `${BILHOES.format(c.receita / 1e9)} bi`}
+                  {c.receita === null ? r.semValor : emReais(c.receita, glossario.grandezas)}
                 </td>
                 {glossario.lista.map((i) => (
                   <td key={i.chave} className="p-3 text-right font-mono text-xs whitespace-nowrap">

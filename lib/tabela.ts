@@ -6,6 +6,7 @@
 import type { Companhia, Indicador, Papel, glossario } from '@/conteudo/indicadores'
 
 type Avisos = (typeof glossario)['avisos']
+type Grandezas = (typeof glossario)['grandezas']
 
 /** By name or by code. A code that stopped trading is still how somebody looks a company up. */
 export function filtrar(companhias: Companhia[], busca: string): Companhia[] {
@@ -45,6 +46,27 @@ export function ordenar(companhias: Companhia[], coluna: string, desc: boolean):
     if (y === null) return -1
     return desc ? y - x : x - y
   })
+}
+
+const UMA_CASA = new Intl.NumberFormat('pt-BR', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+})
+const INTEIRO = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })
+
+/**
+ * An amount in the unit where it can be read. Everything in billions showed "0,0 bi"
+ * in 38 of the 336 rows, from R$ 49 million of revenue to none at all, and those two
+ * are not the same company.
+ */
+export function emReais(valor: number, g: Grandezas): string {
+  // Compared after the rounding: 999.7 million is "1,0 bi", and not "1.000 mi".
+  const aoMenos = (piso: number) => Math.abs(valor) >= piso * 0.9995
+  if (aoMenos(1e9)) return `${UMA_CASA.format(valor / 1e9)} ${g.bilhoes}`
+  if (aoMenos(1e7)) return `${INTEIRO.format(valor / 1e6)} ${g.milhoes}`
+  if (aoMenos(1e6)) return `${UMA_CASA.format(valor / 1e6)} ${g.milhoes}`
+  if (aoMenos(1e3)) return `${INTEIRO.format(valor / 1e3)} ${g.milhares}`
+  return INTEIRO.format(valor)
 }
 
 /** 2025-12-31 → 31/12/2025. By hand: `Date` would read it in UTC and lose a day. */

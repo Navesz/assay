@@ -15,6 +15,11 @@
     "contagemUma": "companhia",
     "semValor": "—"
   },
+  "grandezas": {
+    "bilhoes": "bi",
+    "milhoes": "mi",
+    "milhares": "mil"
+  },
   "procedencia": {
     "exercicio": "exercício",
     "exceto": "salvo quando a linha diz outro",

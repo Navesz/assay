@@ -40,6 +40,7 @@ const forma = objeto({
     contagemUma: linha,
     semValor: linha,
   }),
+  grandezas: objeto({ bilhoes: texto(1, 8), milhoes: texto(1, 8), milhares: texto(1, 8) }),
   // THE PROVENANCE LINE IS CONTENT, and it was written in the `.tsx` -- five
   // visible strings in a file whose own header states there are none. The claim
   // was the thing that was wrong, not the header: a label the reader sees is

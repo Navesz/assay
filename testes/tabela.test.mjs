@@ -10,12 +10,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (rel) => JSON.parse(readFileSync(join(RAIZ, rel), 'utf8'))
-const { avisosDe, filtrar, ordenar, outraJanela } = await import(
+const { avisosDe, emReais, filtrar, ordenar, outraJanela } = await import(
   pathToFileURL(join(RAIZ, 'lib', 'tabela.ts')).href
 )
 
 const { empresas, exercicio } = lerJson('conteudo/empresas.json')
-const { avisos } = lerJson('conteudo/indicadores.json')
+const { avisos, grandezas } = lerJson('conteudo/indicadores.json')
 
 /** A row like the others, for the test to change one thing in it. */
 const linha = (diferente = {}) => ({
@@ -93,6 +93,23 @@ test('a row says what makes it different, and a row like the others says nothing
     [{ registroCanceladoEm: '2026-09-01' }, 'registro na CVM cancelado em 01/09/2026'],
   ]) {
     assert.deepEqual(avisosDaLinha(diferente), [esperado])
+  }
+})
+
+test('small is not zero: the amount is in a unit where it can be read', () => {
+  for (const [valor, esperado] of [
+    [497_549_000_000, '497,5 bi'],
+    [999_700_000, '1,0 bi'],
+    [291_854_000, '292 mi'],
+    [1_134_000, '1,1 mi'],
+    [659_000, '659 mil'],
+    [-29_000, '-29 mil'],
+    [0, '0'],
+  ]) {
+    assert.equal(emReais(valor, grandezas), esperado)
+  }
+  for (const { nome, receita } of empresas) {
+    if (receita) assert.match(emReais(receita, grandezas), /[1-9]/, nome)
   }
 })
 
