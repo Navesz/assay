@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { abrirChrome, acharChrome, servir } from '../ferramental/chrome.mjs'
+import { abrirChrome, acharChrome, servir } from './chrome.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (...caminho) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', ...caminho), 'utf8'))

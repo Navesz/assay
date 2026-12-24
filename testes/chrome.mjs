@@ -1,7 +1,7 @@
 // A REAL BROWSER, with nothing installed for it: the Chrome that is on the machine, driven
 // over its own debugging protocol with the `WebSocket` that comes with Node. A library here
-// would bring a second browser of 150 MB to click on a link. `testes/navegador.mjs` uses the
-// page with it, and `vitrine.mjs` takes its picture.
+// would bring a second browser of 150 MB to click on a link. `navegador.mjs` uses the page with
+// it, and `ferramental/vitrine.mjs` takes its picture.
 //
 // Headless always: a window that opens by itself in the middle of somebody's work is a
 // test nobody runs twice.

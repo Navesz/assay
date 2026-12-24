@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 import { enderecoDoRecibo } from '../lib/recibo.ts'
-import { abrirChrome, acharChrome, servir } from './chrome.mjs'
+import { abrirChrome, acharChrome, servir } from '../testes/chrome.mjs'
 import { RAIZ, RETORNO, atrasados, figuras } from './figuras.mjs'
 import { escreverGif, indexar, paletaDe } from './gif.mjs'
 import { escreverPng, lerPng } from './png.mjs'
