@@ -450,6 +450,14 @@ test('an end of trading that the form itself contradicts does not end the code',
   assert.deepEqual(cia('RAÍZEN').fimIgnorado, [{ codigo: 'RAIZ4', em: '2021-09-10' }])
 })
 
+test('a code replaced by another before the fiscal year is not shown as current', () => {
+  // FIEI3 ended on 2020-03-03, with the listing open like RAIZ4's, and CRDE3 began on
+  // the next day.
+  assert.deepEqual(cia('FICA').tickers, ['CRDE3'])
+  assert.deepEqual(cia('FICA').fimIgnorado, [])
+  assert.deepEqual(cia('FICA').encerrados, [])
+})
+
 test('shares that left the exchange before the fiscal year are a reason to be out', () => {
   // Mendes Júnior also has the same codes open over the counter. What ended is the
   // trading on the exchange.

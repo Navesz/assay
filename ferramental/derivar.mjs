@@ -417,8 +417,7 @@ export function papeisDe(linhas, refer) {
   const inicio = umAnoAntes(refer)
   const vivos = []
   const encerrados = []
-  const fimIgnorado = []
-  let encerradaEm = null
+  const antigos = []
   for (const [codigo, todas] of grupos) {
     const naBolsa = todas.filter((l) => l.Mercado === 'Bolsa')
     const valido = CODIGO.test(codigo)
@@ -429,15 +428,20 @@ export function papeisDe(linhas, refer) {
 
     const fim = fimDe(daqui)
     if (!fim) vivos.push(papel)
-    else if (fim.em > inicio) encerrados.push({ ...papel, em: fim.em })
-    // An end of trading from before the fiscal year, with the listing still open:
-    // the form says both things. Raízen declares that RAIZ4 stopped 36 days after
-    // it began. The code stays, and the ignored date goes along with it.
-    else if (!fim.listagem) {
-      vivos.push(papel)
-      fimIgnorado.push({ ...papel, em: fim.em })
-    } else if (!encerradaEm || fim.em > encerradaEm) encerradaEm = fim.em
+    else (fim.em > inicio ? encerrados : antigos).push({ ...papel, ...fim })
   }
+
+  // A FORM THAT SAYS TWO THINGS. Raízen declares that RAIZ4, its only share, stopped
+  // trading in 2021, 36 days after it began, and that it is still listed. With no
+  // other code open there is nothing for the company to have changed to, so the code
+  // stays, and the date that was not used goes along with it. In FICA the day after
+  // the end of FIEI3 is the first day of CRDE3: that is a code that was replaced.
+  const fimIgnorado = vivos.length + encerrados.length ? [] : antigos.filter((p) => !p.listagem)
+  vivos.push(...fimIgnorado)
+  const ultimoFim = antigos
+    .map((p) => p.em)
+    .sort()
+    .at(-1)
 
   const emBolsa = vivos.length + encerrados.length > 0
   const comCodigo = [...vivos, ...encerrados].filter((p) => p.valido)
@@ -449,7 +453,7 @@ export function papeisDe(linhas, refer) {
   const mercados = new Set((vivos.length ? vivos : encerrados).map((p) => p.mercado))
   return {
     emBolsa,
-    encerradaEm: emBolsa ? null : encerradaEm,
+    encerradaEm: emBolsa ? null : (ultimoFim ?? null),
     tickers: vivos
       .filter((p) => p.valido)
       .map((p) => p.codigo)
