@@ -6,8 +6,10 @@
 //   node ferramental/vitrine.mjs --de-novo   takes them all, for when the page looks different
 //   node ferramental/vitrine.mjs --conferir  says which are behind, and exits 1 if any is
 //
-// They are of the page that was built, `out/`, in the Chrome that is on the machine: nothing
-// here is drawn again by hand to look like it. `--conferir` needs neither of the two.
+// The first two are of the page that was built, `out/`, in the Chrome that is on the machine:
+// nothing is drawn again by hand to look like it. The card is a layout of its own, in
+// `cartao.mjs`, put inside that page for its fonts and its colors. `--conferir` needs
+// neither the page nor the browser.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'

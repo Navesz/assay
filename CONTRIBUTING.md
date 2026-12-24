@@ -65,9 +65,10 @@ list of accessibility rules is not something to write by hand; it is never sent 
 
 ## The pictures
 
-The recording and the receipt in the README, and the card of a shared link, are photographs of
-the built page, taken by `ferramental/vitrine.mjs` in the same Chrome. Nothing is drawn again to
-look like it.
+The recording and the receipt in the README are photographs of the built page, taken by
+`ferramental/vitrine.mjs` in the same Chrome. The card of a shared link, one for each language,
+is laid out in `ferramental/cartao.mjs` and photographed the same way, in the fonts and the
+colors of the page.
 
 ```bash
 npm run build
