@@ -61,11 +61,8 @@ export function useTrocaDeOrdem(corpo: RefObject<HTMLTableSectionElement | null>
     const { linhas: agora, fundo } = aVista(corpo.current, painel)
     const mover = (linha: HTMLElement, de: number, ate: number, easing: string) =>
       linha.animate(
-        [de, ate].map((y) => ({
-          transform: `translateY(${y}px)`,
-          // They cross each other, and a row with no background is two names in one line.
-          backgroundColor: 'var(--fundo)',
-        })),
+        // Nothing but `transform`, which the browser moves without drawing the page again.
+        [de, ate].map((y) => ({ transform: `translateY(${y}px)` })),
         { duration: DURACAO, easing },
       )
     let chegando = 0

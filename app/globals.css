@@ -414,6 +414,11 @@ body {
   font-size: 0.8125rem;
   line-height: 1.3;
 }
+/* They cross each other on the way to a new order, and a row with no background would be
+   two names in one line. */
+.tabela tbody tr {
+  background: var(--fundo);
+}
 /* THE POSITION IN THE RANKING, counted by the stylesheet over the rows that are in it: a
    number written by the page would be 336 rows drawn again at every new order. Outside a
    ranking, and by name there is none, nobody gets one. */

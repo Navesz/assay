@@ -26,8 +26,13 @@ import { semMovimento, useTrocaDeOrdem } from '@/lib/use-troca-de-ordem'
 const RETORNO = 'retornoSobrePatrimonio'
 /** How many places of a ranking somebody reads before believing it. */
 const TOPO = 10
-/** From the switch to the new order: time for the strokes to go down the column. */
-const RISCAR = 680
+/**
+ * From the switch to the new order, in milliseconds. To the checked reading, time for the
+ * strokes to go down the column. To the naive one, only what the browser needs to paint the
+ * switch and the notice first: moving 336 rows took half a second on a processor four times
+ * slower than the one it was measured on, and a tap with no answer gets a second tap.
+ */
+const ESPERA: Record<Leitura, number> = { conferida: 680, ingenua: 30 }
 
 const RISCADOS = quantosRiscados(companhias)
 
@@ -187,30 +192,26 @@ export function Companhias({
     clearTimeout(espera.current)
     irAoTopo()
     setLeitura(para)
-    if (para === 'conferida') {
-      const reordenar = () => {
-        guardar()
-        setOrdem(para)
+    const reordenar = () => {
+      guardar()
+      setOrdem(para)
+      if (para === 'conferida') return
+      // By name or by revenue the two readings give the same order, and the switch would
+      // seem to do nothing. Whoever is already looking at a ratio keeps the one they chose.
+      const semRanking = coluna === 'empresa' || coluna === 'receita'
+      const [aColuna, aDescida] = semRanking ? [RETORNO, true] : [coluna, desc]
+      if (semRanking) {
+        setColuna(aColuna)
+        setDesc(aDescida)
+        setEscolhido(aColuna)
       }
-      if (semMovimento()) reordenar()
-      else espera.current = setTimeout(reordenar, RISCAR)
-      return
+      // With no receipt open, the one beside the table is of whoever is in first place. It
+      // is always the checked one: next to the naive ranking there is the reason it is wrong.
+      const [primeira] = ordenar(filtradas, aColuna, aDescida, para)
+      if (primeira) setExemplo({ companhia: primeira, coluna: aColuna })
     }
-    guardar()
-    setOrdem(para)
-    // By name or by revenue the two readings give the same order, and the switch would
-    // seem to do nothing. Whoever is already looking at a ratio keeps the one they chose.
-    const semRanking = coluna === 'empresa' || coluna === 'receita'
-    const [aColuna, aDescida] = semRanking ? [RETORNO, true] : [coluna, desc]
-    if (semRanking) {
-      setColuna(aColuna)
-      setDesc(aDescida)
-      setEscolhido(aColuna)
-    }
-    // With no receipt open, the one beside the table is of whoever is in first place. It is
-    // always the checked one: next to the naive ranking there is the reason it is wrong.
-    const [primeira] = ordenar(filtradas, aColuna, aDescida, para)
-    if (primeira) setExemplo({ companhia: primeira, coluna: aColuna })
+    if (semMovimento()) reordenar()
+    else espera.current = setTimeout(reordenar, ESPERA[para])
   }
 
   // ── the numbers, with the keyboard ───────────────────────────────────────

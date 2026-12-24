@@ -85,7 +85,7 @@
   "procedencia": {
     "fonteNome": "CVM, dados.cvm.gov.br",
     "exercicio": "fiscal year to",
-    "exceto": "unless the row says otherwise",
+    "exceto": "unless the row says so",
     "mudouEm": "last changed",
     "conferencia": {
       "texto": "checked every Monday",
