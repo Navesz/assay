@@ -30,8 +30,10 @@ const lerJson = (...caminho) => JSON.parse(ler('conteudo', ...caminho))
 /** Everything the pictures are made of, as it is in the repository. */
 export function acervo() {
   const site = lerJson('site.json')
+  const { empresas, exercicio } = lerJson('empresas.json')
   return {
-    empresas: lerJson('empresas.json').empresas,
+    empresas,
+    exercicio,
     recibos: lerJson('recibos.json').recibos,
     glossarios: { pt: lerJson('indicadores.json'), en: lerJson('en', 'indicadores.json') },
     sites: { pt: site, en: traduzir(site, lerJson('en', 'site.json'), 'en/site') },
@@ -43,8 +45,8 @@ export function acervo() {
 const LINGUA = 'en'
 
 /** The switch, in the two orders it goes between, with the number each row shows. */
-function daTroca({ empresas, glossarios, sites }) {
-  const { leitura, lista, semNumero, grandezas, rotulos } = glossarios[LINGUA]
+function daTroca({ empresas, exercicio, glossarios, sites }) {
+  const { leitura, lista, semNumero, grandezas, rotulos, ...t } = glossarios[LINGUA]
   const f = formatosDe(sites[LINGUA].meta.idioma, grandezas)
   const emOrdem = (qual) =>
     ordenar(empresas, RETORNO, true, qual)
@@ -58,17 +60,24 @@ function daTroca({ empresas, glossarios, sites }) {
     conferida: emOrdem('conferida'),
     riscados: quantosRiscados(empresas),
     companhias: empresas.length,
-    textos: [leitura, lista.map((i) => i.nome), semNumero.motivos, grandezas, rotulos],
+    // The row of who closes in another month says so, by comparison with this one.
+    exercicio,
+    textos: [
+      ...[leitura, lista.map((i) => i.nome), semNumero.motivos, grandezas, rotulos],
+      ...[t.avisos, t.mercados, t.foraDaOrdem.marca, t.ressalvas.marca],
+    ],
   }
 }
 
 /** The receipt of the first one to fall, which is what the switch makes one ask about. */
-function doRecibo({ empresas, recibos, glossarios }) {
-  const { recibo, lista, semNumero } = glossarios[LINGUA]
+function doRecibo({ empresas, recibos, glossarios, sites }) {
+  const { recibo, lista, semNumero, grandezas } = glossarios[LINGUA]
+  const f = formatosDe(sites[LINGUA].meta.idioma, grandezas)
   const [caida] = riscadosDoTopo(empresas, RETORNO, true, TOPO)
   const companhia = caida ?? ordenar(empresas, RETORNO, true)[0]
   return {
     companhia,
+    retorno: f.indicador(valorNaOrdem(companhia, RETORNO, 'ingenua'), 'porcento'),
     registro: recibos[companhia.cnpj],
     textos: [recibo, lista.find((i) => i.chave === RETORNO), semNumero.motivos],
   }

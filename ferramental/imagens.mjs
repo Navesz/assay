@@ -219,4 +219,5 @@ function main() {
   }
 }
 
-main()
+// Only when called by name: whoever imports the drawing does not want the files rewritten.
+if (process.argv[1] === fileURLToPath(import.meta.url)) main()

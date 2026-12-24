@@ -238,7 +238,7 @@ function metade({ largura, altura, cores }) {
 
 /** The receipt, whole, from the slot it hangs from to where it was torn. */
 async function retratarRecibo(aba, { diz }) {
-  const { nome, clip } = await aba.esperar(() => {
+  const { nome, total, clip } = await aba.esperar(() => {
     const papel = document.querySelector('aside .papel')
     if (!papel?.querySelector('ol li') || papel.closest('.impressora')?.getAnimations().length)
       return null
@@ -246,6 +246,7 @@ async function retratarRecibo(aba, { diz }) {
     const margem = 24
     return {
       nome: papel.querySelector('header p').textContent,
+      total: papel.querySelector('.papel-total').textContent,
       clip: {
         x: left - margem,
         y: top,
@@ -255,7 +256,9 @@ async function retratarRecibo(aba, { diz }) {
       },
     }
   })
-  if (nome !== diz.companhia.nome) throw new Error(`o recibo aberto é de ${nome}`)
+  if (nome !== diz.companhia.nome || !total.includes(diz.retorno)) {
+    throw new Error(`o recibo de out/ não é o dos dados de hoje: npm run build\n${nome}, ${total}`)
+  }
   return parada(await fotografar(aba, clip))
 }
 

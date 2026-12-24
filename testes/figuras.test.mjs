@@ -52,6 +52,13 @@ test('a company no picture shows does not ask for any to be taken again', () => 
   )
 })
 
+test('another word next to a number is another recording, and nothing else', () => {
+  const de = acervo()
+  de.glossarios.en.avisos.individual = 'of the parent alone'
+  const mudaram = figuras(de).filter((f, i) => f.lacre !== HOJE[i].lacre)
+  assert.deepEqual([...new Set(mudaram.map((f) => f.tipo))], ['troca'])
+})
+
 test('another word on the card is another card', () => {
   const de = acervo()
   de.glossarios.pt.leitura.cartao.lugar = 'A primeira de {n}.'
