@@ -82,7 +82,8 @@ when the data gives another one. It does not see a change of color or of spacing
 `--de-novo` is for.
 
 The recording does not play in real time. The page's clock is moved by hand, 40 ms for each
-frame, so a busy machine takes longer and does not stutter. The file is written by
+frame, so a busy machine takes longer and does not stutter. The struck numbers are held for a
+second and a half, to be read; on the page the rows go right away. The file is written by
 `ferramental/gif.mjs`, with no program to install.
 
 The mark is one file, `public/marca.svg`. The favicon and the header use it as it is, the card

@@ -98,8 +98,8 @@ const naTabela = (coluna, quantas) =>
 
 /**
  * THE SWITCH, THERE AND BACK, starting and ending in the reading the page opens in: the first
- * frame is what is seen by whoever has movement turned off, and it has to be one this site
- * stands by. Every frame of the naive one has the notice in it, on the frame and on each row.
+ * frame is all there is in a place that does not play it, and it has to be one this site stands
+ * by. Every frame of the naive one has the notice in it, on the frame and on each row.
  */
 async function gravarTroca(aba, { tela, diz }) {
   const dedo = tela === 'estreita'
@@ -212,7 +212,7 @@ async function fotografar(aba, clip) {
   return lerPng(Buffer.from(data, 'base64'))
 }
 
-/** In 255 colors, which for a page of text is a third of the bytes and the same picture. */
+/** In 255 colors: for a page of text, the same picture in fewer bytes. */
 function parada({ largura, altura, cores }) {
   const paleta = paletaDe([cores])
   const indices = indexar(paleta)(cores)
