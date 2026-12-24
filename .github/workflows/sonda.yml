@@ -1,0 +1,21 @@
+# TEMPORARY, removed by the next commit: whether the CVM's server answers GitHub's runners,
+# asked before `atualizar.yml` is on main and can be run. It reads and writes nothing.
+name: sonda
+on:
+  push:
+    branches: [readme-com-o-gancho]
+permissions:
+  contents: read
+jobs:
+  cvm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: time node ferramental/coletar.mjs --conferir
+      - run: node ferramental/vitrine.mjs --conferir
