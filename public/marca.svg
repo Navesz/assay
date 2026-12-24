@@ -14,8 +14,8 @@
     camadas fora do corpo e, em 28px, sobrava um quadrado com um arranhão.
 
     ESTE ARQUIVO É A FONTE DO DESENHO, e não uma cópia dele: `ferramental/
-    imagens.mjs` lê estes caminhos para rasterizar o og.png e os dois ícones do
-    manifesto. Mexer aqui e rodar o gerador muda as quatro peças de uma vez.
+    imagens.mjs` lê estes caminhos para rasterizar os dois ícones do manifesto, e
+    `ferramental/cartao.mjs` põe o arquivo inteiro no cartão de compartilhamento.
   -->
   <defs>
     <!-- A região da máscara é declarada em coordenadas do desenho, e não nos

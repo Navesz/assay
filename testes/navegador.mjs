@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { abrirChrome, acharChrome, servir } from './chrome.mjs'
+import { abrirChrome, acharChrome, servir } from '../ferramental/chrome.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (...caminho) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', ...caminho), 'utf8'))
@@ -467,6 +467,41 @@ for (const pagina of PAGINAS) {
     }).format(achado.retorno)
     assert.ok(subtitulo.includes(porcento), `${subtitulo} without ${porcento}`)
     assert.ok(!/[{}]/.test(titulo + subtitulo))
+  })
+}
+
+for (const pagina of PAGINAS) {
+  naAba(`${pagina} a shared link shows the card of its language`, NOTEBOOK, async (aba) => {
+    await aba.abrir(pagina)
+    const { cartoes, numero, medida } = await aba.rodar(async () => {
+      const meta = (nome) =>
+        document.querySelector(`meta[property="${nome}"], meta[name="${nome}"]`)?.content
+      // Of the address the page gives to who asks, the part that is served here.
+      const { pathname } = new URL(meta('og:image'))
+      const imagem = await createImageBitmap(await (await fetch(pathname)).blob())
+      return {
+        cartoes: ['og:image', 'twitter:image'].map((n) => [meta(n), meta(`${n}:alt`)]),
+        numero: document.querySelector('h1 + p').textContent.match(/[\d.,]+%/)[0],
+        medida: [imagem.width, imagem.height],
+      }
+    })
+    assert.deepEqual(medida, [1200, 630])
+    const { og } = { ...lerJson('site.json').meta, ...lerJson(`.${pagina}site.json`).meta }
+    for (const [endereco, alt] of cartoes) {
+      assert.equal(endereco, `${lerJson('site.json').meta.urlBase}${og.caminho}`)
+      // The number of the headline, and not one written next to an old picture.
+      assert.ok(alt.includes(numero), alt)
+    }
+  })
+
+  naAba(`${pagina} the footer goes to the code`, CELULAR, async (aba) => {
+    await aba.abrir(pagina)
+    const { codigo } = lerJson(`.${pagina}site.json`).navegacao
+    const link = () => {
+      const a = document.querySelector('footer a')
+      return [a.textContent, a.href]
+    }
+    assert.deepEqual(await aba.rodar(link), [codigo, lerJson('site.json').meta.repositorio])
   })
 }
 
