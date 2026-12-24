@@ -648,9 +648,7 @@ for (const pagina of PAGINAS) {
       document.querySelector('h1 + p').textContent,
     ])
     assert.ok(titulo.includes(String(empresas.length)), titulo)
-    // 465,085,000 is "465": the digits that open the amount, whatever the unit.
-    const [milhoes] = (achado.prejuizo / 1e6).toLocaleString('en').split(',')
-    assert.ok(titulo.includes(`R$ ${milhoes.split('.')[0]}`), titulo)
+    assert.ok(titulo.includes(`R$ ${FORMATOS[pagina].porExtenso(achado.prejuizo)}`), titulo)
     const porcento = new Intl.NumberFormat(await aba.rodar(() => document.documentElement.lang), {
       style: 'percent',
       minimumFractionDigits: 1,
@@ -1165,8 +1163,8 @@ for (const pagina of PAGINAS) {
     linhas.forEach(([nome, brancos], n) => {
       const empresa = publicado.empresas[n]
       assert.equal(empresa.nome, nome)
-      const semNumero = Object.values(empresa.indicadores).filter((i) => i.valor === null)
-      assert.equal(semNumero.length, brancos, nome)
+      const celulas = [{ valor: empresa.receita }, ...Object.values(empresa.indicadores)]
+      assert.equal(celulas.filter((c) => c.valor === null).length, brancos, nome)
       assert.ok(registros[n].startsWith(`${empresa.cnpj},`), nome)
       assert.match(empresa.entrega.link, /^https:/)
     })
