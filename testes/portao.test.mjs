@@ -331,7 +331,7 @@ test('package.json declares what CI invokes', () => {
   // rebar's `ci-gateia` rule demands that CI REACH what the repository has. CI
   // runs one command only, `npm run verificar`; if this script stops chaining the
   // others, CI starts passing without having looked.
-  for (const nome of ['lint', 'typecheck', 'test']) {
+  for (const nome of ['lint', 'typecheck', 'test', 'navegador']) {
     if (!scripts[nome]) continue
     // Inside a template literal, `\b` is the BACKSPACE character, not the word
     // boundary — the regex becomes /<bs>lint<bs>/ and never matches. It cost a
