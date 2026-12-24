@@ -36,7 +36,8 @@ not yours.
 
 - **Content does not live in code.** Text, phone, CNPJ, address, price and URL
   go in `conteudo/*.json`, validated at build time — never in `.tsx`, never in
-  an environment variable.
+  an environment variable. The site is in two languages: a text added there goes in
+  `conteudo/en/` too, or the build stops.
 - **The stack is already decided:** Next 16 App Router with `output: "export"`,
   React 19, Tailwind 4, shadcn in the `base-nova` style over `@base-ui/react`.
   A new component comes from `shadcn add`, not written by hand.

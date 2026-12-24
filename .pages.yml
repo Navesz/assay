@@ -138,3 +138,64 @@ content:
             fields:
               - { name: titulo, label: Title, type: string, required: true }
               - { name: texto, label: Text, type: text, required: true }
+
+      # The words around the page: the name of the language, which the OTHER page shows as
+      # the link to this one, and the page of a wrong address.
+      - name: navegacao
+        label: Navigation
+        type: object
+        fields:
+          - { name: idioma, label: Name of this language, type: string, required: true }
+          - { name: paginaAusente, label: Text of the 404 page, type: string, required: true }
+          - { name: irParaTabela, label: Link of the 404 page, type: string, required: true }
+
+  # THE ENGLISH PAGE, `/en/`. Only what is said, and none of the facts: the address, the
+  # colors, the date and the contact are in the file above and are the same.
+  - name: site-en
+    label: Site in English
+    type: file
+    path: conteudo/en/site.json
+    fields:
+      - name: meta
+        label: Metadata and sharing
+        type: object
+        fields:
+          - { name: idioma, label: Language, type: string, required: true }
+          - { name: titulo, label: Title, type: string, required: true }
+          - {
+              name: gabaritoDeTitulo,
+              label: 'Title template, with %s',
+              type: string,
+              required: true,
+            }
+          - {
+              name: descricao,
+              label: 'Description, from 50 to 160 characters',
+              type: text,
+              required: true,
+            }
+          - name: og
+            label: Sharing card
+            type: object
+            fields:
+              - { name: alt, label: Alternative text, type: string, required: true }
+      - name: home
+        label: Home page
+        type: object
+        fields:
+          - { name: titulo, label: Title, type: string, required: true }
+          - { name: subtitulo, label: Subtitle, type: text, required: true }
+          - name: destaques
+            label: Highlights
+            type: object
+            list: { min: 1, max: 6 }
+            fields:
+              - { name: titulo, label: Title, type: string, required: true }
+              - { name: texto, label: Text, type: text, required: true }
+      - name: navegacao
+        label: Navigation
+        type: object
+        fields:
+          - { name: idioma, label: Name of this language, type: string, required: true }
+          - { name: paginaAusente, label: Text of the 404 page, type: string, required: true }
+          - { name: irParaTabela, label: Link of the 404 page, type: string, required: true }

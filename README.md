@@ -12,7 +12,8 @@
 [![Companies](https://img.shields.io/badge/companies-336-6fd3b8)](#whats-in-the-table)
 [![Indicators](https://img.shields.io/badge/indicators-6-6fd3b8)](#whats-in-the-table)
 
-[Open the site](https://navesz.github.io/assay/) ·
+[Open the site](https://navesz.github.io/assay/en/) ·
+[Em português](https://navesz.github.io/assay/) ·
 [Data source](https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/) ·
 [Built and gated by rebar](https://github.com/Navesz/rebar)
 
@@ -24,9 +25,9 @@ artifact renders the page.
 
 ```bash
 npm run dev                          # the site
-node ferramental/coletar.mjs         # re-collect from the CVM; rewrites the dataset and the counts here
+node ferramental/coletar.mjs         # re-collect from the CVM; rewrites the dataset, the receipts and the counts here
 node ferramental/imagens.mjs         # redraws the sample above with the new numbers
-npm run verificar                    # the whole gate: lint, types, tests, build, published paths
+npm run verificar                    # the whole gate: lint, types, tests, build, published paths, browser
 ```
 
 ---
@@ -50,9 +51,34 @@ nobody writes:
 | **where it misleads** | the concrete case where the naive reading is wrong |
 | **what it does not say** | the question this number is not an answer to |
 
-The schema in `conteudo/indicadores.ts` makes both of the last two **mandatory**. An
+The schema in `conteudo/glossario.ts` makes both of the last two **mandatory**. An
 indicator without them does not compile — the build dies, not the page. If no limit can be
 written for a number, the number was not understood well enough to publish.
+
+## A receipt for every number
+
+Click a number, or walk to it with the arrow keys and press Enter, and it prints a receipt:
+
+- **the arithmetic**, with the amounts as they were filed, digit by digit;
+- **the lines of the statement** they came from, by account code and by the label the company
+  used;
+- **the filing**: its number at the CVM, the version, the day it was received and the link to
+  download it;
+- **where that indicator misleads**.
+
+A cell with no number has one too, and it is the most useful kind. The table refuses the
+return on equity of a company that owes more than it owns; the receipt shows the loss, the
+negative equity, and the percentage the sum would have given, struck out.
+
+The receipt is the address. This one opens the return on equity of Petrobras, in English and
+[in Portuguese](https://navesz.github.io/assay/#PETR4/retornoSobrePatrimonio):
+
+```
+https://navesz.github.io/assay/en/#PETR4/retornoSobrePatrimonio
+```
+
+The page does the sum again, from the filed digits in `conteudo/recibos.json`, and does not
+copy the answer from the dataset. A test compares the two for every cell of the table.
 
 ## Where the numbers come from
 
@@ -61,7 +87,8 @@ the **CVM**, Brazil's securities regulator, and published as open data. Nothing 
 from a broker, and nothing is typed in by hand.
 
 `ferramental/coletar.mjs` downloads the CVM's files, and `ferramental/derivar.mjs` turns
-their rows into `conteudo/empresas.json`. Between the two is the difference between right and
+their rows into `conteudo/empresas.json`, the table, and `conteudo/recibos.json`, the filed
+lines behind it. Between the two is the difference between right and
 plausible. Each line below is a wrong number that got past an earlier version of this
 collector, or was about to. Each one now has a test, with rows copied from the filing that
 caused it:
@@ -129,7 +156,7 @@ or from a negative number there is no rate. When the series is shorter, or when 
 the account changed halfway (as it did for insurers in 2023), the cell shows the years it
 covers. <!-- n:com-crescimento -->313<!-- /n --> of the companies in the table have one.
 
-Sortable in both directions. **A missing value always sorts last**, in both directions —
+Every column sorts in both directions, with the mouse, a finger or the keyboard. **A missing value always sorts last**, in both directions —
 treating absence as zero would put the companies with no data at the top of "smallest first",
 as if they were the best, which is the worst possible outcome for a table that promises to
 say where each number came from.
@@ -152,8 +179,9 @@ analysis. This is a reading tool, not advice.
 | rendering | fully static | `og:image` has to exist for scrapers that run no JavaScript |
 | UI | shadcn, `base-nova` style, over `@base-ui/react` | no Radix |
 | styling | Tailwind 4 | comes with the preset |
-| content | `conteudo/*.json`, validated at build time | invalid content kills the build, not the page |
-| data | `conteudo/empresas.json`, derived from the CVM | one artifact, regenerable from the source |
+| content | `conteudo/*.json` in Portuguese, `conteudo/en/*.json` in English, validated at build time | one contract for both: a text missing in one language kills the build, not the page |
+| data | `conteudo/empresas.json` and `conteudo/recibos.json`, derived from the CVM | regenerable from the source; the receipts are only downloaded when somebody heads for a number |
+| receipt | the browser's own `<dialog>` | keeps the focus, closes with Esc, and is not a dependency |
 | brand | `public/marca.svg` | one file; the favicon, the header, the og card and both app icons are all derived from it |
 
 Zero hand-drawn assets: `node ferramental/imagens.mjs` reads `public/marca.svg` and
@@ -166,10 +194,12 @@ the table sample. Change the mark, run it once, and all five follow.
 the YAML while the badge stays green:
 
 ```
-lint → typecheck → test → published-paths proof → build → published-paths
+lint → typecheck → test → published-paths proof → build → published-paths → browser
 ```
 
-The last step is the one worth explaining. This site lives in a **folder**
+The last two look at what was built, and not at what was written.
+
+**Published paths.** This site lives in a **folder**
 (`navesz.github.io/assay`), and Next does not carry the `basePath` everywhere: with
 `images.unoptimized`, `next/image` writes the `src` raw, and `app/manifest.ts` emitted
 `"start_url": "/"` pointing at the root of the domain. Neither is a type, lint or build
@@ -177,6 +207,14 @@ error — they are 404s on the published site with everything green. So `testes/
 reads the built `out/` and fails any absolute path that does not start with the site's
 folder, with one document that fails and one that passes for each format. A site at the root
 of a domain reports `n/a` and leaves the denominator instead of collecting a free pass.
+
+**The browser.** `testes/navegador.mjs` opens `out/` in the Chrome that is already on the
+machine, headless, and uses it: Tab and Enter sort every column and open a receipt, Esc gives
+the focus back, a link with a receipt opens it again, the first screen of a phone has five
+companies with their numbers, and the English page has no Portuguese but names and filed
+labels. [axe](https://github.com/dequelabs/axe-core) looks at both languages, on a phone and on
+a desktop, with a receipt open and without. It is the one test dependency, because a list of
+accessibility rules is not something to write by hand; it is never sent to the visitor.
 
 Hooks are versioned, not local config:
 
@@ -192,7 +230,7 @@ before the commit exists.
 **Code:** Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 **Data:** the figures derive from CVM open data under **ODbL-1.0**, which is share-alike:
-a derived database must be distributed under the same licence. `conteudo/empresas.json`
-carries its licence field inside it, and the page prints it under the table.
+a derived database must be distributed under the same licence. `conteudo/empresas.json` and
+`conteudo/recibos.json` carry the licence inside them, and the page prints it under the table.
 
 Copyright 2026 Naves.
