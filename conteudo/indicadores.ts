@@ -9,11 +9,10 @@
 // THE LIST OF COMPANIES IS NOT VALIDATED FIELD BY FIELD, and the reason is the
 // asymmetry between the two sources: the glossary is WRITTEN by hand and goes
 // wrong through human carelessness, while `empresas.json` is DERIVED by
-// `ferramental/coletar.mjs` out of the CVM and has already been through the
-// filters over there. What is checked here is the shape of the artifact and the
-// glossary↔indicator pair, which is where the two halves can diverge without
-// anybody seeing: an indicator with text and no number, or a number with no
-// explanation.
+// `ferramental/derivar.mjs` out of the CVM and has already been through the
+// filters over there. What is checked here is where the two halves can diverge
+// without anybody seeing: an indicator with text and no number, a number with no
+// explanation, or a blank whose reason nobody wrote down.
 
 import bruto from './indicadores.json'
 import dados from './empresas.json'
@@ -47,13 +46,43 @@ const forma = objeto({
   // content by the same argument that put every other label here.
   procedencia: objeto({
     exercicio: linha,
+    exceto: linha,
     coletadoEm: linha,
     foraDoConjunto: linha,
     fonte: linha,
     licenca: linha,
   }),
   semPreco: objeto({ titulo: linha, texto: linha }),
-  foraDoConjunto: objeto({ titulo: linha, texto: linha }),
+  // What a row says about itself when it is not like the others. `{data}`,
+  // `{codigos}`, `{codigo}` and `{mercado}` are filled in by the table.
+  avisos: objeto({
+    exercicio: linha,
+    individual: linha,
+    escalaCorrigida: linha,
+    escalaIndefinida: linha,
+    encerrado: linha,
+    fimIgnorado: linha,
+    registroCancelado: linha,
+    mercado: linha,
+    codigoDeclarado: linha,
+    semCodigo: linha,
+  }),
+  // THE REASON IN THE PLACE OF THE NUMBER. `curto` goes in the cell and `texto`
+  // below the table; the keys are the `motivo` of `ferramental/derivar.mjs`.
+  semNumero: objeto({
+    titulo: linha,
+    texto: linha,
+    motivos: lista(objeto({ chave: texto(1, 40), curto: texto(1, 20), texto: linha }), 1, 20),
+  }),
+  foraDaOrdem: objeto({
+    marca: texto(1, 1),
+    alertas: lista(objeto({ chave: texto(1, 40), texto: linha }), 1, 10),
+  }),
+  foraDoConjunto: objeto({
+    titulo: linha,
+    texto: linha,
+    motivos: lista(objeto({ chave: texto(1, 40), titulo: linha, texto: linha }), 1, 10),
+  }),
   lista: lista(
     objeto({
       chave: texto(1, 40),
@@ -75,16 +104,42 @@ const forma = objeto({
 
 export const glossario = forma(bruto, 'indicadores')
 
+/** A number, or `null` with the reason. `alerta` marks one that is right and not comparable. */
+export type Indicador = {
+  valor: number | null
+  motivo?: string
+  alerta?: string
+  de?: string
+  ate?: string
+}
+
+export type Papel = { codigo: string; em: string }
+
 export type Companhia = {
   cnpj: string
   nome: string
   tickers: string[]
+  codigoDeclarado: string | null
+  encerrados: Papel[]
+  fimIgnorado: Papel[]
+  mercado: string | null
+  registroCanceladoEm: string | null
   exercicio: string
+  base: string
+  escala: string
   receita: number | null
   lucro: number | null
   patrimonio: number | null
   ativoTotal: number | null
-  indicadores: Record<string, number | null>
+  indicadores: Record<string, Indicador>
+}
+
+export type DeFora = {
+  cnpj: string
+  nome: string
+  exercicio: string
+  motivo: string
+  detalhe: string | null
 }
 
 const artefato = dados as {
@@ -93,8 +148,9 @@ const artefato = dados as {
   fonteUrl: string
   exercicio: string
   coletadoEm: string
+  entregues: number
   empresas: Companhia[]
-  foraDoConjunto: { cnpj: string; nome: string; motivo: string }[]
+  foraDoConjunto: DeFora[]
 }
 
 // THE GLOSSARY ↔ INDICATOR PAIR, in both directions.
@@ -105,7 +161,7 @@ const artefato = dados as {
 // finds out about.
 const primeira = artefato.empresas.find((e) => e.indicadores)
 if (primeira) {
-  const calculados = new Set(Object.keys(primeira.indicadores).filter((k) => k !== 'anosDeReceita'))
+  const calculados = new Set(Object.keys(primeira.indicadores))
   const explicados = new Set(glossario.lista.map((i) => i.chave))
 
   const semTexto = [...calculados].filter((k) => !explicados.has(k))
@@ -119,18 +175,44 @@ if (primeira) {
   if (semNumero.length) {
     throw new ErroDeConteudo(
       `indicador explicado e não calculado: ${semNumero.join(', ')}. ` +
-        'O texto está no glossário e a coluna nunca vai aparecer — acrescente em ferramental/coletar.mjs.',
+        'O texto está no glossário e a coluna nunca vai aparecer — acrescente em ferramental/derivar.mjs.',
     )
   }
 }
 
-/** Only the ones with a trading code: it is what the reader searches for by name. */
-export const companhias = artefato.empresas.filter((e) => e.tickers.length > 0)
+// THE REASON ↔ TEXT PAIR. The reasons are born in the collector and the texts are
+// written here. A reason with no text would put an empty cell on the page, which is
+// the silence this site says it does not have.
+const usados = (valores: (string | undefined)[]) => new Set(valores.filter((v) => v !== undefined))
+const celulas = artefato.empresas.flatMap((e) => Object.values(e.indicadores))
+for (const [onde, chaves, escritas] of [
+  [
+    'semNumero.motivos',
+    usados(celulas.map((i) => (i.valor === null ? (i.motivo ?? '(sem motivo)') : undefined))),
+    glossario.semNumero.motivos,
+  ],
+  ['foraDaOrdem.alertas', usados(celulas.map((i) => i.alerta)), glossario.foraDaOrdem.alertas],
+  [
+    'foraDoConjunto.motivos',
+    usados(artefato.foraDoConjunto.map((f) => f.motivo)),
+    glossario.foraDoConjunto.motivos,
+  ],
+] as const) {
+  const semTexto = [...chaves].filter((c) => !escritas.some((e) => e.chave === c))
+  if (semTexto.length) {
+    throw new ErroDeConteudo(
+      `motivo sem texto: ${semTexto.join(', ')}. O coletor deixou um número de fora por isso, ` +
+        `e a página precisa dizer o que é — acrescente em ${onde}, em conteudo/indicadores.json.`,
+    )
+  }
+}
+
+export const companhias = artefato.empresas
+export const foraDoConjunto = artefato.foraDoConjunto
 export const procedencia = {
   licenca: artefato.licenca,
   fonte: artefato.fonte,
   fonteUrl: artefato.fonteUrl,
   exercicio: artefato.exercicio,
   coletadoEm: artefato.coletadoEm,
-  foraDoConjunto: artefato.foraDoConjunto.length,
 }

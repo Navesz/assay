@@ -9,7 +9,7 @@
     "gabaritoDeTitulo": "%s · assay",
     "descricao": "Indicadores fundamentalistas de empresas da B3 com fonte e data em cada número, e onde cada indicador engana. Não recomenda compra nem venda.",
     "nomeCurto": "assay",
-    "atualizadoEm": "2026-09-07",
+    "atualizadoEm": "2026-12-24",
     "cores": {
       "tema": "#6fd3b8",
       "fundo": "#0f1113"
@@ -35,7 +35,7 @@
       },
       {
         "titulo": "Não recomenda nada",
-        "texto": "É uma ferramenta de leitura, não consultoria. Não há carteira sugerida, nota, ranking de compra nem análise por papel — e não há preço, pelo motivo explicado abaixo."
+        "texto": "É uma ferramenta de leitura, não consultoria. Não há carteira sugerida, nota, ranking de compra nem análise por papel — e não há preço, pelo motivo explicado acima."
       }
     ]
   }

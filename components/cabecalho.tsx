@@ -6,7 +6,7 @@ import { naPasta, site } from '@/conteudo/carregar'
 /**
  * THE TOP BAR, and it sticks (`.cabecalho-fixo`, in `globals.css`).
  *
- * It is not decoration: the table has 272 rows and takes up the whole screen
+ * It is not decoration: the table has over three hundred rows and takes up the whole screen
  * after the first scroll. Without a fixed bar, three screens down there is
  * nothing saying which site this is nor which fiscal year the numbers are from
  * — and a number without a fiscal year is a number without meaning.

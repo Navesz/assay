@@ -187,14 +187,14 @@ body {
        parent has a defined height, and `max-height` as the floor for when it
        does not — narrow screens, where the column is the natural layout.
        `min-height: 0` because without it a flex child refuses to shrink below
-       its own content, and "the content" here is 272 rows. */
+       its own content, and "the content" here is over three hundred rows. */
   flex: 1 1 auto;
   min-height: 0;
   max-height: calc(100svh - var(--altura-cabecalho) - 6rem);
   overflow: auto;
 }
 
-/* THE TABLE HEAD STICKS, and it is not decoration: there are 272 rows and nine
+/* THE TABLE HEAD STICKS, and it is not decoration: there are over three hundred rows and nine
    columns of numbers. Without this, scrolling three screens leaves the reader
    with no idea which column they are reading — and a table of indicators whose
    header has been lost is a table of numbers without meaning. */

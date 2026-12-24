@@ -2,7 +2,15 @@
 
 import { useMemo, useState } from 'react'
 
-import { companhias, glossario, procedencia } from '@/conteudo/indicadores'
+import {
+  companhias,
+  foraDoConjunto,
+  glossario,
+  procedencia,
+  type Companhia,
+  type Indicador,
+} from '@/conteudo/indicadores'
+import { avisosDe, filtrar, ordenar, outraJanela } from '@/lib/tabela'
 
 /**
  * THE TABLE. It comes FIRST on the page, before the glossary and before any
@@ -13,7 +21,7 @@ import { companhias, glossario, procedencia } from '@/conteudo/indicadores'
  *
  * No visible text is written in this file: everything comes from
  * `conteudo/indicadores.json`, validated on load, and the numbers from
- * `conteudo/empresas.json`, derived from the CVM by `ferramental/coletar.mjs`.
+ * `conteudo/empresas.json`, derived from the CVM by `ferramental/derivar.mjs`.
  *
  * `'use client'` for two reasons and only two: the filter and the sorting. The
  * HTML comes out complete, with every row — this site is `output: "export"`,
@@ -35,17 +43,48 @@ const BILHOES = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 1,
 })
 
-const formatar = (valor: number | null, unidade: string, vazio: string) =>
-  valor === null || !Number.isFinite(valor)
-    ? vazio
-    : unidade === 'porcento'
-      ? PORCENTO.format(valor)
-      : VEZES.format(valor)
+const formatar = (valor: number, unidade: string) =>
+  unidade === 'porcento' ? PORCENTO.format(valor) : VEZES.format(valor)
 
-/** Negative in red: a loss and negative equity do not slip by unnoticed. */
-const tom = (v: number | null) => (v !== null && v < 0 ? 'text-[var(--baixa)]' : '')
+/** Negative in red: a loss does not slip by unnoticed. */
+const tom = (v: number) => (v < 0 ? 'text-[var(--baixa)]' : 'text-[var(--tinta)]')
+
+/** One indicator of one company: the number, or the reason there is none. */
+function Celula({ indicador, unidade }: { indicador: Indicador; unidade: string }) {
+  const { valor, motivo, alerta } = indicador
+  if (valor === null) {
+    const porque = glossario.semNumero.motivos.find((m) => m.chave === motivo)
+    return (
+      <span className="font-sans text-[11px] text-[var(--tinta-suave)]" title={porque?.texto}>
+        {porque?.curto}
+      </span>
+    )
+  }
+  const anos = outraJanela(indicador)
+  return (
+    <>
+      <span className={alerta ? 'text-[var(--tinta-suave)]' : tom(valor)}>
+        {formatar(valor, unidade)}
+        {alerta && glossario.foraDaOrdem.marca}
+      </span>
+      {anos && (
+        <span className="block font-sans text-[11px] text-[var(--tinta-suave)]">{anos}</span>
+      )}
+    </>
+  )
+}
 
 type Coluna = 'receita' | string
+
+function Avisos({ companhia }: { companhia: Companhia }) {
+  const avisos = avisosDe(companhia, glossario.avisos, procedencia.exercicio)
+  if (!avisos.length) return null
+  return (
+    <span className="mt-0.5 block text-[11px] leading-snug text-[var(--tinta-suave)]">
+      {avisos.join(' · ')}
+    </span>
+  )
+}
 
 export function Companhias() {
   const [filtro, setFiltro] = useState('')
@@ -58,31 +97,10 @@ export function Companhias() {
   // acha um numero no lugar de um rotulo sem ninguem ver.
   const rp = glossario.procedencia
 
-  const visiveis = useMemo(() => {
-    const q = filtro.trim().toUpperCase()
-    const filtradas = q
-      ? companhias.filter(
-          (c) => c.nome.toUpperCase().includes(q) || c.tickers.some((t) => t.includes(q)),
-        )
-      : companhias
-
-    const valorDe = (c: (typeof companhias)[number]) =>
-      coluna === 'receita' ? c.receita : (c.indicadores[coluna] ?? null)
-
-    // NO VALUE ALWAYS GOES TO THE END, in both directions of the sort. Treating
-    // absence as zero would put the companies missing the datum at the top of
-    // "smallest first", as if they were the best at that indicator — the worst
-    // possible outcome for a table that promises to say where every number
-    // comes from.
-    return [...filtradas].sort((a, b) => {
-      const x = valorDe(a)
-      const y = valorDe(b)
-      if (x === null && y === null) return 0
-      if (x === null) return 1
-      if (y === null) return -1
-      return desc ? y - x : x - y
-    })
-  }, [filtro, coluna, desc])
+  const visiveis = useMemo(
+    () => ordenar(filtrar(companhias, filtro), coluna, desc),
+    [filtro, coluna, desc],
+  )
 
   const ordenarPor = (c: Coluna) => {
     if (c === coluna) setDesc(!desc)
@@ -154,24 +172,25 @@ export function Companhias() {
                 key={c.cnpj}
                 className="linha-companhia border-b border-[var(--linha)]/60 last:border-0"
               >
-                <td className="p-3 font-mono text-xs whitespace-nowrap text-[var(--ensaio)]">
-                  {c.tickers.join(' ')}
+                <td className="p-3 font-mono text-xs text-[var(--ensaio)]">
+                  {c.tickers.join(' ') || (
+                    <span className="text-[var(--tinta-suave)]">
+                      {c.encerrados.map((p) => p.codigo).join(' ') || r.semValor}
+                    </span>
+                  )}
                 </td>
-                <td className="p-3 text-[var(--tinta-suave)]">{c.nome}</td>
+                <td className="p-3 text-[var(--tinta)]">
+                  {c.nome}
+                  <Avisos companhia={c} />
+                </td>
                 <td className="p-3 text-right font-mono text-xs whitespace-nowrap text-[var(--tinta-suave)]">
                   {c.receita === null ? r.semValor : `${BILHOES.format(c.receita / 1e9)} bi`}
                 </td>
-                {glossario.lista.map((i) => {
-                  const v = c.indicadores[i.chave] ?? null
-                  return (
-                    <td
-                      key={i.chave}
-                      className={`p-3 text-right font-mono text-xs whitespace-nowrap ${tom(v) || 'text-[var(--tinta)]'}`}
-                    >
-                      {formatar(v, i.unidade, r.semValor)}
-                    </td>
-                  )
-                })}
+                {glossario.lista.map((i) => (
+                  <td key={i.chave} className="p-3 text-right font-mono text-xs whitespace-nowrap">
+                    <Celula indicador={c.indicadores[i.chave]} unidade={i.unidade} />
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -185,8 +204,8 @@ export function Companhias() {
           footer: it is the site's promise, and a promise that demands scrolling
           to the very end is a promise not kept. */}
       <p className="font-mono text-[11px] leading-relaxed text-[var(--tinta-fraca)]">
-        {procedencia.fonte} · {rp.exercicio} {procedencia.exercicio} · {rp.coletadoEm}{' '}
-        {procedencia.coletadoEm} · {procedencia.foraDoConjunto} {rp.foraDoConjunto} ·{' '}
+        {procedencia.fonte} · {rp.exercicio} {procedencia.exercicio}, {rp.exceto} · {rp.coletadoEm}{' '}
+        {procedencia.coletadoEm} · {foraDoConjunto.length} {rp.foraDoConjunto} ·{' '}
         <a
           href={procedencia.fonteUrl}
           className="underline decoration-dotted hover:text-[var(--ensaio)]"
@@ -194,10 +213,20 @@ export function Companhias() {
           {rp.fonte}
         </a>{' '}
         · {rp.licenca} {procedencia.licenca}
+        {glossario.foraDaOrdem.alertas.map((a) => (
+          <span key={a.chave} className="block">
+            {glossario.foraDaOrdem.marca} {a.texto}
+          </span>
+        ))}
       </p>
     </section>
   )
 }
+
+/** Only the reasons that are in some cell today: the others explain nothing on screen. */
+const MOTIVOS_NA_TABELA = glossario.semNumero.motivos.filter((m) =>
+  companhias.some((c) => Object.values(c.indicadores).some((i) => i.motivo === m.chave)),
+)
 
 /** The glossary, AFTER the table: whoever arrives wants to see, and only then to understand. */
 export function Glossario() {
@@ -241,14 +270,72 @@ export function Glossario() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
-        {[glossario.semPreco, glossario.foraDoConjunto].map((nota) => (
-          <article key={nota.titulo} className="rounded-lg border border-[var(--linha)] p-5">
-            <h3 className="text-sm font-semibold">{nota.titulo}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--tinta-suave)]">{nota.texto}</p>
-          </article>
-        ))}
+      <section className="space-y-5">
+        <h2 className="text-xl font-semibold tracking-tight">{glossario.semNumero.titulo}</h2>
+        <p className="max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">
+          {glossario.semNumero.texto}
+        </p>
+        <dl className="grid gap-x-10 gap-y-4 text-sm leading-relaxed sm:grid-cols-2">
+          {MOTIVOS_NA_TABELA.map((m) => (
+            <div key={m.chave} className="grid grid-cols-[8.5rem_1fr] gap-4">
+              <dt className="font-semibold">{m.curto}</dt>
+              <dd className="text-[var(--tinta-suave)]">{m.texto}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
+
+      <DeFora />
+
+      <article className="rounded-lg border border-[var(--linha)] p-5">
+        <h3 className="text-sm font-semibold">{glossario.semPreco.titulo}</h3>
+        <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[var(--tinta-suave)]">
+          {glossario.semPreco.texto}
+        </p>
+      </article>
     </div>
+  )
+}
+
+const ORDEM_ALFABETICA = new Intl.Collator('pt-BR')
+
+/**
+ * WHO IS NOT IN THE TABLE, by name. The page used to publish the count and say that
+ * the reason was on record; the record was in a JSON nobody reads. Closed by
+ * default, because the biggest group has more names than the table has rows on a
+ * phone, and `details` opens with a key and without JavaScript.
+ */
+function DeFora() {
+  const { titulo, texto, motivos } = glossario.foraDoConjunto
+  return (
+    <section className="space-y-5">
+      <h2 className="text-xl font-semibold tracking-tight">{titulo}</h2>
+      <p className="max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">{texto}</p>
+      <div className="border-t border-[var(--linha)]">
+        {motivos.map((m) => {
+          const nomes = foraDoConjunto
+            .filter((f) => f.motivo === m.chave)
+            .map((f) => f.nome)
+            .sort(ORDEM_ALFABETICA.compare)
+          if (!nomes.length) return null
+          return (
+            <details key={m.chave} className="border-b border-[var(--linha)] py-4">
+              <summary className="cursor-pointer text-sm">
+                <span className="font-semibold">{m.titulo}</span>{' '}
+                <span className="font-mono text-xs text-[var(--tinta-suave)]">{nomes.length}</span>
+              </summary>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">
+                {m.texto}
+              </p>
+              <ul className="mt-3 gap-x-8 text-xs leading-relaxed text-[var(--tinta-suave)] sm:columns-2 lg:columns-3">
+                {nomes.map((nome) => (
+                  <li key={nome}>{nome}</li>
+                ))}
+              </ul>
+            </details>
+          )
+        })}
+      </div>
+    </section>
   )
 }

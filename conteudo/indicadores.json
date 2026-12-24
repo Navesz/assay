@@ -17,10 +17,93 @@
   },
   "procedencia": {
     "exercicio": "exercício",
+    "exceto": "salvo quando a linha diz outro",
     "coletadoEm": "coletado em",
     "foraDoConjunto": "companhias fora do conjunto",
     "fonte": "fonte",
     "licenca": "dados sob"
+  },
+  "avisos": {
+    "exercicio": "exercício até {data}",
+    "individual": "demonstração individual",
+    "escalaCorrigida": "declarou unidades e entregou milhares: corrigido",
+    "escalaIndefinida": "duas escalas para o mesmo valor na CVM: reais em branco",
+    "encerrado": "{codigos} até {data}",
+    "fimIgnorado": "a ficha encerra {codigos} em {data}; ignorado",
+    "registroCancelado": "registro na CVM cancelado em {data}",
+    "mercado": "ficha declara {mercado}",
+    "codigoDeclarado": "no lugar do código, declarou “{codigo}”",
+    "semCodigo": "não declarou código"
+  },
+  "semNumero": {
+    "titulo": "Quando a célula não tem número",
+    "texto": "Há contas que a fórmula aceita e que não querem dizer nada. Nesses casos a célula traz o motivo no lugar do número.",
+    "motivos": [
+      {
+        "chave": "patrimonio-negativo",
+        "curto": "PL negativo",
+        "texto": "A companhia deve mais do que tem. Prejuízo dividido por patrimônio negativo dá retorno positivo, e as maiores perdas virariam os melhores retornos da tabela."
+      },
+      {
+        "chave": "patrimonio-zero",
+        "curto": "PL zero",
+        "texto": "Sem patrimônio não há sobre o que calcular retorno nem alavancagem."
+      },
+      {
+        "chave": "receita-zero",
+        "curto": "sem receita",
+        "texto": "Sem receita não há margem. É comum em companhia que só tem participação em outras."
+      },
+      {
+        "chave": "receita-negativa",
+        "curto": "receita negativa",
+        "texto": "Devoluções ou estornos superaram as vendas. Prejuízo dividido por receita negativa dá margem positiva."
+      },
+      {
+        "chave": "conta-diferente",
+        "curto": "outra conta",
+        "texto": "O código da conta existe, mas nesse plano de contas guarda outra coisa. Em seguradora, a conta do resultado operacional traz só outras receitas e despesas."
+      },
+      {
+        "chave": "conta-ausente",
+        "curto": "sem a conta",
+        "texto": "A demonstração não traz a conta que a fórmula usa."
+      },
+      {
+        "chave": "linhas-em-conflito",
+        "curto": "dois valores",
+        "texto": "A mesma conta aparece na CVM com dois valores diferentes, e nada no arquivo diz qual vale."
+      },
+      {
+        "chave": "sem-passivo-circulante",
+        "curto": "nada a pagar",
+        "texto": "Não há nada a pagar dentro de um ano, então não há o que cobrir."
+      },
+      {
+        "chave": "serie-curta",
+        "curto": "um ano só",
+        "texto": "Um exercício não faz taxa de crescimento."
+      },
+      {
+        "chave": "receita-sem-base",
+        "curto": "sem base",
+        "texto": "A receita do primeiro ou do último ano é zero ou negativa. De zero para qualquer valor não existe taxa."
+      },
+      {
+        "chave": "escala-indefinida",
+        "curto": "escala incerta",
+        "texto": "O mesmo valor está na CVM em unidades e em milhares, e não dá para saber qual das duas declarações vale."
+      }
+    ]
+  },
+  "foraDaOrdem": {
+    "marca": "†",
+    "alertas": [
+      {
+        "chave": "maior-que-a-receita",
+        "texto": "lucro ou prejuízo maior que a receita inteira: não se explica pelas vendas. O número está certo e fica fora da ordenação."
+      }
+    ]
   },
   "semPreco": {
     "titulo": "Por que não há preço aqui",
@@ -28,7 +111,34 @@
   },
   "foraDoConjunto": {
     "titulo": "Quem ficou de fora, e por quê",
-    "texto": "Bancos e seguradoras usam outro plano de contas: nele o código 1.01 é \"Caixa e Equivalentes\", não \"Ativo Circulante\". Calcular liquidez corrente com os mesmos códigos das demais produziria um número errado com aparência de certo, então elas saem do conjunto — com o motivo registrado, nunca em silêncio."
+    "texto": "Toda companhia que entregou a demonstração anual à CVM está na tabela ou nesta lista, com o motivo. Nenhuma some em silêncio.",
+    "motivos": [
+      {
+        "chave": "plano-de-banco",
+        "titulo": "Bancos e financeiras",
+        "texto": "O plano de contas é outro: a receita é juro recebido, e a conta que nas demais é o patrimônio guarda outra coisa. As mesmas fórmulas dariam um número errado com aparência de certo."
+      },
+      {
+        "chave": "sem-ficha-cadastral",
+        "titulo": "Sem ficha cadastral no ano",
+        "texto": "A ficha é onde a companhia diz quais ações tem e onde elas negociam. Sem ela não dá para saber se a ação ainda existe na bolsa."
+      },
+      {
+        "chave": "negociacao-encerrada",
+        "titulo": "Saíram da bolsa antes do exercício",
+        "texto": "Declararam o fim da negociação de todas as ações em data anterior ao exercício que a tabela mostra."
+      },
+      {
+        "chave": "demonstracao-zerada",
+        "titulo": "Demonstração entregue zerada",
+        "texto": "Tanto a consolidada quanto a individual estão na CVM com o ativo total em zero."
+      },
+      {
+        "chave": "sem-acao-em-bolsa",
+        "titulo": "Sem ação em bolsa",
+        "texto": "Entregam a demonstração porque têm dívida ou outro título com o público. Na ficha cadastral não declaram ação negociada em bolsa."
+      }
+    ]
   },
   "lista": [
     {
@@ -53,7 +163,7 @@
       "unidade": "porcento",
       "oQueMede": "Quanto a companhia devolveu no ano sobre o dinheiro que é dos sócios.",
       "ondeEngana": "Dívida infla este número. Patrimônio pequeno sustentado por muita dívida produz retorno alto sem que a operação seja melhor — um retorno de 30% com alavancagem de cinco vezes e outro de 30% sem dívida nenhuma são coisas diferentes. Compare sempre com a alavancagem ao lado.",
-      "oQueNaoDiz": "Nada sobre risco. E quando o patrimônio é negativo o número perde sentido: aqui ele sai vazio em vez de sair errado."
+      "oQueNaoDiz": "Nada sobre risco. E quando o patrimônio é negativo o número perde sentido: aqui ele sai em branco, com o motivo, em vez de sair errado."
     },
     {
       "chave": "liquidezCorrente",
@@ -75,7 +185,7 @@
       "chave": "crescimentoDeReceita",
       "nome": "Crescimento de receita",
       "unidade": "porcento",
-      "oQueMede": "A taxa composta ao ano da receita no período coberto pelos dados da CVM.",
+      "oQueMede": "A taxa composta ao ano da receita, sobre os últimos cinco exercícios. Quando a companhia tem menos, ou quando a conta mudou de significado no meio, a célula mostra de que ano a que ano.",
       "ondeEngana": "Aquisição entra como crescimento. Uma companhia que comprou outra cresce a receita sem ter vendido mais nada, e a taxa não distingue as duas coisas.",
       "oQueNaoDiz": "Se o crescimento deu lucro. Receita cresce com desconto, e a margem ao lado é que responde isso."
     }

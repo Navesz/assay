@@ -9,7 +9,7 @@
 [![verificar](https://github.com/Navesz/assay/actions/workflows/verificar.yml/badge.svg)](https://github.com/Navesz/assay/actions/workflows/verificar.yml)
 [![License](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
 [![Data](https://img.shields.io/badge/data-ODbL--1.0-blue)](#where-the-numbers-come-from)
-[![Companies](https://img.shields.io/badge/companies-272-6fd3b8)](#whats-in-the-table)
+[![Companies](https://img.shields.io/badge/companies-336-6fd3b8)](#whats-in-the-table)
 [![Indicators](https://img.shields.io/badge/indicators-6-6fd3b8)](#whats-in-the-table)
 
 [Open the site](https://navesz.github.io/assay/) ·
@@ -24,7 +24,8 @@ artifact renders the page.
 
 ```bash
 npm run dev                          # the site
-node ferramental/coletar.mjs         # re-collect from the CVM and rewrite the dataset
+node ferramental/coletar.mjs         # re-collect from the CVM; rewrites the dataset and the counts here
+node ferramental/imagens.mjs         # redraws the sample above with the new numbers
 npm run verificar                    # the whole gate: lint, types, tests, build, published paths
 ```
 
@@ -59,30 +60,53 @@ Every figure is derived from the annual financial statements (DFP) each company 
 the **CVM**, Brazil's securities regulator, and published as open data. Nothing is scraped
 from a broker, and nothing is typed in by hand.
 
-`ferramental/coletar.mjs` downloads the CVM's ZIP files, reads them with a ZIP reader written
-over `zlib` (`ferramental/zip.mjs`), and writes `conteudo/empresas.json`. Four things in that
-pipeline are not obvious and are the difference between right and plausible:
+`ferramental/coletar.mjs` downloads the CVM's files, and `ferramental/derivar.mjs` turns
+their rows into `conteudo/empresas.json`. Between the two is the difference between right and
+plausible. Each line below is a wrong number that got past an earlier version of this
+collector, or was about to. Each one now has a test, with rows copied from the filing that
+caused it:
 
-- **`ORDEM_EXERC`.** Each filing carries the current year *and* the previous one, in the same
-  file. Taking the wrong one silently publishes last year's balance sheet. The filter is
-  `DT_FIM_EXERC === DT_REFER`, which does not depend on the string `ÚLTIMO` surviving the
-  file's encoding.
-- **`VERSAO`.** A company can refile. Only the highest version of each statement is kept.
-- **`ESCALA_MOEDA`.** Some statements are filed in thousands. A value marked `MIL` is
-  multiplied by 1,000 before anything else happens.
-- **Sector charts of accounts.** Banks and insurers use a different chart, where account
-  `1.01` is *Caixa e Equivalentes de Caixa* rather than *Ativo Circulante*. Current ratio and
-  leverage computed across that chart are not wrong — they are meaningless. Those companies
-  are **excluded**, and the count and the reason are published on the page, not hidden.
+- **Which year.** Every filing carries the current year *and* the one before, in the same
+  file. The filter is `DT_FIM_EXERC === DT_REFER`, which does not depend on the string
+  `ÚLTIMO` surviving the file's encoding. A company can also refile: only the highest
+  `VERSAO` is read.
+- **Which statement.** The consolidated one, when there is one. TIM files it full of zeros and
+  Assaí files none, and both have the real numbers in the individual statement. That one is
+  then used for the whole series, and the row says so.
+- **Which account.** An account is its label, not its code. In a bank, `2.03` is not equity, so
+  banks are left out. In an insurer, `3.05` is not the operating result, so that one cell is
+  blank. A label the collector has never seen stops it.
+- **Which scale.** Amounts come in units or in thousands, as the company declares. Padtec went
+  on filing thousands and declared units, which shrank it a thousand times. Every year is on
+  file twice, in its own filing and as the comparison column of the next one, and that is how
+  the wrong declaration shows up.
+- **Which fiscal year.** Raízen closes in March. Each company is shown by its newest statement,
+  and the row gives the date when it is not the one most companies share.
+- **Which code.** It is typed by the company in its registration form. CSN typed `4030`. The
+  table shows what was typed instead of a code from somewhere else, and gives the date when
+  the form says that trading ended.
+- **No number where the formula breaks.** A loss divided by negative equity comes out as a
+  positive return, and it used to put the worst losses at the top of the ranking. With equity
+  at or below zero there is no return and no leverage; with revenue at or below zero there is
+  no margin. The cell says why. A margin above 100% is shown, marked, and left out of the
+  sorting.
 
 | | |
 |---|---|
 | source | Comissão de Valores Mobiliários — `dados.cvm.gov.br` |
-| statement | DFP, fiscal year ending 2025-12-31 |
-| companies filed | 425 |
-| companies published | **272** — those with a trading code |
-| excluded | 13, each with the reason recorded |
+| statement | DFP, fiscal year ending <!-- n:exercicio -->2025-12-31<!-- /n --> unless the row says otherwise |
+| companies that filed | <!-- n:entregues -->675<!-- /n --> |
+| companies in the table | **<!-- n:publicadas -->336<!-- /n -->**, <!-- n:individuais -->44<!-- /n --> of them by the individual statement |
+| left out | <!-- n:fora -->339<!-- /n -->, each one named on the page with the reason |
+| — no share on the exchange, by its own form | <!-- n:sem-acao-em-bolsa -->304<!-- /n --> |
+| — a bank's chart of accounts | <!-- n:plano-de-banco -->19<!-- /n --> |
+| — no registration form this year | <!-- n:sem-ficha-cadastral -->11<!-- /n --> |
+| — stopped trading before the fiscal year | <!-- n:negociacao-encerrada -->5<!-- /n --> |
+| — statement filed with nothing but zeros | <!-- n:demonstracao-zerada -->0<!-- /n --> |
 | data licence | **ODbL-1.0**, share-alike |
+
+The counts in this file are written by the collector, and a test fails when they are not the
+ones in the data.
 
 ## What's in the table
 
@@ -95,13 +119,15 @@ Six indicators, each computed from the filed statements and each carrying its ow
 | return on equity | net profit ÷ equity | `3.11` ÷ `2.03` |
 | current ratio | current assets ÷ current liabilities | `1.01` ÷ `2.01` |
 | leverage | total liabilities ÷ equity | (`2.01` + `2.02`) ÷ `2.03` |
-| revenue growth | compound annual rate over the filed series, 2021–2025 | `3.01` per year |
+| revenue growth | compound annual rate over the last five fiscal years | `3.01` per year |
 
-Revenue growth is a **CAGR**, not one year against the last: the collector reads the income
-statement for every year from 2021 to 2025 and computes `(last / first) ^ (1 / years) - 1`.
-It is only produced when both ends are positive — from a loss to a profit there is no rate,
-and inventing one would be the first wrong number on the page. 405 of the 425 companies have
-one; the rest print `—`.
+In an insurer, the net profit is at `3.13`: its `3.11` covers only the continuing operations.
+
+Revenue growth is a **CAGR**, not one year against the last: `(last / first) ^ (1 / years) - 1`
+over the last five filings. It is only produced when both ends are positive, because from zero
+or from a negative number there is no rate. When the series is shorter, or when the meaning of
+the account changed halfway (as it did for insurers in 2023), the cell shows the years it
+covers. <!-- n:com-crescimento -->313<!-- /n --> of the companies in the table have one.
 
 Sortable in both directions. **A missing value always sorts last**, in both directions —
 treating absence as zero would put the companies with no data at the top of "smallest first",

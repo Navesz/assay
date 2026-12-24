@@ -445,6 +445,15 @@ const BI_SVG = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 1,
 })
 
+/** The reasons that fit in the four columns of the sample. */
+const SEM_NUMERO_SVG = {
+  'patrimonio-negativo': 'neg. equity',
+  'patrimonio-zero': 'zero equity',
+  'receita-zero': 'no revenue',
+  'receita-negativa': 'neg. revenue',
+  'sem-passivo-circulante': 'none due',
+}
+
 /**
  * THE SAMPLE OF THE TABLE, WITH REAL NUMBERS.
  *
@@ -455,16 +464,9 @@ const BI_SVG = new Intl.NumberFormat('pt-BR', {
  * where every number came from.
  */
 export function amostra(dados, { fundo, tinta, suave, fraca, linha, tema, baixa }, quantas = 8) {
-  // ONLY THE ONES WITH A TRADING CODE, which is the same cut as
-  // `conteudo/indicadores.ts` and the same count the page publishes. Counting the
-  // whole set here and a different one there would have the README announce a
-  // total the table does not show — on a site whose promise is to say where every
-  // number comes from.
-  const publicadas = dados.empresas.filter((e) => e.tickers.length > 0)
-  const empresas = publicadas
-    .filter((e) => e.receita !== null)
-    .sort((a, b) => b.receita - a.receita)
-    .slice(0, quantas)
+  // `empresas` is already the table: who is not in it is in `foraDoConjunto`. The
+  // order is the collector's, by revenue, with whoever has none at the end.
+  const empresas = dados.empresas.slice(0, quantas)
 
   const MONO = `font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"`
   const X = [28, 128, 430, 540, 650, 760, 870]
@@ -483,14 +485,18 @@ export function amostra(dados, { fundo, tinta, suave, fraca, linha, tema, baixa 
   const corpo = empresas
     .map((e, n) => {
       const y = TOPO + n * ALTURA_LINHA + 14
-      const num = (v, fmt) =>
-        v === null || !Number.isFinite(v) ? ['—', suave] : [fmt(v), v < 0 ? baixa : tinta]
+      // Where the page writes the reason, the sample writes it too, in English: it
+      // is the README's language, and `—` would be the silence the project is against.
+      const num = ({ valor, motivo }, fmt) =>
+        valor === null
+          ? [SEM_NUMERO_SVG[motivo] ?? '—', suave]
+          : [fmt(valor), valor < 0 ? baixa : tinta]
       const celulas = [
-        [X[2], ...num(e.receita, (v) => `${BI_SVG.format(v / 1e9)} bi`)],
-        [X[3], ...num(e.indicadores.margemLiquida ?? null, (v) => PORCENTO_SVG.format(v))],
-        [X[4], ...num(e.indicadores.retornoSobrePatrimonio ?? null, (v) => PORCENTO_SVG.format(v))],
-        [X[5], ...num(e.indicadores.liquidezCorrente ?? null, (v) => VEZES_SVG.format(v))],
-        [X[6], ...num(e.indicadores.alavancagem ?? null, (v) => VEZES_SVG.format(v))],
+        [X[2], ...num({ valor: e.receita }, (v) => `${BI_SVG.format(v / 1e9)} bi`)],
+        [X[3], ...num(e.indicadores.margemLiquida, (v) => PORCENTO_SVG.format(v))],
+        [X[4], ...num(e.indicadores.retornoSobrePatrimonio, (v) => PORCENTO_SVG.format(v))],
+        [X[5], ...num(e.indicadores.liquidezCorrente, (v) => VEZES_SVG.format(v))],
+        [X[6], ...num(e.indicadores.alavancagem, (v) => VEZES_SVG.format(v))],
       ]
         .map(
           ([x, texto, cor]) =>
@@ -500,7 +506,12 @@ export function amostra(dados, { fundo, tinta, suave, fraca, linha, tema, baixa 
       // 26 and not 34: at 13px monospaced, 34 characters touch the revenue
       // column. Measured by opening the SVG, which is the only way to know.
       const nome = e.nome.length > 26 ? `${e.nome.slice(0, 25)}…` : e.nome
-      return `    <text x="${X[0]}" y="${y}" ${MONO} font-size="13" fill="${tema}">${e.tickers.slice(0, 2).join(' ')}</text>
+      // Who typed something else in the place of the code shows what was typed.
+      const codigos =
+        e.tickers.slice(0, 2).join(' ') ||
+        e.encerrados[0]?.codigo ||
+        (e.codigoDeclarado ? `“${e.codigoDeclarado}”` : '—')
+      return `    <text x="${X[0]}" y="${y}" ${MONO} font-size="13" fill="${e.tickers.length ? tema : suave}">${escaparXml(codigos)}</text>
     <text x="${X[1]}" y="${y}" ${MONO} font-size="13" fill="${suave}">${escaparXml(nome)}</text>
 ${celulas}`
     })
@@ -510,7 +521,7 @@ ${celulas}`
 ${MARCA_DE_GERACAO}
   <title>the first rows of the published table, by revenue</title>
   <rect x="0.75" y="0.75" width="${largura - 1.5}" height="${altura - 1.5}" rx="12" fill="${fundo}" stroke="${linha}" stroke-width="1.5" />
-  <text x="28" y="30" ${MONO} font-size="13" fill="${suave}">${dados.fonte} · ${dados.exercicio} · ${publicadas.length} companies</text>
+  <text x="28" y="30" ${MONO} font-size="13" fill="${suave}">${dados.fonte} · ${dados.exercicio} · ${dados.empresas.length} companies</text>
   <line x1="14" y1="66" x2="${largura - 14}" y2="66" stroke="${linha}" stroke-width="1" />
 ${cabeca}
 ${corpo}
@@ -564,9 +575,6 @@ function main() {
     console.log(`public/${nome} · ${(bytes.length / 1024).toFixed(1)} KB`)
   }
 
-  // THE TWO README SVGS, in the same palette as the page, for the same reason.
-  const dados = JSON.parse(readFileSync(join(RAIZ, 'conteudo', 'empresas.json'), 'utf8'))
-
   mkdirSync(join(RAIZ, 'docs', 'assets'), { recursive: true })
   const svgs = [
     [
@@ -581,23 +589,30 @@ function main() {
         superficie: paleta.superficie,
       }),
     ],
-    [
-      'assay-sample.svg',
-      amostra(dados, {
-        fundo: paleta.fundo,
-        tinta: paleta.tinta,
-        suave: paleta['tinta-suave'],
-        fraca: paleta['tinta-fraca'],
-        linha: paleta.linha,
-        tema: meta.cores.tema,
-        baixa: paleta.baixa,
-      }),
-    ],
+    ['assay-sample.svg', amostraDoLeiame()],
   ]
   for (const [nome, texto] of svgs) {
     writeFileSync(join(RAIZ, 'docs', 'assets', nome), texto, 'utf8')
     console.log(`docs/assets/${nome} · ${(texto.length / 1024).toFixed(1)} KB`)
   }
+}
+
+/**
+ * The sample as it has to be today: the data and the palette that are in the
+ * repository. `testes/dados.test.mjs` compares it with the file the README shows.
+ */
+export function amostraDoLeiame() {
+  const ler = (...caminho) => readFileSync(join(RAIZ, ...caminho), 'utf8')
+  const paleta = lerPaleta(ler('app', 'globals.css'))
+  return amostra(JSON.parse(ler('conteudo', 'empresas.json')), {
+    fundo: paleta.fundo,
+    tinta: paleta.tinta,
+    suave: paleta['tinta-suave'],
+    fraca: paleta['tinta-fraca'],
+    linha: paleta.linha,
+    tema: JSON.parse(ler('conteudo', 'site.json')).meta.cores.tema,
+    baixa: paleta.baixa,
+  })
 }
 
 /**
@@ -624,4 +639,6 @@ export function lerPaleta(css) {
   return paleta
 }
 
-main()
+// Only when called by name: the test imports the sample from here, and a test that
+// rewrites the images it is checking always passes.
+if (process.argv[1] === fileURLToPath(import.meta.url)) main()
