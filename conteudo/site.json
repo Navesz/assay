@@ -10,6 +10,7 @@
     "descricao": "Seis indicadores de companhias da B3, cada um com o recibo: a conta, as linhas da demonstração e o documento na CVM. Sem preço e sem recomendação.",
     "nomeCurto": "assay",
     "atualizadoEm": "2026-12-24",
+    "repositorio": "https://github.com/Navesz/assay",
     "cores": {
       "tema": "#6fd3b8",
       "fundo": "#0f1113"
@@ -41,6 +42,7 @@
   },
   "navegacao": {
     "idioma": "Português",
+    "codigo": "Código no GitHub",
     "paginaAusente": "Esta página não existe.",
     "irParaTabela": "Ir para a tabela"
   }

@@ -32,6 +32,11 @@
     "manchete": {
       "titulo": "Ordene {n} companhias da bolsa pelo retorno, e a campeã perdeu R$ {prejuizo}.",
       "subtitulo": "Pela fórmula ela rendeu {retorno} sobre o patrimônio: prejuízo dividido por número negativo sai positivo. Aqui isso é riscado, e todo número abre o recibo dele."
+    },
+    "cartao": {
+      "rotulo": "Retorno sobre o patrimônio, pela fórmula pura",
+      "lugar": "Primeira entre {n} companhias da bolsa.",
+      "prejuizo": "Perdeu R$ {prejuizo}."
     }
   },
   "receita": {

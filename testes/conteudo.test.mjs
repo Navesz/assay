@@ -74,6 +74,7 @@ const minimo = () => ({
       'Pães de fermentação natural, bolos e salgados assados todo dia de manhã na Vila Mariana.',
     nomeCurto: 'Padaria',
     atualizadoEm: '2026-09-02',
+    repositorio: 'https://github.com/padariadoze/site',
     cores: { tema: '#0f172a', fundo: '#ffffff' },
     og: {
       caminho: '/og.png',
@@ -94,6 +95,7 @@ const minimo = () => ({
   },
   navegacao: {
     idioma: 'Português',
+    codigo: 'Código no GitHub',
     paginaAusente: 'Esta página não existe.',
     irParaTabela: 'Ir para o cardápio',
   },

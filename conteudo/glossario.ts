@@ -47,6 +47,8 @@ export const formaDoGlossario = objeto({
     // build, and when the data no longer supports the sentence the page opens with the
     // title of `site.json` instead. See `manchete`, in `lib/tabela.ts`.
     manchete: objeto({ titulo: linha, subtitulo: linha }),
+    // The same finding on the card of a shared link, where nobody reads two lines.
+    cartao: objeto({ rotulo: texto(1, 60), lugar: texto(1, 60), prejuizo: texto(1, 60) }),
   }),
   // Revenue is a column and not an indicator, and it also has a receipt.
   receita: objeto({ ondeEngana: linha }),

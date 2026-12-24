@@ -5,6 +5,7 @@
     "gabaritoDeTitulo": "%s · assay",
     "descricao": "Six ratios for companies on Brazil's stock exchange, each with its receipt: the arithmetic, the filed lines and the document. No price, no advice.",
     "og": {
+      "caminho": "/og-en.png",
       "alt": "assay: ratios of Brazilian listed companies, with source, date and limits"
     }
   },
@@ -28,6 +29,7 @@
   },
   "navegacao": {
     "idioma": "English",
+    "codigo": "Code on GitHub",
     "paginaAusente": "This page does not exist.",
     "irParaTabela": "Go to the table"
   }

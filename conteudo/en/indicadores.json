@@ -32,6 +32,11 @@
     "manchete": {
       "titulo": "Rank {n} companies listed in Brazil by return on equity, and the winner lost R$ {prejuizo}.",
       "subtitulo": "By the formula it returned {retorno}: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt."
+    },
+    "cartao": {
+      "rotulo": "Return on equity, by the plain formula",
+      "lugar": "First among {n} companies listed in Brazil.",
+      "prejuizo": "It lost R$ {prejuizo}."
     }
   },
   "receita": {

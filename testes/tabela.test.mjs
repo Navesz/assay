@@ -12,7 +12,9 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (rel) => JSON.parse(readFileSync(join(RAIZ, rel), 'utf8'))
 const modulo = (nome) => import(pathToFileURL(join(RAIZ, 'lib', nome)).href)
 const {
+  abertura,
   avisosDe,
+  cartao,
   celulaDe,
   filtrar,
   manchete,
@@ -27,6 +29,7 @@ const { formatosDe } = await modulo('formatos.ts')
 const { empresas, exercicio } = lerJson('conteudo/empresas.json')
 const [PT, EN] = ['conteudo/indicadores.json', 'conteudo/en/indicadores.json'].map(lerJson)
 const { avisos } = PT
+const HOMES = ['conteudo/site.json', 'conteudo/en/site.json'].map((c) => lerJson(c).home)
 const pt = formatosDe('pt-BR', PT.grandezas)
 const en = formatosDe('en', EN.grandezas)
 
@@ -159,6 +162,38 @@ test('the headline is of whoever the data puts there, and there is none when it 
   }
   assert.equal(manchete([deOutroMotivo, ...empresas]), null)
   assert.equal(manchete([{ ...primeira, lucro: 1 }]), null)
+})
+
+test('the page and the card say the same finding, or neither says any', () => {
+  const [campea] = ordenar(empresas, RETORNO, true, 'ingenua')
+  const mil = { ...campea, lucro: -1_371_831_000 }
+  mil.indicadores = {
+    ...campea.indicadores,
+    [RETORNO]: { valor: null, motivo: 'patrimonio-negativo', ingenuo: 700.5 },
+  }
+  const casos = [
+    [PT, HOMES[0], pt, '70.050,0%', 'R$ 1,37 bilhão'],
+    [EN, HOMES[1], en, '70,050.0%', 'R$ 1.37 billion'],
+  ]
+  for (const [glossario, home, f, retorno, prejuizo] of casos) {
+    const { titulo, subtitulo } = abertura([mil], glossario, home, f)
+    const dito = cartao([mil], glossario, f)
+    assert.ok(titulo.includes(prejuizo) && subtitulo.includes(retorno), titulo)
+    assert.equal(dito.numero, retorno)
+    assert.ok(dito.frases.join(' ').includes(prejuizo))
+    // Read out loud it is the whole card, and it says that the number does not hold.
+    for (const parte of [dito.rotulo, retorno, glossario.leitura.riscado, ...dito.frases]) {
+      assert.ok(dito.alt.includes(parte), parte)
+    }
+    assert.doesNotMatch(titulo + subtitulo + dito.alt, /[{}]/)
+
+    const semPrejuizo = [{ ...mil, lucro: 1 }]
+    assert.equal(cartao(semPrejuizo, glossario, f), null)
+    assert.deepEqual(abertura(semPrejuizo, glossario, home, f), {
+      titulo: home.titulo,
+      subtitulo: home.subtitulo,
+    })
+  }
 })
 
 test('an amount in a sentence is written out, with the plural of each language', () => {

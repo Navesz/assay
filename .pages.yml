@@ -105,6 +105,12 @@ content:
               required: true,
             }
           - { name: atualizadoEm, label: Updated on, type: date, required: true }
+          - {
+              name: repositorio,
+              label: Address of the code on GitHub,
+              type: string,
+              required: true,
+            }
           - name: cores
             label: Colors
             type: object
@@ -146,6 +152,7 @@ content:
         type: object
         fields:
           - { name: idioma, label: Name of this language, type: string, required: true }
+          - { name: codigo, label: Link to the code, type: string, required: true }
           - { name: paginaAusente, label: Text of the 404 page, type: string, required: true }
           - { name: irParaTabela, label: Link of the 404 page, type: string, required: true }
 
@@ -178,6 +185,7 @@ content:
             label: Sharing card
             type: object
             fields:
+              - { name: caminho, label: File in public/, type: string, required: true }
               - { name: alt, label: Alternative text, type: string, required: true }
       - name: home
         label: Home page
@@ -197,5 +205,6 @@ content:
         type: object
         fields:
           - { name: idioma, label: Name of this language, type: string, required: true }
+          - { name: codigo, label: Link to the code, type: string, required: true }
           - { name: paginaAusente, label: Text of the 404 page, type: string, required: true }
           - { name: irParaTabela, label: Link of the 404 page, type: string, required: true }

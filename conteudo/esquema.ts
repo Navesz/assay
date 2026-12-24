@@ -726,6 +726,8 @@ const formaDaHome = objeto({
 })
 
 const formaDaNavegacao = objeto({
+  /** The link to `meta.repositorio`. */
+  codigo: texto(4, 40),
   // The language NAMES ITSELF, and the page in the other one shows it: whoever needs the
   // link to English is not reading Portuguese.
   idioma: texto(2, 20),
@@ -790,6 +792,11 @@ const formaDoSite = objeto({
     // at build time makes the same commit produce different bytes every run, and
     // a build that is not reproducible cannot be compared.
     atualizadoEm: dataIso,
+    // Where the code is. In here and not in the footer that shows it, like every address.
+    repositorio: padrao(
+      /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/,
+      'https://github.com/owner/repository',
+    ),
     cores: objeto({ tema: corHex, fundo: corHex }),
     og: objeto({
       caminho: caminhoPublico,
@@ -808,7 +815,11 @@ const formaDoSite = objeto({
 
 /** `conteudo/en/site.json`: every text of the site, and none of its facts. */
 const formaDaTraducao = objeto({
-  meta: objeto({ ...TEXTOS_DO_META, og: objeto({ alt: alternativaDoOg }) }),
+  // The card is a picture with words in it, so there is one for each language.
+  meta: objeto({
+    ...TEXTOS_DO_META,
+    og: objeto({ caminho: caminhoPublico, alt: alternativaDoOg }),
+  }),
   home: formaDaHome,
   navegacao: formaDaNavegacao,
 })

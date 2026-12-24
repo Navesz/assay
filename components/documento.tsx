@@ -3,6 +3,10 @@ import { Geist, Geist_Mono } from 'next/font/google'
 
 import '@/app/globals.css'
 import { CAMINHOS, alternativas, naPasta, sites, type Idioma } from '@/conteudo/carregar'
+import { companhias } from '@/conteudo/dados'
+import { glossarios } from '@/conteudo/indicadores'
+import { formatosDe } from '@/lib/formatos'
+import { cartao } from '@/lib/tabela'
 import { cn } from '@/lib/utils'
 
 const fontSans = Geist({ subsets: ['latin'], variable: '--font-sans' })
@@ -27,7 +31,12 @@ const fontMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
  */
 export function metadadosDe(idioma: Idioma): Metadata {
   const { meta, identidade } = sites[idioma]
+  const glossario = glossarios[idioma]
   const caminho = CAMINHOS[idioma]
+  // The card has a number on it, so the text that reads it out comes from the data too. The
+  // one in `site.json` is of the card with no number: `ferramental/cartao.mjs`.
+  const f = formatosDe(meta.idioma, glossario.grandezas)
+  const alt = cartao(companhias, glossario, f)?.alt ?? meta.og.alt
   return {
     metadataBase: new URL(meta.urlBase),
     title: { default: meta.titulo, template: meta.gabaritoDeTitulo },
@@ -54,7 +63,7 @@ export function metadadosDe(idioma: Idioma): Metadata {
           url: meta.og.caminho,
           width: meta.og.largura,
           height: meta.og.altura,
-          alt: meta.og.alt,
+          alt,
         },
       ],
     },
@@ -62,7 +71,7 @@ export function metadadosDe(idioma: Idioma): Metadata {
       card: 'summary_large_image',
       title: meta.titulo,
       description: meta.descricao,
-      images: [meta.og.caminho],
+      images: [{ url: meta.og.caminho, alt }],
     },
   }
 }

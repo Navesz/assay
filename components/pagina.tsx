@@ -7,9 +7,9 @@ import { linkWhatsapp, naPasta, sites, type Contato, type Idioma } from '@/conte
 import { companhias } from '@/conteudo/dados'
 import { glossarios } from '@/conteudo/indicadores'
 import recibos from '@/conteudo/recibos.json'
-import { formatosDe, preencher } from '@/lib/formatos'
+import { formatosDe } from '@/lib/formatos'
 import type { Registro } from '@/lib/recibo'
-import { manchete } from '@/lib/tabela'
+import { abertura } from '@/lib/tabela'
 
 /**
  * THE PAGE, once, for the two languages. `app/(pt)/page.tsx` and `app/en/page.tsx` only
@@ -108,28 +108,11 @@ const PRIMEIRO = {
   registro: (recibos.recibos as Record<string, Registro>)[EXEMPLO.cnpj],
 }
 
-/** The title and the line under it: the ones the data writes, or the ones of `site.json`. */
-function abertura(idioma: Idioma) {
-  const { home, meta } = sites[idioma]
-  const { grandezas, leitura } = glossarios[idioma]
-  const achado = manchete(companhias)
-  if (!achado) return home
-  const f = formatosDe(meta.idioma, grandezas)
-  const partes = {
-    n: companhias.length,
-    prejuizo: f.porExtenso(achado.prejuizo),
-    retorno: f.indicador(achado.retorno, 'porcento'),
-  }
-  return {
-    titulo: preencher(leitura.manchete.titulo, partes),
-    subtitulo: preencher(leitura.manchete.subtitulo, partes),
-  }
-}
-
 export function Pagina({ idioma }: { idioma: Idioma }) {
   const site = sites[idioma]
   const glossario = glossarios[idioma]
-  const { titulo, subtitulo } = abertura(idioma)
+  const f = formatosDe(site.meta.idioma, glossario.grandezas)
+  const { titulo, subtitulo } = abertura(companhias, glossario, site.home, f)
   return (
     <>
       <Cabecalho idioma={idioma} />
@@ -169,7 +152,16 @@ export function Pagina({ idioma }: { idioma: Idioma }) {
         </ul>
 
         <footer className="mt-auto flex flex-col gap-1 border-t border-[var(--linha)] pt-8 text-sm text-[var(--tinta-fraca)]">
-          <p>{site.identidade.nome}</p>
+          <p>
+            {site.identidade.nome}
+            {' · '}
+            <a
+              href={site.meta.repositorio}
+              className="underline decoration-[var(--linha)] underline-offset-4 hover:text-[var(--tinta)] hover:decoration-current"
+            >
+              {site.navegacao.codigo}
+            </a>
+          </p>
           {Object.entries(CONTATOS).map(([bloco, montar]) => {
             const linha = montar(site.identidade)
             // An absent block returns `null` and does not become an empty

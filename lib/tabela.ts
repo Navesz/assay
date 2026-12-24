@@ -9,6 +9,7 @@ import type { Glossario } from '@/conteudo/glossario'
 import { preencher, type Formatos } from './formatos.ts'
 
 type Textos = Pick<Glossario, 'avisos' | 'mercados'>
+type Leituras = Pick<Glossario, 'leitura'>
 
 /** Without accents and without case: nobody types the Í of RAÍZEN into a search box. */
 const simples = (texto: string) =>
@@ -117,6 +118,47 @@ export function manchete(companhias: Companhia[]) {
   return ingenuo !== undefined && motivo === 'patrimonio-negativo' && (campea.lucro ?? 0) < 0
     ? { campea, retorno: ingenuo, prejuizo: -campea.lucro! }
     : null
+}
+
+/** What the page and the README open with: what the data says, or the ones of `site.json`. */
+export function abertura(
+  companhias: Companhia[],
+  { leitura: { manchete: molde } }: Leituras,
+  { titulo, subtitulo }: { titulo: string; subtitulo: string },
+  f: Formatos,
+) {
+  const achado = manchete(companhias)
+  if (!achado) return { titulo, subtitulo }
+  const partes = {
+    n: companhias.length,
+    prejuizo: f.porExtenso(achado.prejuizo),
+    retorno: f.indicador(achado.retorno, 'porcento'),
+  }
+  return {
+    titulo: preencher(molde.titulo, partes),
+    subtitulo: preencher(molde.subtitulo, partes),
+  }
+}
+
+/**
+ * THE CARD OF A SHARED LINK, in words: the number of the headline, struck out, and whose it
+ * is. `alt` is the same thing read out loud, put together here and written nowhere, or it
+ * would go on describing the number of last year. `null` for the same reason as `manchete`.
+ */
+export function cartao(
+  companhias: Companhia[],
+  { leitura: { cartao: molde, riscado } }: Leituras,
+  f: Formatos,
+) {
+  const achado = manchete(companhias)
+  if (!achado) return null
+  const numero = f.indicador(achado.retorno, 'porcento')
+  const frases = [
+    preencher(molde.lugar, { n: companhias.length }),
+    preencher(molde.prejuizo, { prejuizo: f.porExtenso(achado.prejuizo) }),
+  ]
+  const alt = `${molde.rotulo}: ${numero}, ${riscado}. ${frases.join(' ')}`
+  return { rotulo: molde.rotulo, numero, frases, alt }
 }
 
 /** The same date once: "YBRA3 YBRA4 até 24/01/2025", and not two sentences. */
