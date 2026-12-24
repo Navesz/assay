@@ -8,16 +8,17 @@
 // 2026-09-07, is the cache's clock and not the time of the trade. What is left
 // is the company by the numbers it declared itself.
 //
-//   node ferramental/coletar.mjs           collects, writes conteudo/empresas.json
-//                                          and the counts of the README
-//   node ferramental/coletar.mjs --conferir  does not write; exits 1 if the file diverges
+//   node ferramental/coletar.mjs           collects, writes conteudo/empresas.json,
+//                                          conteudo/recibos.json and the counts of the
+//                                          README
+//   node ferramental/coletar.mjs --conferir  does not write; exits 1 if a file diverges
 //
 // This file has the network, the disk and the clock. What the rows MEAN — which
 // year, which account, which scale, which code — is in `derivar.mjs`, that has
 // none of the three and is tested with rows of the real filings.
 
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { baixar, BASE } from './cvm.mjs'
@@ -28,6 +29,9 @@ import { lerZip } from './zip.mjs'
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE = join(RAIZ, '.cache-cvm')
 const DESTINO = join(RAIZ, 'conteudo', 'empresas.json')
+// A FILE OF ITS OWN, because the page only asks for it when somebody opens a receipt:
+// the lines of 336 companies are not in the way of who came to see the table.
+const DOS_RECIBOS = join(RAIZ, 'conteudo', 'recibos.json')
 const LEIAME = join(RAIZ, 'README.md')
 
 // A five-year window: four years before the base one. It is what a growth rate
@@ -89,7 +93,7 @@ async function principal() {
     cadastro,
     ano,
   })
-  const { empresas, foraDoConjunto, entregues } = derivado
+  const { empresas, recibos, foraDoConjunto, entregues } = derivado
 
   // Against the CVM's own index, and not against what the derivation says it read.
   const indice = new Set()
@@ -116,14 +120,23 @@ async function principal() {
     empresas,
     foraDoConjunto,
   }
-  const texto = escrever(artefato)
+  const { licenca, fonte, fonteUrl } = artefato
+  const arquivos = [
+    [DESTINO, escrever(artefato)],
+    [DOS_RECIBOS, escrever({ licenca, fonte, fonteUrl, recibos })],
+  ]
 
   if (conferir) {
-    const atual = existsSync(DESTINO) ? readFileSync(DESTINO, 'utf8') : ''
     // The collection date changes every day and is not a divergence of CONTENT.
     const semData = (s) => s.replace(/"coletadoEm": "[^"]*"/, '"coletadoEm": ""')
-    if (semData(atual) !== semData(texto)) {
-      process.stderr.write('coletar --conferir: conteudo/empresas.json divergiu da CVM.\n')
+    const divergiram = arquivos.filter(([destino, texto]) => {
+      const atual = existsSync(destino) ? readFileSync(destino, 'utf8') : ''
+      return semData(atual) !== semData(texto)
+    })
+    for (const [destino] of divergiram) {
+      process.stderr.write(`coletar --conferir: conteudo/${basename(destino)} divergiu da CVM.\n`)
+    }
+    if (divergiram.length) {
       process.stderr.write('  Regenere com: node ferramental/coletar.mjs\n')
       return 1
     }
@@ -131,7 +144,7 @@ async function principal() {
     return 0
   }
 
-  writeFileSync(DESTINO, texto, 'utf8')
+  for (const [destino, texto] of arquivos) writeFileSync(destino, texto, 'utf8')
   writeFileSync(LEIAME, comContagens(readFileSync(LEIAME, 'utf8'), artefato), 'utf8')
   process.stderr.write(
     `coletar: ${entregues} entregaram · ${empresas.length} na tabela · ` +

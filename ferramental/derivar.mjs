@@ -23,6 +23,11 @@
 //   6. THE FISCAL YEAR DOES NOT ALWAYS END IN DECEMBER. Raízen closes in March, and
 //      its newest statement is in the file of the following year.
 //   7. THE TRADING CODE IS TYPED BY THE COMPANY. CSN typed "4030".
+//
+// Next to the dataset comes the RECEIPT of each row: the lines as they were filed and
+// the number of the filing they came in. The page shows it when somebody opens a
+// number, and redoes the arithmetic from there. `testes/recibo.test.mjs` holds the two
+// together.
 
 // ── reading the CSV ───────────────────────────────────────────────────────
 
@@ -150,7 +155,8 @@ export function quantia(demonstracao, nome, quem) {
     const linha = demonstracao.exercicio.get(codigo)
     if (!linha) continue
     if (e.includes(linha.rotulo)) {
-      return linha.emConflito ? vazio('linhas-em-conflito') : { ...linha }
+      if (linha.emConflito) return vazio('linhas-em-conflito')
+      return { valor: linha.valor, rotulo: linha.rotulo }
     }
     if (!outra.includes(linha.rotulo)) {
       throw new Error(
@@ -163,18 +169,43 @@ export function quantia(demonstracao, nome, quem) {
   return vazio(motivo)
 }
 
+/**
+ * The line of the statement behind a quantity, AS IT WAS FILED: code, label and the
+ * digits, before any scale. `null` when the statement does not have the account.
+ *
+ * Also for the line that was refused. The receipt of an empty cell has to show what was
+ * there: in an insurer, 3.05 with the label that is not the operating result.
+ */
+export function linhaDe(demonstracao, nome) {
+  const { codigos, e } = CONTAS[nome]
+  const linhas = codigos.flatMap((conta) => {
+    const linha = demonstracao.exercicio.get(conta)
+    return linha ? [{ conta, ...linha }] : []
+  })
+  const usada = linhas.find((l) => e.includes(l.rotulo)) ?? linhas[0]
+  if (!usada) return null
+  const { conta, rotulo, entregue, emConflito } = usada
+  return { conta, rotulo, valor: entregue, ...(emConflito && { outroValor: emConflito.entregue }) }
+}
+
 // ── from the files of one year to its filings ─────────────────────────────
 
 const PECAS = ['DRE', 'BPA', 'BPP']
-const demonstracaoVazia = () => ({ exercicio: new Map(), anterior: new Map() })
+const demonstracaoVazia = () => ({ exercicio: new Map(), anterior: new Map(), escala: null })
 
 function anotar(demonstracao, r) {
-  const escala = ESCALAS[r.ESCALA_MOEDA]
-  const valor = Number(r.VL_CONTA) * escala
+  const entregue = Number(r.VL_CONTA)
+  const valor = entregue * ESCALAS[r.ESCALA_MOEDA]
   if (r.MOEDA !== 'REAL' || !Number.isFinite(valor)) {
     throw new Error(
       `${r.DENOM_CIA}: conta ${r.CD_CONTA} em ${r.MOEDA}/${r.ESCALA_MOEDA} com valor "${r.VL_CONTA}"`,
     )
+  }
+  // One scale for the whole statement, which is what lets the receipt say it once. It was
+  // so in every filing from 2021 to 2026; one that mixes the two would need another rule.
+  demonstracao.escala ??= r.ESCALA_MOEDA
+  if (demonstracao.escala !== r.ESCALA_MOEDA) {
+    throw new Error(`${r.DENOM_CIA}: ${demonstracao.escala} e ${r.ESCALA_MOEDA} na mesma entrega`)
   }
   // Rule 1: the two years of the filing, each in its own drawer. The year before
   // is not thrown away because rule 4 needs it.
@@ -183,8 +214,24 @@ function anotar(demonstracao, r) {
   // The same row twice is common and harmless. The same account with two values
   // is not: Brasil Terrenos filed its 2025 equity as 4,631,389 and as 4,471,389,
   // both adding up with the rest of the balance. Taking the last one is a guess.
-  if (jaVeio && jaVeio.valor !== valor) jaVeio.emConflito = true
-  if (!jaVeio) coluna.set(r.CD_CONTA, { valor, rotulo: r.DS_CONTA.trim() })
+  if (jaVeio && jaVeio.valor !== valor) jaVeio.emConflito = { entregue }
+  if (!jaVeio) coluna.set(r.CD_CONTA, { valor, entregue, rotulo: r.DS_CONTA.trim() })
+}
+
+/** Where the CVM serves a filing, by its number. The page builds the address from the number. */
+export const enderecoDaEntrega = (documento) =>
+  `http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=${documento}`
+
+/**
+ * The number of a filing, after checking that the address in the index is the one the
+ * page is going to build. It was, in the 4,423 rows from 2021 to 2026. The day the CVM
+ * changes it, the collection stops, and not the link of 336 receipts.
+ */
+function numeroDa(r) {
+  if (r.LINK_DOC !== enderecoDaEntrega(r.ID_DOC)) {
+    throw new Error(`${r.DENOM_CIA}: a entrega ${r.ID_DOC} mudou de endereço: ${r.LINK_DOC}`)
+  }
+  return Number(r.ID_DOC)
 }
 
 /**
@@ -200,12 +247,19 @@ export function entregasDoAno(ano, arquivo) {
   for (const r of lerCsv(arquivo.ler(`dfp_cia_aberta_${ano}.csv`))) {
     const chave = `${r.CNPJ_CIA}|${r.DT_REFER}`
     const versao = Number(r.VERSAO)
-    if (versao <= (entregas.get(chave)?.versao ?? 0)) continue
+    const documento = numeroDa(r)
+    const jaVeio = entregas.get(chave)
+    // The same version can come in twice, with two numbers: Inter & Co filed version 1
+    // of 2021 on April 20 and again on the 26th. The rows of both are in the file, and
+    // the one to cite is the last to arrive.
+    if (jaVeio && (versao - jaVeio.versao || documento - jaVeio.documento) <= 0) continue
     entregas.set(chave, {
       cnpj: r.CNPJ_CIA,
       nome: r.DENOM_CIA.trim(),
       refer: r.DT_REFER,
       versao,
+      documento,
+      recebidaEm: r.DT_RECEB,
       consolidado: demonstracaoVazia(),
       individual: demonstracaoVazia(),
     })
@@ -517,12 +571,16 @@ function porAno(entregas) {
   return [...anos.values()]
 }
 
-function companhia(entregas, papeis, canceladoEm) {
+/** What the numbers of a company are made from: which statement, which years, which scale. */
+function leituraDe(entregas) {
   const ultima = entregas.at(-1)
-  const { cnpj, nome, refer } = ultima
   const base = baseDe(ultima)
   const serie = entregas.filter((e) => preenchida(e[base]))
-  const fatores = fatoresDeEscala(serie.map((e) => e[base]))
+  return { ultima, base, serie, fatores: fatoresDeEscala(serie.map((e) => e[base])) }
+}
+
+function companhia({ ultima, base, serie, fatores }, papeis, canceladoEm) {
+  const { cnpj, nome, refer } = ultima
 
   const atual = (qual) => quantia(ultima[base], qual, nome)
   const ativoCirculante = atual('ativoCirculante')
@@ -570,6 +628,35 @@ function companhia(entregas, papeis, canceladoEm) {
           )
         : vazio('escala-indefinida'),
     },
+  }
+}
+
+/** The quantities in the formulas of the page. `ativoTotal` is in none of them. */
+const NOS_INDICADORES = Object.keys(CONTAS).filter((nome) => nome !== 'ativoTotal')
+
+/**
+ * THE RECEIPT OF A ROW, with nothing calculated in it: the filings of the years on
+ * screen, each with its number, version and date, and the lines of the newest one.
+ *
+ * `escala` is what the company declared, and `vezes` is what takes the digits to reais.
+ * In Padtec they disagree, and that is the information.
+ */
+function reciboDe({ ultima, base, serie, fatores }) {
+  const linhas = NOS_INDICADORES.map((nome) => [nome, linhaDe(ultima[base], nome)])
+  return {
+    linhas: Object.fromEntries(linhas.filter(([, linha]) => linha)),
+    entregas: serie
+      .map((e, i) => ({
+        refer: e.refer,
+        documento: e.documento,
+        versao: e.versao,
+        recebidaEm: e.recebidaEm,
+        escala: e[base].escala,
+        vezes: fatores && ESCALAS[e[base].escala] * fatores[i],
+        receita: linhaDe(e[base], 'receita')?.valor ?? null,
+        rotulo: linhaDe(e[base], 'receita')?.rotulo ?? null,
+      }))
+      .slice(-ANOS_DE_CRESCIMENTO),
   }
 }
 
@@ -621,6 +708,7 @@ export function derivar({ dfp, fca, cadastro, ano }) {
   const cancelamentos = cancelamentosDe(cadastro)
 
   const empresas = []
+  const recibos = new Map()
   const foraDoConjunto = []
   for (const cnpj of [...entregaram].sort()) {
     const entregas = porAno(porCnpj.get(cnpj))
@@ -634,7 +722,11 @@ export function derivar({ dfp, fca, cadastro, ano }) {
     const papeis = papeisDe(linhas ?? [], ultima.refer)
     const fora = motivoDeFora(ultima, linhas, papeis)
     if (fora) foraDoConjunto.push({ cnpj, nome: ultima.nome, exercicio: ultima.refer, ...fora })
-    else empresas.push(companhia(entregas, papeis, cancelamentos.get(cnpj)))
+    else {
+      const leitura = leituraDe(entregas)
+      empresas.push(companhia(leitura, papeis, cancelamentos.get(cnpj)))
+      recibos.set(cnpj, reciboDe(leitura))
+    }
   }
 
   // With no revenue in reais, at the end. The CNPJ settles the ties, so that the
@@ -646,6 +738,8 @@ export function derivar({ dfp, fca, cadastro, ano }) {
     exercicio: maisComum(empresas.map((e) => e.exercicio)),
     entregues: entregaram.size,
     empresas,
+    // In the order of the table, so that the two files change together in a diff.
+    recibos: Object.fromEntries(empresas.map(({ cnpj }) => [cnpj, recibos.get(cnpj)])),
     foraDoConjunto,
   }
 }

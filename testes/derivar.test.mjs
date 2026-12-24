@@ -98,8 +98,17 @@ test('only the newest version of a filing is read', () => {
   const linha = (versao, valor) =>
     `42.737.954/0001-21;2021-12-31;${versao};INTER & CO, INC.;REAL;MIL;2021-12-31;3.01;` +
     `Receita de Venda de Bens e/ou Serviços;${valor}`
-  const [v1, v2] = [1, 2].map((v) => `42.737.954/0001-21;2021-12-31;${v};INTER & CO, INC.\n`)
-  const texto = comTroca([linha(1, 542569), linha(1, 1)], [v1 + v1 + v2, v2 + v1 + v1])
+  const indice = AMOSTRA.match(
+    /^42\.737\.954\/0001-21;2021-12-31;\d;INTER & CO, INC\.;\d{6};.*\n/gm,
+  )
+  assert.deepEqual(
+    indice.map((l) => l.split(';')[2]),
+    ['1', '1', '2'],
+  )
+  const texto = comTroca(
+    [linha(1, 542569), linha(1, 1)],
+    [indice.join(''), indice.toReversed().join('')],
+  )
   const inter = entregasDoAno(2021, arquivos(texto)).find((e) => e.cnpj === '42.737.954/0001-21')
   assert.equal(inter.versao, 2)
   const receita = inter.consolidado.exercicio.get('3.01')
@@ -277,7 +286,7 @@ test('when nobody can tell which scale is wrong, the money is blank and the rati
 
   // Padtec without its first two years is the same doubt: one year against two.
   const semOsPrimeiros = AMOSTRA.replace(
-    /^02\.365\.069\/0001-44;202[12]-12-31;1;PADTEC HOLDING S\.A\.\n/gm,
+    /^02\.365\.069\/0001-44;202[12]-12-31;1;PADTEC HOLDING S\.A\.;1\d{5};.*\n/gm,
     '',
   )
   const padtec = na(deUmTexto(semOsPrimeiros), 'PADTEC')
@@ -496,6 +505,102 @@ test('the newest form counts: the last year, and in it the highest version', () 
   assert.deepEqual(na({ empresas }, 'PETROLEO').tickers, ['NOVO3'])
   // Whoever has not filed the new one yet keeps the form of the year before.
   assert.deepEqual(na({ empresas }, 'SENDAS').tickers, ['ASAI3'])
+})
+
+// ── the receipt ───────────────────────────────────────────────────────────
+
+const recibo = (nome, conjunto = CONJUNTO) => conjunto.recibos[na(conjunto, nome).cnpj]
+
+test('the receipt has the lines as they were filed, and the filing they came in', () => {
+  const { linhas, entregas } = recibo('PETROLEO BRASILEIRO')
+  // The digits of the file, in the thousands it declares, and not the reais of the table.
+  assert.deepEqual(linhas.lucro, {
+    conta: '3.11',
+    rotulo: 'Lucro/Prejuízo Consolidado do Período',
+    valor: 110_605_000,
+  })
+  assert.deepEqual(linhas.patrimonio, {
+    conta: '2.03',
+    rotulo: 'Patrimônio Líquido Consolidado',
+    valor: 417_587_000,
+  })
+  const { documento, versao, recebidaEm, refer, escala, vezes } = entregas.at(-1)
+  assert.deepEqual(
+    [documento, versao, recebidaEm, refer, escala, vezes],
+    [155_122, 1, '2026-03-05', '2025-12-31', 'MIL', 1000],
+  )
+  // The other end of the growth rate came in another filing, with its own number.
+  assert.equal(entregas[0].documento, 112_007)
+  assert.equal(entregas[0].receita, 452_668_000)
+})
+
+test('the profit of an insurer is cited by the code where it is, 3.13', () => {
+  const { linhas } = recibo('IRB')
+  assert.equal(linhas.lucro.conta, '3.13')
+  // The cell is empty, and the receipt shows what sits in the place of the number.
+  assert.deepEqual(linhas.operacional, {
+    conta: '3.05',
+    rotulo: 'Outras Receitas e Despesas Operacionais',
+    valor: 10_788,
+  })
+})
+
+test('the receipt says what was declared and what it was read as', () => {
+  const { entregas } = recibo('PADTEC')
+  assert.deepEqual(
+    entregas.map((e) => [e.escala, e.vezes]),
+    [
+      ['MIL', 1000],
+      ['MIL', 1000],
+      ['MIL', 1000],
+      ['UNIDADE', 1000],
+      ['UNIDADE', 1000],
+    ],
+  )
+  // Whoever really changed the scale is multiplied by what it declared in each year.
+  assert.deepEqual(
+    new Set(recibo('PROMPT').entregas.map((e) => `${e.escala} ${e.vezes}`)),
+    new Set(['UNIDADE 1', 'MIL 1000']),
+  )
+})
+
+test('the filing cited is the one the numbers came from: the highest version, the last to arrive', () => {
+  const inter = (texto) =>
+    entregasDoAno(2021, arquivos(texto)).find((e) => e.cnpj === '42.737.954/0001-21')
+  assert.deepEqual([inter(AMOSTRA).versao, inter(AMOSTRA).documento], [2, 113_864])
+  // Without version 2 there are two of version 1, received on April 20 and 26.
+  const semA2 = AMOSTRA.replace(
+    /^42\.737\.954\/0001-21;2021-12-31;2;INTER & CO, INC\.;\d{6};.*\n/m,
+    '',
+  )
+  const [a, b] = semA2.match(/^42\.737\.954\/0001-21;2021-12-31;1;INTER & CO, INC\.;\d{6};.*\n/gm)
+  for (const texto of [semA2, semA2.replace(a + b, b + a)]) {
+    assert.deepEqual([inter(texto).documento, inter(texto).recebidaEm], [113_966, '2022-04-26'])
+  }
+})
+
+test('an account filed with two values keeps both for the receipt', () => {
+  const linha = /^.*PETROLEO BRASILEIRO.*;REAL;MIL;2025-12-31;2\.03;.*;417587000$/m.exec(AMOSTRA)[0]
+  const conjunto = deUmTexto(comTroca([linha, `${linha}\n${linha.replace('417587000', '7')}`]))
+  const { valor, outroValor } = recibo('PETROLEO BRASILEIRO', conjunto).linhas.patrimonio
+  assert.deepEqual([valor, outroValor], [417_587_000, 7])
+})
+
+test('a filing that moved, or that mixes scales, stops the collection', () => {
+  assert.throws(
+    () => deUmTexto(comTroca(['aspx?CodigoInstituicao=1', 'aspx?CodigoInstituicao=2'])),
+    /mudou de endereço/,
+  )
+  assert.throws(
+    () =>
+      deUmTexto(
+        comTroca([
+          'MRS LOGISTICA S.A.;REAL;MIL;2025-12-31;2.03',
+          'MRS LOGISTICA S.A.;REAL;UNIDADE;2025-12-31;2.03',
+        ]),
+      ),
+    /MRS LOGISTICA.*MIL e UNIDADE na mesma entrega/,
+  )
 })
 
 // ── nobody disappears ─────────────────────────────────────────────────────

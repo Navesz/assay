@@ -1,0 +1,171 @@
+// THE RECEIPT AGAINST THE TABLE, for every cell that is published.
+//
+// `lib/recibo.ts` does the sum again from the filed digits. The answer in
+// `empresas.json` was done in the collector, by other code, in reais. If the receipt
+// cited a line the number did not come from, the two would not meet.
+
+import { strict as assert } from 'node:assert'
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
+const lerJson = (rel) => JSON.parse(readFileSync(join(RAIZ, rel), 'utf8'))
+const { enderecoDaEntrega, enderecoDoRecibo, lerEndereco, reciboDe } = await import(
+  pathToFileURL(join(RAIZ, 'lib', 'recibo.ts')).href
+)
+const { enderecoDaEntrega: doIndice } = await import(
+  pathToFileURL(join(RAIZ, 'ferramental', 'derivar.mjs')).href
+)
+
+const { empresas } = lerJson('conteudo/empresas.json')
+const { recibos } = lerJson('conteudo/recibos.json')
+const INDICADORES = Object.keys(empresas[0].indicadores)
+const COLUNAS = ['receita', ...INDICADORES]
+
+const cia = (nome) => empresas.find((e) => e.nome.startsWith(nome))
+const recibo = (nome, coluna) => reciboDe(coluna, recibos[cia(nome).cnpj])
+const digitos = (parcelas) => parcelas.map((p) => [p.operacao, p.linha.conta, p.linha.valor])
+
+test('every company has its receipt, and no receipt is left over', () => {
+  assert.deepEqual(
+    Object.keys(recibos),
+    empresas.map((e) => e.cnpj),
+  )
+  for (const { nome, cnpj, exercicio } of empresas) {
+    assert.equal(recibos[cnpj].entregas.at(-1).refer, exercicio, nome)
+  }
+})
+
+test('the arithmetic of every receipt gives the number in the cell', () => {
+  let conferidos = 0
+  for (const { nome, cnpj, receita, indicadores } of empresas) {
+    for (const coluna of COLUNAS) {
+      const valor = coluna === 'receita' ? receita : indicadores[coluna].valor
+      if (valor === null) continue
+      const { conta } = reciboDe(coluna, recibos[cnpj])
+      const erro = Math.abs(conta - valor)
+      assert.ok(erro <= Math.abs(valor) * 1e-12, `${nome}, ${coluna}: ${conta} and ${valor}`)
+      conferidos++
+    }
+  }
+  // Two thousand cells, and not a loop that went past all of them.
+  assert.ok(conferidos > empresas.length * 6, `only ${conferidos} cells`)
+})
+
+test('the receipt of an empty cell has the line that explains the reason', () => {
+  const linhaDe = (r, quantia) => r.parcelas.find((p) => p.quantia === quantia).linha
+  const conferir = {
+    'patrimonio-negativo': (r) => linhaDe(r, 'patrimonio').valor < 0,
+    'receita-zero': (r) => linhaDe(r, 'receita').valor === 0 && r.conta === null,
+    'receita-negativa': (r) => linhaDe(r, 'receita').valor < 0,
+    'sem-passivo-circulante': (r) => linhaDe(r, 'passivoCirculante').valor === 0,
+    'conta-diferente': (r) =>
+      linhaDe(r, 'operacional').rotulo === 'Outras Receitas e Despesas Operacionais',
+    'serie-curta': (r) => r.parcelas.length === 1,
+    'receita-sem-base': (r) => r.parcelas.some((p) => p.linha.valor <= 0),
+  }
+  for (const { nome, cnpj, indicadores } of empresas) {
+    for (const [coluna, { motivo }] of Object.entries(indicadores)) {
+      if (!motivo) continue
+      assert.ok(conferir[motivo], `no check for "${motivo}", in ${nome}`)
+      assert.ok(conferir[motivo](reciboDe(coluna, recibos[cnpj])), `${nome}, ${coluna}: ${motivo}`)
+    }
+  }
+})
+
+test('the sum the table refuses is on the receipt: a loss over a negative equity', () => {
+  const { parcelas, conta } = recibo('ALLIANÇA', 'retornoSobrePatrimonio')
+  assert.ok(parcelas.every((p) => p.linha.valor < 0))
+  assert.equal((conta * 100).toFixed(1), '543.9')
+  assert.equal(cia('ALLIANÇA').indicadores.retornoSobrePatrimonio.valor, null)
+})
+
+test('leverage adds the two liabilities before dividing', () => {
+  const { parcelas } = recibo('PETROLEO BRASILEIRO', 'alavancagem')
+  assert.deepEqual(digitos(parcelas), [
+    ['', '2.01', 198_368_000],
+    ['+', '2.02', 607_434_000],
+    ['÷', '2.03', 417_587_000],
+  ])
+})
+
+test('a growth rate cites two filings, and names the years it goes past', () => {
+  const { parcelas, anos, foraDaConta } = recibo('PETROLEO BRASILEIRO', 'crescimentoDeReceita')
+  assert.deepEqual(
+    parcelas.map((p) => [p.operacao, p.entrega.refer, p.linha.valor, p.entrega.documento]),
+    [
+      ['', '2025-12-31', 497_549_000, 155_122],
+      ['÷', '2021-12-31', 452_668_000, 112_007],
+    ],
+  )
+  assert.equal(anos, 4)
+  assert.deepEqual(
+    foraDaConta.map((e) => e.refer.slice(0, 4)),
+    ['2022', '2023', '2024'],
+  )
+})
+
+test('a growth rate leaves out the years when the account was something else', () => {
+  const { parcelas, anos, foraDaConta } = recibo('IRB', 'crescimentoDeReceita')
+  assert.equal(parcelas[1].entrega.refer, '2023-12-31')
+  assert.equal(anos, 2)
+  assert.deepEqual(
+    foraDaConta.map((e) => e.refer.slice(0, 4)),
+    ['2021', '2022', '2024'],
+  )
+})
+
+test('two ends in different scales meet in reais', () => {
+  const entrega = (refer, escala, vezes, receita) => ({
+    refer: `${refer}-12-31`,
+    escala,
+    vezes,
+    receita,
+    rotulo: 'Receita',
+  })
+  const { conta } = reciboDe('crescimentoDeReceita', {
+    linhas: {},
+    entregas: [entrega(2024, 'UNIDADE', 1, 2_000_000), entrega(2025, 'MIL', 1000, 3_000)],
+  })
+  assert.equal(conta, 0.5)
+  // Nobody knows which scale is right: no sum.
+  const { conta: semEscala } = reciboDe('crescimentoDeReceita', {
+    linhas: {},
+    entregas: [entrega(2024, 'UNIDADE', null, 2), entrega(2025, 'MIL', null, 3)],
+  })
+  assert.equal(semEscala, null)
+})
+
+test('an account filed with two values gives no sum', () => {
+  const linhas = {
+    lucro: { conta: '3.11', rotulo: 'Lucro', valor: 1 },
+    patrimonio: { conta: '2.03', rotulo: 'Patrimônio', valor: 2, outroValor: 3 },
+  }
+  assert.equal(reciboDe('retornoSobrePatrimonio', { linhas, entregas: [{}] }).conta, null)
+})
+
+test('the address of a receipt opens the same receipt, by any code of the company', () => {
+  const abrir = (endereco) => {
+    const lido = lerEndereco(endereco, empresas, COLUNAS)
+    return lido && [lido.companhia.nome, lido.coluna]
+  }
+  for (const companhia of empresas) {
+    for (const coluna of COLUNAS) {
+      assert.deepEqual(abrir(enderecoDoRecibo(companhia, coluna)), [companhia.nome, coluna])
+    }
+  }
+  const petrobras = [cia('PETROLEO BRASILEIRO').nome, 'margemLiquida']
+  assert.deepEqual(abrir('#PETR3/margemLiquida'), petrobras)
+  assert.deepEqual(abrir('#petr4/margemLiquida'), petrobras)
+  assert.deepEqual(abrir('#33000167000101/margemLiquida'), petrobras)
+  assert.deepEqual(abrir('#BRFS3/receita'), ['BRF S.A.', 'receita'])
+  for (const outro of ['', '#', '#PETR4', '#PETR4/preco', '#XXXX3/receita', '#PETR4/receita/x']) {
+    assert.equal(abrir(outro), null, outro)
+  }
+})
+
+test('the page and the collector agree on where the CVM keeps a filing', () => {
+  assert.equal(enderecoDaEntrega(155122), doIndice(155122).replace('http://', 'https://'))
+})
