@@ -588,6 +588,20 @@ body {
   }
 }
 
+/* The narrowest phones. "62.343,8%" struck out, with the stroke past its ends, takes 74px,
+   and a "†" hangs 8px outside of its number: at 320 they went past the frame, and the table
+   seemed to have more to the side. */
+@media (max-width: 24rem) {
+  .tabela,
+  .painel-tabela {
+    --coluna-da-companhia: 42%;
+  }
+  .numero {
+    margin: 0;
+    padding: 0.5rem 0.625rem 0.5rem 0.25rem;
+  }
+}
+
 /* THE FOCUS, the same everywhere: a ring outside the thing, in a color that is on both
    the dark page and the paper at more than 3:1. */
 :focus-visible {

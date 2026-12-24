@@ -864,14 +864,7 @@ naAba('nothing sticks out of the side of the page, at any width', NOTEBOOK, asyn
     })
     // The receipt follows the window: beside the table, and over the page when it narrows.
     assert.equal((await aba.esperar(reciboNaTela)).naCaixa, width < 1360, `at ${width}`)
-    const { sobra, mais, cabe } = await aba.rodar(() => {
-      const painel = document.querySelector('.painel-tabela')
-      return {
-        sobra: document.documentElement.scrollWidth - innerWidth,
-        mais: painel.parentElement.hasAttribute('data-mais'),
-        cabe: painel.scrollWidth <= painel.clientWidth + 1,
-      }
-    })
+    const sobra = await aba.rodar(() => document.documentElement.scrollWidth - innerWidth)
     assert.equal(sobra, 0, `${sobra}px at ${width}`)
     // A row with a fraction of a pixel loses the rule under it once it has moved.
     const quebradas = await aba.rodar(
@@ -881,10 +874,50 @@ naAba('nothing sticks out of the side of the page, at any width', NOTEBOOK, asyn
           .filter((altura) => altura % 1 !== 0).length,
     )
     assert.equal(quebradas, 0, `${quebradas} rows with a fraction of a pixel at ${width}`)
-    // Where the columns do not fit, the edge says there is more.
-    assert.equal(mais, !cabe, `at ${width}`)
+    // Where the columns do not fit, the edge says there is more. An observer says it, in its
+    // own turn after the window changed: waited for, and not read in the middle.
+    await aba.esperar(() => {
+      const painel = document.querySelector('.painel-tabela')
+      const cabe = painel.scrollWidth <= painel.clientWidth + 1
+      return painel.parentElement.hasAttribute('data-mais') === !cabe
+    })
   }
 })
+
+for (const pagina of PAGINAS) {
+  naAba(
+    `${pagina} on a small phone no number of any column goes past the frame`,
+    { largura: 320, altura: 700 },
+    async (aba) => {
+      await aba.abrir(pagina)
+      for (const width of [320, 360, 390]) {
+        await aba.pedir('Emulation.setDeviceMetricsOverride', {
+          width,
+          height: 700,
+          deviceScaleFactor: 1,
+          mobile: true,
+        })
+        await aba.esperar((w) => innerWidth === w, width)
+        for (const qual of ['conferida', 'ingenua']) {
+          await aba.tocar(`.chave [data-qual=${qual}]`)
+          await aba.esperar((q) => document.querySelector('.quadro').dataset.ordem === q, qual)
+          for (let n = 1; n <= TEXTOS[pagina].lista.length; n++) {
+            await aba.tocar(`.escolha label:nth-of-type(${n})`)
+            await aba.esperar(
+              (i) => document.querySelector(`.escolha label:nth-of-type(${i}) :checked`) !== null,
+              n,
+            )
+            const passou = await aba.rodar(() => {
+              const painel = document.querySelector('.painel-tabela')
+              return painel.scrollWidth - painel.clientWidth
+            })
+            assert.equal(passou, 0, `${passou}px at ${width}, column ${n}, ${qual}`)
+          }
+        }
+      }
+    },
+  )
+}
 
 naAba(
   'at 1920 the receipt is whole on the first screen, beside the table',
