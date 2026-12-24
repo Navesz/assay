@@ -138,11 +138,10 @@ export async function abrirChrome(caminho, perfil) {
     })
     if (celular) await pedir('Emulation.setTouchEmulationEnabled', { enabled: true })
     if (!script) await pedir('Emulation.setScriptExecutionDisabled', { value: true })
-    if (!movimento) {
-      await pedir('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
-      })
-    }
+    // Said either way: a server with no screen asks for less movement by itself.
+    await pedir('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: movimento ? 'no-preference' : 'reduce' }],
+    })
 
     /** Runs in the page. A function with its arguments, or an expression. */
     const rodar = async (oque, ...argumentos) => {

@@ -100,7 +100,7 @@ export function Recibo({
           {indicador?.nome ?? r.contas.receita}
         </h2>
         <p className="mt-0.5 text-[13px] text-[var(--papel-suave)]">
-          {r.bases[companhia.base as keyof typeof r.bases]},{' '}
+          {r.bases[companhia.base as keyof typeof r.bases]}{' '}
           {preencher(r.exercicio, { data: f.data(companhia.exercicio) })}
         </p>
 
@@ -150,7 +150,7 @@ export function Recibo({
                   <s className="font-mono text-base">{escrever(recibo.conta)}</s>
                 </p>
               )}
-              <p className="text-right text-2xl leading-tight font-semibold tracking-tight">
+              <p className="text-right text-2xl leading-tight font-semibold tracking-tight first-letter:uppercase">
                 {motivo.curto}
               </p>
               <p className="mt-2 text-[13px] leading-relaxed">{motivo.texto}</p>
@@ -241,7 +241,7 @@ function Linha({ parcela, ano, r, f }: { parcela: Parcela; ano: boolean; r: R; f
         {nome}
         {ano && ` ${entrega.refer.slice(0, 4)}`}
       </span>
-      <span className="text-sm whitespace-nowrap tabular-nums">
+      <span className="text-right text-sm whitespace-nowrap">
         {operacao && <span className="mr-2 text-[var(--papel-suave)]">{operacao}</span>}
         <Valor linha={linha} f={f} />
       </span>
@@ -310,8 +310,13 @@ function Copiar({ endereco, r }: { endereco: string; r: R }) {
   const [copiado, setCopiado] = useState<string | null>(null)
   const copiar = async () => {
     const { origin, pathname } = window.location
-    await navigator.clipboard.writeText(`${origin}${pathname}${endereco}`)
-    setCopiado(endereco)
+    try {
+      await navigator.clipboard.writeText(`${origin}${pathname}${endereco}`)
+      setCopiado(endereco)
+    } catch {
+      // A browser that does not let the page copy. In the address bar the reader can.
+      window.location.hash = endereco
+    }
   }
   return (
     <p className="papel-parte text-[13px]">

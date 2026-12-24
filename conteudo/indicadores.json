@@ -43,8 +43,8 @@
     },
     "lidoComo": "declarado em {declarada}, lido em {lida}",
     "bases": {
-      "consolidado": "consolidada",
-      "individual": "individual"
+      "consolidado": "Demonstração consolidada",
+      "individual": "Demonstração individual"
     },
     "exercicio": "até {data}",
     "taxa": "por ano, em {anos} anos",

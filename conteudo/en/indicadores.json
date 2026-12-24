@@ -43,8 +43,8 @@
     },
     "lidoComo": "declared in {declarada}, read in {lida}",
     "bases": {
-      "consolidado": "consolidated",
-      "individual": "parent company only"
+      "consolidado": "Consolidated statement",
+      "individual": "Parent company statement"
     },
     "exercicio": "to {data}",
     "taxa": "a year, over {anos} years",

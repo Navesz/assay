@@ -78,11 +78,12 @@ const reciboNaTela = () => {
   const aberto = document.querySelector('a[aria-current]')?.hash ?? ''
   if (location.hash !== aberto) return null
   const papel = [...document.querySelectorAll('.papel')].find((p) => p.checkVisibility())
-  if (!papel) return null
+  // The lines have arrived...
+  if (!papel?.querySelector('ol li')) return null
   const [topo, bandeja] = [papel, papel.closest('dialog, aside')].map((e) =>
     e.getBoundingClientRect(),
   )
-  // Printed to the end: the paper is no longer above the slot it comes out of.
+  // ...and it is printed to the end: the paper is no longer above the slot it comes out of.
   if (papel.closest('.impressora')?.getAnimations().length || topo.top < bandeja.top - 1)
     return null
   return {
@@ -198,7 +199,7 @@ naAba('the lines that do not arrive are said, and asked for again', NOTEBOOK, as
   const { falhou, denovo } = TEXTOS['/'].recibo
   await aba.esperar((t) => document.querySelector('.papel').innerText.includes(t), falhou)
   // What is known without the lines is already there.
-  assert.equal((await aba.esperar(reciboNaTela)).valor, '5,5%')
+  assert.equal(await aba.rodar(() => document.querySelector('.papel-valor').textContent), '5,5%')
   await aba.pedir('Network.emulateNetworkConditions', {
     offline: false,
     latency: 0,
@@ -211,6 +212,34 @@ naAba('the lines that do not arrive are said, and asked for again', NOTEBOOK, as
   await aba.esperar(() => document.querySelectorAll('.papel ol li').length === 2)
   aba.erros.length = 0 // the browser says it was offline, and it was
 })
+
+naAba(
+  'the link of a receipt can be copied, also of the one nobody opened',
+  NOTEBOOK,
+  async (aba) => {
+    await aba.abrir('/en/')
+    const { copiar, copiado } = TEXTOS['/en/'].recibo
+    // Into a variable, and not into the clipboard of whoever is running this.
+    await aba.rodar(() => {
+      navigator.clipboard.writeText = async (texto) => {
+        window.copiado = texto
+      }
+    })
+    const apertar = (t) => {
+      ;[...document.querySelectorAll('.papel button')].find((b) => b.textContent === t).click()
+    }
+    await aba.rodar(apertar, copiar)
+    await aba.esperar((t) => document.querySelector('.papel').innerText.includes(t), copiado)
+    const link = await aba.rodar(() => window.copiado)
+    assert.equal(link, `${site.endereco}/en/#PETR3/retornoSobrePatrimonio`)
+    // Where the browser does not let it, the address goes to where it can be copied from.
+    await aba.rodar(() => {
+      navigator.clipboard.writeText = () => Promise.reject(new Error('NotAllowedError'))
+    })
+    await aba.rodar(apertar, copiar)
+    await aba.esperar(() => location.hash === '#PETR3/retornoSobrePatrimonio')
+  },
+)
 
 // ── the keyboard ──────────────────────────────────────────────────────────
 
@@ -288,7 +317,13 @@ naAba(
       assert.ok(await aba.rodar(descoberto), `PageUp ${n + 1}`)
     }
 
+    // How to do it is said to whoever is doing it, and only then.
+    const dica = () => getComputedStyle(document.querySelector('.dica')).visibility
+    assert.equal(await aba.rodar(dica), 'visible')
+
     await aba.tecla('Home', 2)
+    await aba.tecla(' ')
+    assert.equal((await aba.esperar(reciboNaTela)).titulo, 'Receita')
     await aba.tecla('ArrowRight')
     await aba.tecla('Enter')
     const recibo = await aba.esperar(reciboNaTela)
@@ -298,6 +333,7 @@ naAba(
     // One stop for two thousand links: the next Tab leaves the table, and then gets to the paper.
     await aba.tecla('Tab')
     assert.equal(await aba.rodar(() => document.activeElement.closest('.tabela')), null)
+    assert.equal(await aba.rodar(dica), 'hidden')
     await aba.tecla('Tab')
     assert.ok(await aba.rodar(() => document.activeElement.closest('.papel') !== null))
   },
@@ -375,6 +411,8 @@ naAba('on a phone a tap sorts, opens, closes, and picks the indicator', CELULAR,
   assert.deepEqual(naTela, [0, 1, 2])
 
   const chave = await aba.rodar(primeira)
+  const passo = () => window.navigation.currentEntry.index
+  const antes = await aba.rodar(passo)
   await aba.tocar(`a[href="${chave}"]`)
   assert.equal((await aba.esperar(reciboNaTela)).naCaixa, true)
   // Back closes it, which is how things close on a phone...
@@ -385,6 +423,7 @@ naAba('on a phone a tap sorts, opens, closes, and picks the indicator', CELULAR,
   await aba.esperar(reciboNaTela)
   await aba.tocar('.papel-fechar')
   await aba.esperar(() => !document.querySelector('dialog') && location.hash === '')
+  assert.equal(await aba.rodar(passo), antes)
 })
 
 naAba(
@@ -443,13 +482,13 @@ naAba('each page links to the other, and an open receipt goes along', NOTEBOOK, 
   await aba.abrir('/#VALE3/liquidezCorrente')
   const emPortugues = await aba.esperar(reciboNaTela)
   await aba.tocar('header nav a')
-  await aba.esperar(() => document.documentElement.lang === 'en')
+  await aba.esperar(() => document.documentElement?.lang === 'en')
   const emIngles = await aba.esperar(reciboNaTela)
   assert.equal(emIngles.empresa, emPortugues.empresa)
   assert.equal(emIngles.titulo, 'Current ratio')
   assert.equal(emIngles.valor, emPortugues.valor.replace(',', '.'))
   await aba.tocar('header nav a')
-  await aba.esperar(() => document.documentElement.lang === 'pt-BR')
+  await aba.esperar(() => document.documentElement?.lang === 'pt-BR')
   assert.deepEqual(await aba.esperar(reciboNaTela), emPortugues)
 })
 
@@ -539,7 +578,9 @@ naAba(
     await abrirRecibo(aba, '#VALE3/receita')
     const animacao = () => getComputedStyle(document.querySelector('.impressora')).animationName
     assert.equal(await aba.rodar(animacao), 'none')
-    await aba.pedir('Emulation.setEmulatedMedia', { features: [] })
+    await aba.pedir('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    })
     assert.equal(await aba.rodar(animacao), 'imprimir')
   },
 )
@@ -554,5 +595,9 @@ naAba(
       (await aba.pedir('DOM.querySelectorAll', { nodeId: root.nodeId, selector })).nodeIds.length
     assert.equal(await quantos('.tabela tbody tr'), empresas.length)
     assert.equal(await quantos('aside .papel ol li'), 2)
+    // What a screen reader goes by: the name of the table, of each column and of each row.
+    assert.equal(await quantos('.tabela > caption'), 1)
+    assert.equal(await quantos('.tabela thead th[scope=col] > button'), 8)
+    assert.equal(await quantos('.tabela tbody th[scope=row]'), empresas.length)
   },
 )

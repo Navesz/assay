@@ -205,7 +205,7 @@ export function Companhias({
         {children}
 
         <div className="flex min-h-0 flex-1 flex-col gap-3 sm:gap-4">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <label className="min-w-0 flex-1">
               <span className="sr-only">{r.busca}</span>
               <input
@@ -246,7 +246,7 @@ export function Companhias({
             .tabela td:nth-child(${posicaoDe(coluna)}) { color: var(--tinta) }
           `}</style>
 
-          <Painel nome={t.tabela.nome}>
+          <Painel nome={t.tabela.nome} dica={t.tabela.teclado}>
             <table className="tabela" onPointerEnter={() => registros ?? pedir()}>
               <caption className="sr-only">
                 {t.tabela.legenda} {t.tabela.teclado}
@@ -442,7 +442,15 @@ const Linha = memo(function Linha({
  * `data-mais` goes straight to the element: a render of the page per pixel scrolled is
  * how a table starts to drag.
  */
-function Painel({ nome, children }: { nome: string; children: React.ReactNode }) {
+function Painel({
+  nome,
+  dica,
+  children,
+}: {
+  nome: string
+  dica: string
+  children: React.ReactNode
+}) {
   const moldura = useRef<HTMLDivElement>(null)
   const painel = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -465,6 +473,10 @@ function Painel({ nome, children }: { nome: string; children: React.ReactNode })
       <div ref={painel} className="painel-tabela" tabIndex={0} role="region" aria-label={nome}>
         {children}
       </div>
+      {/* The caption says the same to whoever listens to the page. */}
+      <p aria-hidden="true" className="dica">
+        {dica}
+      </p>
     </div>
   )
 }
