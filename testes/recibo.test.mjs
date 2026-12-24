@@ -26,7 +26,7 @@ const { enderecoDaEntrega: doIndice } = await import(
 
 const { formatosDe } = await import(pathToFileURL(join(RAIZ, 'lib', 'formatos.ts')).href)
 const { AMOSTRA, deUmTexto } = await import('./amostra.mjs')
-const { grandezas, lista } = lerJson('conteudo/indicadores.json')
+const { grandezas, lista, semNumero } = lerJson('conteudo/indicadores.json')
 const f = formatosDe('pt-BR', grandezas)
 const { empresas } = lerJson('conteudo/empresas.json')
 const { recibos } = lerJson('conteudo/recibos.json')
@@ -73,6 +73,7 @@ test('the receipt of an empty cell has the line that explains the reason', () =>
   const linhaDe = (r, quantia) => r.parcelas.find((p) => p.quantia === quantia).linha
   const conferir = {
     'patrimonio-negativo': (r) => linhaDe(r, 'patrimonio').valor < 0,
+    'patrimonio-zero': (r) => linhaDe(r, 'patrimonio').valor === 0,
     'receita-zero': (r) => linhaDe(r, 'receita').valor === 0 && r.conta === null,
     'receita-negativa': (r) => linhaDe(r, 'receita').valor < 0,
     'sem-passivo-circulante': (r) => linhaDe(r, 'passivoCirculante').valor === 0,
@@ -80,7 +81,13 @@ test('the receipt of an empty cell has the line that explains the reason', () =>
     'serie-curta': (r) => r.parcelas.length === 1,
     'um-ano-nesta-base': (r) => r.parcelas.length === 1 && r.foraDaConta.length === 0,
     'receita-sem-base': (r) => r.parcelas.some((p) => p.linha.valor <= 0),
+    'escala-indefinida': (r) => r.parcelas.every((p) => p.entrega.vezes === null),
+    'linhas-em-conflito': (r) => r.parcelas.some((p) => p.linha?.outroValor !== undefined),
+    'conta-ausente': (r) => r.parcelas.some((p) => p.linha === null),
   }
+  // Also the reasons nobody has this year: the first company to bring one would find the
+  // suite without a word for it.
+  assert.deepEqual(Object.keys(conferir).sort(), semNumero.motivos.map((m) => m.chave).sort())
   for (const { nome, cnpj, indicadores } of empresas) {
     for (const [coluna, { motivo }] of Object.entries(indicadores)) {
       if (!motivo) continue
@@ -95,7 +102,7 @@ test('the receipt of an empty cell has the line that explains the reason', () =>
  * is a rule somebody has to write down before it is published.
  */
 const POR_QUE_RISCA = [
-  ...['patrimonio-negativo', 'patrimonio-zero', 'receita-negativa', 'conta-diferente'],
+  ...['patrimonio-negativo', 'receita-negativa', 'receita-sem-base', 'conta-diferente'],
   ...['escala-indefinida', 'escala', 'outra-medida'],
 ]
 

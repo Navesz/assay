@@ -40,6 +40,7 @@ with its reason. Then the ranking is done again without them.
 |---|---|
 | return on equity and leverage, with equity below zero | the sign turns a loss into a return, and a debt into none |
 | both margins, with revenue below zero | the same: a loss over a negative number comes out positive |
+| a growth rate between two revenues below zero | a bigger loss would read as growth |
 | the operating margin of an insurer | that code holds another account in its chart |
 | an amount, or a growth rate, in the wrong scale | the company filed thousands and declared units |
 | a growth rate across two measures | the account changed its meaning halfway |
