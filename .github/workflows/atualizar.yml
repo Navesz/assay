@@ -1,0 +1,106 @@
+# THE DATA, CHECKED AGAINST THE CVM EVERY MONDAY. The site was three months behind in
+# December 2026 because collecting was something somebody had to remember.
+#
+# WHEN NOTHING CHANGED IT WRITES NOTHING, opens nothing, and the run is the record that
+# somebody looked. The page links to the list of runs for that reason. When something
+# changed it opens a pull request that says, company by company, the old value and the new
+# one, and a person decides. It never merges, and it never writes on main.
+#
+# WHAT IT NEEDS FROM THE REPOSITORY, once and outside this file: Settings › Actions ›
+# General › "Allow GitHub Actions to create and approve pull requests". Without it the
+# branch goes up and `gh pr create` fails saying exactly that. No secret besides the token
+# every run already has.
+#
+# GITHUB TURNS OFF THE SCHEDULE of a public repository after 60 days with no activity in
+# it, with an e-mail to whoever wrote the file. The `Run workflow` button turns it back on,
+# and the date of the last run, one click from the table, is where it shows.
+#
+# The names are Portuguese for the reason written in `verificar.yml`.
+
+name: atualizar
+
+on:
+  schedule:
+    # 06:17 on Mondays in São Paulo. Not on the hour: at :00 the queue of GitHub is at its
+    # longest and scheduled runs are dropped.
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atualizar
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    name: coletar e propor
+    runs-on: ubuntu-latest
+    # 8 seconds on 2026-12-24 with the files already here. On a runner they never are, and
+    # the rest of the time is 66 MB from the CVM.
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      # To start `verificar.yml` on the branch. See the last step.
+      actions: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Whatever branch the button was pressed on: the comparison is with what is live.
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # No `npm ci`: the collector uses nothing but Node.
+      - name: coletar
+        run: node ferramental/coletar.mjs
+
+      - name: comparar
+        id: comparar
+        run: |
+          node ferramental/diferenca.mjs --corpo "$RUNNER_TEMP/corpo.md" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/corpo.md" >> "$GITHUB_STEP_SUMMARY"
+
+      # The names of the companies get here as environment variables and as a file, and never
+      # inside the script: they were typed by strangers.
+      - name: propor
+        if: steps.comparar.outputs.mudou == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAMO: ${{ steps.comparar.outputs.ramo }}
+          TITULO: ${{ steps.comparar.outputs.titulo }}
+        run: |
+          set -euo pipefail
+          # Last week's proposal may still be open. With the same data in it there is
+          # nothing to add; with other data a new one goes up next to it, and closing the
+          # old one is up to whoever reads: there may be somebody's commits on it.
+          aberta=$(gh pr list --state open --base main --limit 100 --json number,headRefName \
+            --jq '[.[] | select(.headRefName | startswith("dados/cvm-"))][0] // empty | "\(.number) \(.headRefName)"')
+          if [ -n "$aberta" ]; then
+            git fetch --quiet --depth 1 origin "${aberta#* }"
+            if node ferramental/diferenca.mjs --contra FETCH_HEAD | grep -qx 'mudou=false'; then
+              echo "A #${aberta%% *} já traz estes dados." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            printf '\nTraz tudo o que está na #%s, que pode ser fechada.\n' "${aberta%% *}" \
+              >> "$RUNNER_TEMP/corpo.md"
+          fi
+
+          node ferramental/imagens.mjs
+          git switch --quiet --create "$RAMO"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # By name: `imagens.mjs` also writes the PNGs, which do not depend on the data.
+          git add conteudo README.md docs/assets/assay-sample.svg
+          git commit --quiet --message "$TITULO"
+          git push --quiet origin "$RAMO"
+          gh pr create --base main --head "$RAMO" --title "$TITULO" \
+            --body-file "$RUNNER_TEMP/corpo.md"
+          # What this token opens does not start other workflows, and the two required
+          # checks would wait forever. Starting one by hand is allowed.
+          gh workflow run verificar.yml --ref "$RAMO"
