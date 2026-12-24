@@ -1,6 +1,14 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
+/* NO `shadcn/tailwind.css`, and no `shadcn` in package.json: the package is the
+   CLI, and it was being installed whole for one stylesheet from which no element
+   on this page used a rule. On 2026-12-24 it accounted for 225 of the 675
+   packages in the lockfile. `npx shadcn@latest add` works without it.
+
+   THE TRAP LEFT BEHIND: that sheet is where the `data-horizontal:` and
+   `data-vertical:` variants come from, and `add` does not bring them. Without the
+   variant the class matches nothing, in silence. A component that uses one, such
+   as `tabs`, needs it declared here with `@custom-variant`. */
 
 @custom-variant dark (&:is(.dark *));
 
