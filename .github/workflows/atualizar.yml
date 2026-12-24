@@ -51,6 +51,9 @@ jobs:
         with:
           # Whatever branch the button was pressed on: the comparison is with what is live.
           ref: main
+          # Some weeks the page is built here, by a few hundred packages, and none of them has
+          # any business with a token that writes. `propor` brings its own.
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         with:
@@ -66,6 +69,19 @@ jobs:
           node ferramental/diferenca.mjs --corpo "$RUNNER_TEMP/corpo.md" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/corpo.md" >> "$GITHUB_STEP_SUMMARY"
 
+      # The pictures of the README and the card of a shared link have numbers in them. When one
+      # of those numbers changed, they are taken again, of the page built with the new ones.
+      # Most weeks none did, and nothing is installed.
+      - name: retratar
+        if: steps.comparar.outputs.mudou == 'true'
+        run: |
+          set -euo pipefail
+          if ! node ferramental/vitrine.mjs --conferir; then
+            npm ci --ignore-scripts
+            npm run build
+            node ferramental/vitrine.mjs
+          fi
+
       # The names of the companies get here as environment variables and as a file, and never
       # inside the script: they were typed by strangers.
       - name: propor
@@ -77,6 +93,7 @@ jobs:
           TITULO: ${{ steps.comparar.outputs.titulo }}
         run: |
           set -euo pipefail
+          gh auth setup-git
           # Last week's proposal may still be open. With the same data in it there is
           # nothing to add; with other data a new one goes up next to it, and closing the
           # old one is up to whoever reads: there may be somebody's commits on it.
@@ -92,12 +109,11 @@ jobs:
               >> "$RUNNER_TEMP/corpo.md"
           fi
 
-          node ferramental/imagens.mjs
           git switch --quiet --create "$RAMO"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          # By name: `imagens.mjs` also writes the PNGs, which do not depend on the data.
-          git add conteudo README.md docs/assets/assay-sample.svg
+          # By name, and not everything the build left behind.
+          git add conteudo README.md docs/assets public/og.png public/og-en.png
           git commit --quiet --message "$TITULO"
           git push --quiet origin "$RAMO"
           gh pr create --base main --head "$RAMO" --title "$TITULO" \
