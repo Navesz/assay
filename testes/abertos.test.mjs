@@ -11,6 +11,8 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
+import { AMOSTRA, deUmTexto } from './amostra.mjs'
+
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ler = (...rel) => readFileSync(join(RAIZ, ...rel), 'utf8')
 const lerJson = (rel) => JSON.parse(ler('conteudo', rel))
@@ -24,7 +26,12 @@ const { recibos } = lerJson('recibos.json')
 const dicionario = formaDoDicionario(lerJson('dicionario.json'), 'dicionario')
 const glossarios = { pt: lerJson('indicadores.json'), en: lerJson('en/indicadores.json') }
 const linhas = empresas.map((c) => linhaDe(c, recibos[c.cnpj], 'ODbL-1.0; CVM'))
-const linhaDa = (codigo) => linhas.find((l) => l.codigos.split(' ').includes(codigo))
+/** The companies named below are asked of the sample: the published ones change. */
+const DA_AMOSTRA = deUmTexto(AMOSTRA)
+const linhaDa = (nome) => {
+  const c = DA_AMOSTRA.empresas.find((e) => e.nome.startsWith(nome))
+  return linhaDe(c, DA_AMOSTRA.recibos[c.cnpj], 'ODbL-1.0; CVM')
+}
 const campos = camposDe(dicionario, glossarios)
 const ONDE = { pagina: 'https://x', fonteUrl: 'https://y', versao: '2026-12-24' }
 
@@ -63,26 +70,45 @@ test('a blank is never alone, and a number never has the reason of a blank', () 
 })
 
 test('the number that was struck out is not in the columns somebody is going to average', () => {
-  const alianca = linhaDa('AALR3')
-  assert.equal(alianca.retorno_sobre_patrimonio, null)
-  assert.equal(alianca.retorno_sobre_patrimonio_motivo, 'patrimonio-negativo')
-  assert.ok(!Object.keys(alianca).some((nome) => nome.includes('ingenuo')))
+  const braskem = linhaDa('BRASKEM')
+  assert.equal(braskem.retorno_sobre_patrimonio, null)
+  assert.equal(braskem.retorno_sobre_patrimonio_motivo, 'patrimonio-negativo')
+  assert.ok(!Object.keys(braskem).some((nome) => nome.includes('ingenuo')))
   for (const { patrimonio, retorno_sobre_patrimonio: retorno } of linhas) {
     if (patrimonio !== null && patrimonio <= 0) assert.equal(retorno, null)
   }
 })
 
 test('each kind of note is on the row of who has it', () => {
-  assert.equal(linhaDa('NEXP3').margem_liquida_nota, 'maior-que-a-receita')
-  assert.equal(linhaDa('CGAS3').retorno_sobre_patrimonio_nota, 'patrimonio-pequeno')
-  assert.equal(linhaDa('PDTC3').crescimento_de_receita_nota, 'escala')
-  assert.equal(linhaDa('PDTC3').escala, 'corrigida')
-  assert.equal(linhaDa('PETR4').margem_liquida_nota, null)
+  assert.equal(linhaDa('NEXPE').margem_liquida_nota, 'maior-que-a-receita')
+  assert.equal(linhaDa('CIA GAS').retorno_sobre_patrimonio_nota, 'patrimonio-pequeno')
+  assert.equal(linhaDa('PADTEC').crescimento_de_receita_nota, 'escala')
+  assert.equal(linhaDa('PADTEC').escala, 'corrigida')
+  assert.equal(linhaDa('PETROLEO').margem_liquida_nota, null)
+})
+
+test('a row with no code in force says why', () => {
+  const de = (nome) => {
+    const { codigos, codigo_declarado, codigos_encerrados, encerrados_em } = linhaDa(nome)
+    return [codigos, codigo_declarado, codigos_encerrados, encerrados_em]
+  }
+  assert.deepEqual(de('BRF'), ['', null, 'BRFS3', '2025-09-22'])
+  assert.deepEqual(de('CIA SIDERURGICA'), ['', '4030', null, null])
+  assert.deepEqual(de('JBS'), ['', null, null, null]) // the field was left blank
+  assert.deepEqual(de('CIA PARANAENSE'), ['CPLE3', null, 'CPLE5 CPLE6', '2025-12-19 2025-11-10'])
+  assert.equal(linhaDa('BRISANET').mercado_declarado, 'Balcão Não-Organizado')
+  assert.equal(linhaDa('T4F').registro_cancelado_em, '2026-09-01')
+  // Every notice of a row of the page is in some column of the file.
+  for (const l of linhas) {
+    const { codigos, codigo_declarado, codigos_encerrados } = l
+    const { codigoDeclarado } = empresas.find((e) => e.cnpj === l.cnpj)
+    assert.ok(codigos || codigo_declarado || codigos_encerrados || codigoDeclarado === '', l.nome)
+  }
 })
 
 test('the row cites the filing the numbers came in, and carries the licence', () => {
-  const petrobras = linhaDa('PETR4')
-  const { documento, versao, recebidaEm } = recibos[petrobras.cnpj].entregas.at(-1)
+  const petrobras = linhaDa('PETROLEO')
+  const { documento, versao, recebidaEm } = DA_AMOSTRA.recibos[petrobras.cnpj].entregas.at(-1)
   assert.deepEqual(
     [petrobras.documento, petrobras.versao, petrobras.recebido_em],
     [documento, versao, recebidaEm],

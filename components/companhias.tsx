@@ -3,15 +3,17 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import { ChaveDeLeitura, Faixa } from '@/components/leitura'
-import { Recibo } from '@/components/recibo'
+import { DeForaDaTabela, Recibo, SemRecibo } from '@/components/recibo'
 import { companhias, procedencia, type Companhia, type Indicador } from '@/conteudo/dados'
 import type { Glossario } from '@/conteudo/glossario'
-import { formatosDe, type Formatos } from '@/lib/formatos'
+import { buscarDeFora, type DeFora } from '@/lib/de-fora'
+import { formatosDe, preencher, type Formatos } from '@/lib/formatos'
 import { enderecoDoRecibo, type Registro } from '@/lib/recibo'
 import {
   avisosDe,
   celulaDe,
   filtrar,
+  lugares,
   ordenar,
   outraJanela,
   quantosRiscados,
@@ -27,9 +29,18 @@ const RETORNO = 'retornoSobrePatrimonio'
 /** How many places of a ranking somebody reads before believing it. */
 const TOPO = 10
 /**
+ * HOW MANY ROWS A PHONE SHOWS before the button for the others. There the table is not a box
+ * that scrolls inside the page: one that takes most of the screen catches every swipe, and
+ * whoever put a thumb on it never got to what is below. So it goes along with the page, and
+ * the page cannot be three hundred rows long.
+ */
+const PRIMEIRAS = 20
+/** The names a search shows of who is not in the table. The others are in the list. */
+const NOMES_DE_FORA = 3
+/**
  * From the switch to the new order, in milliseconds. To the checked reading, time for the
  * strokes to go down the column. To the naive one, only what the browser needs to paint the
- * switch and the notice first: moving 336 rows took half a second on a processor four times
+ * switch and the notice first: moving over 300 rows took half a second on a processor four times
  * slower than the one it was measured on, and a tap with no answer gets a second tap.
  */
 const ESPERA: Record<Leitura, number> = { conferida: 680, ingenua: 30 }
@@ -76,6 +87,7 @@ export function Companhias({
   const colunas = useMemo(() => ['receita', ...t.lista.map((i) => i.chave)], [t.lista])
 
   const [filtro, setFiltro] = useState('')
+  const [deFora, setDeFora] = useState<DeFora[]>([])
   const [coluna, setColuna] = useState('receita')
   const [desc, setDesc] = useState(true)
   // On a phone, the indicator next to the revenue.
@@ -94,12 +106,26 @@ export function Companhias({
     () => ordenar(filtradas, coluna, desc, ordem),
     [filtradas, coluna, desc, ordem],
   )
+  // The two things said about the whole ranking are counted over the whole of it, whatever
+  // the search: who would be in the top 10, and in which place each company is.
   const caidos = useMemo(
-    () => riscadosDoTopo(filtradas, coluna, desc, TOPO),
+    () => riscadosDoTopo(companhias, coluna, desc, TOPO).filter((c) => filtradas.includes(c)),
     [filtradas, coluna, desc],
   )
+  const comFiltro = filtradas !== companhias
+  const lugarDe = useMemo(
+    () => (comFiltro ? lugares(companhias, coluna, desc, ordem) : null),
+    [comFiltro, coluna, desc, ordem],
+  )
+
+  const buscar = (busca: string) => {
+    setFiltro(busca)
+    setDeFora(buscarDeFora(busca))
+  }
 
   const ordenarPor = (c: string) => {
+    // Tab goes on to the first row of the new order, and not to where the last one was.
+    setFoco(null)
     if (c === coluna) return setDesc(!desc)
     setColuna(c)
     // A name is looked for from A; a number, from the biggest.
@@ -117,7 +143,7 @@ export function Companhias({
   // ── the receipt ──────────────────────────────────────────────────────────
   const { registros, falhou, pedir } = useRegistros()
   const cabeAoLado = useCabeAoLado()
-  const aberto = useReciboAberto(colunas)
+  const { aberto, semCompanhia } = useReciboAberto(colunas)
   const corpo = useRef<HTMLTableSectionElement>(null)
 
   const [exemplo, setExemplo] = useState(() => ({
@@ -160,13 +186,20 @@ export function Companhias({
       ? null
       : (corpo.current?.querySelector<HTMLElement>(`a[href="${CSS.escape(chave)}"]`) ?? null)
 
+  // Straight on the element, like the edge of the panel: 334 rows drawn again to change what
+  // one rule of CSS already does would be felt on the phones this is for.
+  const mostrarTodas = () => corpo.current?.setAttribute('data-inteira', '')
+
   // An address that came with the page brings its row to the middle of the panel. Only the
-  // panel moves: the page stays at the top, where the receipt is.
+  // panel moves: the page stays at the top, where the receipt is. On a phone the row has to
+  // be there when the receipt closes and the focus goes back to it.
   useEffect(() => {
     if (!chaveAberta || pedidoAqui.current) return
     const linha = linkDe(chaveAberta)?.closest('tr')
     const painel = linha?.closest<HTMLElement>('.painel-tabela')
-    if (linha && painel) painel.scrollTop = linha.offsetTop - painel.clientHeight / 2
+    if (!linha || !painel) return
+    if (!linha.checkVisibility()) mostrarTodas()
+    painel.scrollTop = linha.offsetTop - painel.clientHeight / 2
   }, [chaveAberta])
 
   const aoClicar = (e: React.MouseEvent) => {
@@ -191,6 +224,7 @@ export function Companhias({
   const ler = (para: Leitura) => {
     clearTimeout(espera.current)
     irAoTopo()
+    setFoco(null)
     setLeitura(para)
     const reordenar = () => {
       guardar()
@@ -228,17 +262,17 @@ export function Companhias({
   const andar = (e: React.KeyboardEvent) => {
     const link = (e.target as Element).closest<HTMLElement>('a[href^="#"]')
     const celula = link?.closest('td')
-    const linhas = corpo.current?.rows
-    if (!link || !celula || !linhas || e.altKey || e.metaKey) return
+    if (!link || !celula || !corpo.current || e.altKey || e.metaKey) return
     if (e.key === ' ') {
       e.preventDefault()
       link.click()
       return
     }
-    // Those in a column the phone hides are not there to be walked to.
+    // Those in a column or in a row the phone hides are not there to be walked to.
+    const linhas = [...corpo.current.rows].filter((l) => l.checkVisibility())
     const numeros = (linha: HTMLTableRowElement) =>
       [...linha.querySelectorAll('a')].filter((a) => a.checkVisibility())
-    const linha = (celula.parentElement as HTMLTableRowElement).sectionRowIndex
+    const linha = linhas.indexOf(celula.parentElement as HTMLTableRowElement)
     const naLinha = numeros(linhas[linha])
     const posicao = naLinha.indexOf(link as HTMLAnchorElement)
     const [ultimaLinha, ultimoNumero] = [linhas.length - 1, naLinha.length - 1]
@@ -264,6 +298,7 @@ export function Companhias({
   }
 
   const papel = { ...naTela, registro, falhou, pedir, textos: t, f, marca }
+  const vazio = semCompanhia && { codigo: semCompanhia, textos: t, marca }
 
   const seta = (c: string) => (
     <span aria-hidden="true" className="seta">
@@ -293,7 +328,7 @@ export function Companhias({
               <input
                 type="search"
                 value={filtro}
-                onChange={(e) => setFiltro(e.target.value)}
+                onChange={(e) => buscar(e.target.value)}
                 placeholder={r.buscaCurta}
                 className="campo-busca"
               />
@@ -323,11 +358,16 @@ export function Companhias({
             ))}
           </fieldset>
 
-          {/* The two rules that follow the state. In the stylesheet they would be one rule
-              per indicator, to be remembered on the day there is a seventh. */}
+          {/* The rules that follow the state. In the stylesheet they would be one rule per
+              indicator, to be remembered on the day there is a seventh. And the one of the
+              first rows, that has its number here: with no JavaScript there is nobody to
+              press the button, and they are all there. */}
           <style>{`
             @media (max-width: 39.99rem) {
               .tabela :is(th, td):nth-child(n + 3):not(:nth-child(${posicaoDe(escolhido)})) { display: none }
+            }
+            @media (max-width: 39.99rem) and (scripting: enabled) {
+              .tabela tbody:not([data-inteira]) tr:nth-child(n + ${PRIMEIRAS + 1}) { display: none }
             }
             .tabela td:nth-child(${posicaoDe(coluna)}) { color: var(--tinta) }
           `}</style>
@@ -339,6 +379,11 @@ export function Companhias({
                 leitura={leitura}
                 riscados={RISCADOS}
                 caidos={caidos}
+                convidar={() => {
+                  ler('ingenua')
+                  // The button leaves with the reading it was in. The switch is what it did.
+                  document.querySelector<HTMLElement>('.chave input')?.focus()
+                }}
                 coluna={coluna}
                 quantos={TOPO}
                 escrever={(valor, c) => escreverCelula(valor, c, t, f)}
@@ -380,6 +425,7 @@ export function Companhias({
                         t={t}
                         f={f}
                         semLugar={coluna === 'empresa' || valorNaOrdem(c, coluna, ordem) === null}
+                        lugar={lugarDe?.get(c.cnpj)}
                         parada={desta(parada)}
                         aberta={desta(chaveAberta)}
                         exemplo={aberto ? null : desta(chaveDe(exemplo))}
@@ -391,7 +437,41 @@ export function Companhias({
               {visiveis.length === 0 && (
                 <p className="p-6 text-center text-sm text-[var(--tinta-suave)]">{r.vazio}</p>
               )}
+              {deFora.length > 0 && (
+                <div className="de-fora">
+                  <p className="de-fora-titulo">{t.foraDoConjunto.naoEsta}</p>
+                  <ul className="space-y-2">
+                    {deFora.slice(0, NOMES_DE_FORA).map((e) => (
+                      <li key={e.nome}>
+                        <DeForaDaTabela empresa={e} textos={t} />
+                      </li>
+                    ))}
+                  </ul>
+                  {deFora.length > NOMES_DE_FORA && (
+                    <p>
+                      {preencher(t.foraDoConjunto.maisNaLista, {
+                        n: deFora.length - NOMES_DE_FORA,
+                      })}
+                    </p>
+                  )}
+                </div>
+              )}
             </Painel>
+            {visiveis.length > PRIMEIRAS && (
+              <button
+                type="button"
+                className="mostrar"
+                onClick={() => {
+                  mostrarTodas()
+                  // The button is gone: the focus goes to the first row it brought.
+                  corpo.current?.rows[PRIMEIRAS].querySelector<HTMLElement>('a')?.focus({
+                    preventScroll: true,
+                  })
+                }}
+              >
+                {preencher(r.mostrarTodas, { n: visiveis.length })}
+              </button>
+            )}
           </div>
 
           {/* THE PROVENANCE STAYS GLUED TO THE TABLE, and not in some distant
@@ -412,11 +492,11 @@ export function Companhias({
             </p>
             <p>
               {t.foraDaOrdem.alertas.map((a) => (
-                <span key={a.chave} className="mr-4">
+                <span key={a.chave} className="mr-4 inline-block">
                   {t.foraDaOrdem.marca} {a.texto}
                 </span>
               ))}
-              <span>
+              <span className="inline-block">
                 {t.ressalvas.marca} {t.ressalvas.nota}
               </span>
             </p>
@@ -427,10 +507,10 @@ export function Companhias({
       <aside aria-label={t.recibo.nome} className="bancada-recibo">
         {cabeAoLado && (
           <div
-            key={chaveDe(naTela)}
+            key={semCompanhia ?? chaveDe(naTela)}
             className={chaveAberta || leitura === 'ingenua' ? 'impressora' : undefined}
           >
-            <Recibo {...papel} />
+            {vazio ? <SemRecibo {...vazio} /> : <Recibo {...papel} />}
           </div>
         )}
       </aside>
@@ -443,13 +523,13 @@ export function Companhias({
         )}
       </p>
 
-      {aberto && !cabeAoLado && (
+      {(aberto || vazio) && !cabeAoLado && (
         <Caixa
           nome={t.recibo.nome}
           fechar={fechar}
           voltarA={() => (origem.current?.isConnected ? origem.current : linkDe(chaveAberta))}
         >
-          <Recibo {...papel} fechar={fechar} />
+          {vazio ? <SemRecibo {...vazio} fechar={fechar} /> : <Recibo {...papel} fechar={fechar} />}
         </Caixa>
       )}
     </div>
@@ -469,7 +549,7 @@ const escreverCelula = (valor: number, coluna: string, t: Glossario, f: Formatos
  * ONE NUMBER, IN THE TWO READINGS AT ONCE. The one the plain formula gives and what the
  * check puts in its place are both here, and the frame says which is on: the stylesheet
  * strikes the first and shows the second. This way changing the reading draws none of the
- * 2,352 cells again, and the page without JavaScript comes out checked.
+ * two thousand cells again, and the page without JavaScript comes out checked.
  */
 function Celula({
   celula,
@@ -516,7 +596,7 @@ function Celula({
 }
 
 /**
- * ONE ROW, drawn again only when something in it changes. Sorting moves 336 rows and
+ * ONE ROW, drawn again only when something in it changes. Sorting moves 334 rows and
  * walking with the arrows changes two; without the `memo` each step drew the
  * two thousand links again.
  */
@@ -525,6 +605,7 @@ const Linha = memo(function Linha({
   t,
   f,
   semLugar,
+  lugar,
   parada,
   aberta,
   exemplo,
@@ -534,6 +615,8 @@ const Linha = memo(function Linha({
   f: Formatos
   /** It is in the table and not in the ranking on screen, and gets no position. */
   semLugar: boolean
+  /** In the whole ranking, when a filter leaves the stylesheet nothing to count over. */
+  lugar?: number
   parada: string | null
   aberta: string | null
   exemplo: string | null
@@ -556,7 +639,7 @@ const Linha = memo(function Linha({
   }
   return (
     <tr data-sem-lugar={semLugar || undefined}>
-      <th scope="row">
+      <th scope="row" data-lugar={lugar}>
         <span lang="pt-BR" className="linha-nome">
           {c.nome}
         </span>

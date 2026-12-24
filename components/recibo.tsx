@@ -4,6 +4,7 @@ import { useId, useState } from 'react'
 
 import type { Companhia } from '@/conteudo/dados'
 import type { Glossario } from '@/conteudo/glossario'
+import { deForaPeloCodigo, type DeFora } from '@/lib/de-fora'
 import { preencher, type Formatos } from '@/lib/formatos'
 import {
   contaIngenua,
@@ -15,7 +16,7 @@ import {
   type Parcela,
   type Registro,
 } from '@/lib/recibo'
-import { celulaDe } from '@/lib/tabela'
+import { celulaDe, porData } from '@/lib/tabela'
 
 type Contas = Glossario['recibo']['contas']
 type Escalas = Glossario['recibo']['escalas']
@@ -80,17 +81,7 @@ export function Recibo({
 
   return (
     <article className="papel" aria-labelledby={titulo}>
-      <div className="papel-topo">
-        <span className="papel-marca" style={{ maskImage: `url(${marca})` }} />
-        {r.nome}
-        {fechar && (
-          <button type="button" onClick={fechar} className="papel-fechar" aria-label={r.fechar}>
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-              <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.5" />
-            </svg>
-          </button>
-        )}
-      </div>
+      <Topo r={r} marca={marca} fechar={fechar} />
       <header>
         <p lang="pt-BR" className="font-mono text-[15px] leading-snug font-semibold text-balance">
           {companhia.nome}
@@ -101,6 +92,13 @@ export function Recibo({
             {r.cnpj} {companhia.cnpj}
           </span>
         </p>
+        {/* What the form says about a code and was not followed. On the row it was four lines
+            about Raízen on the first screen of a phone, for whoever had just arrived. */}
+        {porData(companhia.fimIgnorado, r.fimIgnorado, f).map((aviso) => (
+          <p key={aviso} className="mt-2 text-[13px] leading-snug text-[var(--papel-suave)]">
+            {aviso}
+          </p>
+        ))}
       </header>
 
       <section className="papel-parte">
@@ -247,6 +245,79 @@ export function Recibo({
 }
 
 type R = Glossario['recibo']
+
+function Topo({ r, marca, fechar }: { r: R; marca: string; fechar?: () => void }) {
+  return (
+    <div className="papel-topo">
+      <span className="papel-marca" style={{ maskImage: `url(${marca})` }} />
+      {r.nome}
+      {fechar && (
+        <button type="button" onClick={fechar} className="papel-fechar" aria-label={r.fechar}>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+        </button>
+      )}
+    </div>
+  )
+}
+
+/**
+ * THE ADDRESS OF A RECEIPT THAT DOES NOT EXIST gets the same paper, saying so: a link with
+ * the code of a bank, or of a company that has left the table. Who it is and why it is out
+ * come from the list on the page.
+ */
+export function SemRecibo({
+  codigo,
+  textos,
+  marca,
+  fechar,
+}: {
+  codigo: string
+  textos: Glossario
+  marca: string
+  fechar?: () => void
+}) {
+  const titulo = useId()
+  const { recibo: r, foraDoConjunto } = textos
+  const empresa = deForaPeloCodigo(codigo)
+  return (
+    <article className="papel" aria-labelledby={titulo}>
+      <Topo r={r} marca={marca} fechar={fechar} />
+      <p className="font-mono text-[15px] leading-snug font-semibold break-all">{codigo}</p>
+      <section className="papel-parte space-y-3">
+        <h2 id={titulo} className="text-2xl leading-tight font-semibold tracking-tight">
+          {empresa ? foraDoConjunto.naoEsta : r.semRecibo}
+        </h2>
+        <div className="text-[13px] leading-relaxed">
+          {empresa ? <DeForaDaTabela empresa={empresa} textos={textos} /> : <p>{r.desconhecido}</p>}
+        </div>
+      </section>
+    </article>
+  )
+}
+
+/** One company that is not in the table: its name, its codes, the reason and the way to it. */
+export function DeForaDaTabela({ empresa: e, textos }: { empresa: DeFora; textos: Glossario }) {
+  return (
+    <>
+      <span className="block">
+        <span lang="pt-BR">{e.nome}</span> <span className="linha-codigos">{e.codigos}</span>
+      </span>
+      {e.titulo}.{' '}
+      <a
+        href={`#${e.lista}`}
+        className="de-fora-link"
+        onClick={() =>
+          // A browser that does not open a closed `details` to get to what is inside it.
+          document.getElementById(e.lista)?.closest('details')?.setAttribute('open', '')
+        }
+      >
+        {textos.foraDoConjunto.porque}
+      </a>
+    </>
+  )
+}
 
 /** Padtec declared units and filed thousands. */
 const lidaEmOutraEscala = ({ escala, vezes }: Entrega) =>

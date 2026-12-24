@@ -21,6 +21,8 @@ export const formaDoGlossario = objeto({
     busca: linha,
     buscaCurta: texto(1, 20),
     vazio: linha,
+    // Under the first rows on a phone. See `PRIMEIRAS`, in the table.
+    mostrarTodas: linha,
     contagem: linha,
     // THE SINGULAR IS CONTENT TOO. Filtering by "VALE" showed "1 companhias",
     // which is the kind of detail that tells the reader nobody looked at the
@@ -41,6 +43,8 @@ export const formaDoGlossario = objeto({
     naLinha: texto(1, 16),
     avisoIngenua: linha,
     riscados: linha,
+    // Next to the count, until somebody has used the switch: what it is for.
+    convite: linha,
     doTopo: linha,
     riscado: linha,
     // THE HEADLINE HAS NO NUMBER WRITTEN IN IT. The holes are filled from the data of the
@@ -74,6 +78,7 @@ export const formaDoGlossario = objeto({
     lidoComo: linha,
     bases: objeto({ consolidado: linha, individual: linha }),
     exercicio: linha,
+    fimIgnorado: linha,
     taxa: linha,
     foraDaConta: linha,
     contaRecusada: linha,
@@ -88,6 +93,8 @@ export const formaDoGlossario = objeto({
     buscando: linha,
     falhou: linha,
     denovo: linha,
+    semRecibo: linha,
+    desconhecido: linha,
   }),
   grandezas: objeto({ bilhoes: texto(1, 8), milhoes: texto(1, 8), milhares: texto(1, 8) }),
   // THE PROVENANCE LINE IS CONTENT, and it was written in the `.tsx` -- five
@@ -110,11 +117,11 @@ export const formaDoGlossario = objeto({
   // `{codigos}`, `{codigo}` and `{mercado}` are filled in by the table.
   avisos: objeto({
     exercicio: linha,
+    atrasada: linha,
     individual: linha,
     escalaCorrigida: linha,
     escalaIndefinida: linha,
     encerrado: linha,
-    fimIgnorado: linha,
     registroCancelado: linha,
     mercado: linha,
     codigoDeclarado: linha,
@@ -127,7 +134,7 @@ export const formaDoGlossario = objeto({
   semNumero: objeto({
     titulo: linha,
     texto: linha,
-    motivos: lista(objeto({ chave: texto(1, 40), curto: texto(1, 20), texto: linha }), 1, 20),
+    motivos: lista(objeto({ chave: texto(1, 40), curto: texto(1, 24), texto: linha }), 1, 20),
   }),
   foraDaOrdem: objeto({
     marca: texto(1, 1),
@@ -145,6 +152,10 @@ export const formaDoGlossario = objeto({
   foraDoConjunto: objeto({
     titulo: linha,
     texto: linha,
+    // For whoever looked for one of them in the table.
+    naoEsta: linha,
+    porque: linha,
+    maisNaLista: linha,
     motivos: lista(objeto({ chave: texto(1, 40), titulo: linha, texto: linha }), 1, 10),
   }),
   // THE SAME TABLE AS A FILE. Each `url` is a route of `app/data/`, without the folder of

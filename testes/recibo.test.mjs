@@ -3,6 +3,10 @@
 // `lib/recibo.ts` does the sum again from the filed digits. The answer in
 // `empresas.json` was done in the collector, by other code, in reais. If the receipt
 // cited a line the number did not come from, the two would not meet.
+//
+// WHAT IS TRUE OF EVERY RECEIPT is asked of the published ones. The digits of one company
+// are asked of the sample: here they were the published ones too, and the first Monday with
+// a new filing of Petrobras would have opened a pull request that could not be merged.
 
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
@@ -21,6 +25,7 @@ const { enderecoDaEntrega: doIndice } = await import(
 )
 
 const { formatosDe } = await import(pathToFileURL(join(RAIZ, 'lib', 'formatos.ts')).href)
+const { AMOSTRA, deUmTexto } = await import('./amostra.mjs')
 const { grandezas, lista } = lerJson('conteudo/indicadores.json')
 const f = formatosDe('pt-BR', grandezas)
 const { empresas } = lerJson('conteudo/empresas.json')
@@ -28,8 +33,9 @@ const { recibos } = lerJson('conteudo/recibos.json')
 const INDICADORES = Object.keys(empresas[0].indicadores)
 const COLUNAS = ['receita', ...INDICADORES]
 
-const cia = (nome) => empresas.find((e) => e.nome.startsWith(nome))
-const recibo = (nome, coluna) => reciboDe(coluna, recibos[cia(nome).cnpj])
+const DA_AMOSTRA = deUmTexto(AMOSTRA)
+const cia = (nome) => DA_AMOSTRA.empresas.find((e) => e.nome.startsWith(nome))
+const recibo = (nome, coluna) => reciboDe(coluna, DA_AMOSTRA.recibos[cia(nome).cnpj])
 const digitos = (parcelas) => parcelas.map((p) => [p.operacao, p.linha.conta, p.linha.valor])
 
 test('every company has its receipt, and no receipt is left over', () => {
@@ -72,6 +78,7 @@ test('the receipt of an empty cell has the line that explains the reason', () =>
     'sem-passivo-circulante': (r) => linhaDe(r, 'passivoCirculante').valor === 0,
     'conta-diferente': (r) => r.parcelas.some((p) => p.linha.outra),
     'serie-curta': (r) => r.parcelas.length === 1,
+    'um-ano-nesta-base': (r) => r.parcelas.length === 1 && r.foraDaConta.length === 0,
     'receita-sem-base': (r) => r.parcelas.some((p) => p.linha.valor <= 0),
   }
   for (const { nome, cnpj, indicadores } of empresas) {
@@ -83,8 +90,16 @@ test('the receipt of an empty cell has the line that explains the reason', () =>
   }
 })
 
+/**
+ * The README has a line for each. One that nobody has this year is not a defect; a new one
+ * is a rule somebody has to write down before it is published.
+ */
+const POR_QUE_RISCA = [
+  ...['patrimonio-negativo', 'patrimonio-zero', 'receita-negativa', 'conta-diferente'],
+  ...['escala-indefinida', 'escala', 'outra-medida'],
+]
+
 test('every number struck out is the unchecked sum of the lines on its receipt', () => {
-  const vistos = new Set()
   for (const companhia of empresas) {
     for (const coluna of COLUNAS) {
       const { ingenuo, valor, motivo, correcao } = celulaDe(companhia, coluna)
@@ -99,21 +114,19 @@ test('every number struck out is the unchecked sum of the lines on its receipt',
       // Refused with a reason, or put right with what was done to it. Never one with neither.
       assert.equal(valor === null, motivo !== undefined, onde)
       assert.equal(valor !== null, correcao !== undefined, onde)
-      vistos.add(motivo ?? correcao)
+      assert.ok(POR_QUE_RISCA.includes(motivo ?? correcao), `${onde}: ${motivo ?? correcao}`)
     }
   }
-  assert.deepEqual(
-    [...vistos].sort(),
-    ['conta-diferente', 'escala', 'outra-medida', 'patrimonio-negativo', 'receita-negativa'],
-    'a reason for striking a number out came or went: look at its filing before publishing',
-  )
 })
 
 test('the sum the table refuses is on the receipt: a loss over a negative equity', () => {
-  const { parcelas, conta } = recibo('ALLIANÇA', 'retornoSobrePatrimonio')
-  assert.ok(parcelas.every((p) => p.linha.valor < 0))
-  assert.equal((conta * 100).toFixed(1), '543.9')
-  assert.equal(cia('ALLIANÇA').indicadores.retornoSobrePatrimonio.valor, null)
+  const { parcelas, conta } = recibo('B100', 'retornoSobrePatrimonio')
+  assert.deepEqual(digitos(parcelas), [
+    ['', '3.11', -465_085],
+    ['÷', '2.03', -746],
+  ])
+  assert.equal((conta * 100).toFixed(1), '62343.8')
+  assert.equal(cia('B100').indicadores.retornoSobrePatrimonio.valor, null)
 })
 
 test('leverage adds the two liabilities before dividing', () => {
@@ -126,16 +139,16 @@ test('leverage adds the two liabilities before dividing', () => {
 })
 
 test('a growth rate cites two filings, and names the years it goes past', () => {
-  const { parcelas, taxa, foraDaConta } = recibo('PETROLEO BRASILEIRO', 'crescimentoDeReceita')
+  const { parcelas, taxa, foraDaConta } = recibo('CONSTRUTORA TENDA', 'crescimentoDeReceita')
   assert.deepEqual(
     parcelas.map((p) => [p.operacao, p.entrega.refer, p.linha.valor, p.entrega.documento]),
     [
-      ['', '2025-12-31', 497_549_000, 155_122],
-      ['÷', '2021-12-31', 452_668_000, 112_007],
+      ['', '2025-12-31', 4_173_389, 155_118],
+      ['÷', '2021-12-31', 2_539_954, 112_437], // the second version of it
     ],
   )
   assert.equal(taxa.anos, 4)
-  assert.equal(taxa.vezes.toFixed(4), '1.0991')
+  assert.equal(taxa.vezes.toFixed(4), (4_173_389 / 2_539_954).toFixed(4))
   assert.deepEqual(
     foraDaConta.map((e) => e.refer.slice(0, 4)),
     ['2022', '2023', '2024'],
@@ -182,13 +195,14 @@ test('an account filed with two values gives no sum', () => {
 })
 
 test('the address of a receipt opens the same receipt, by any code of the company', () => {
-  const abrir = (endereco) => {
-    const lido = lerEndereco(endereco, empresas, COLUNAS)
-    return lido && [lido.companhia.nome, lido.coluna]
+  const abrir = (endereco, companhias = DA_AMOSTRA.empresas) => {
+    const lido = lerEndereco(endereco, companhias, COLUNAS)
+    return lido?.companhia ? [lido.companhia.nome, lido.coluna] : null
   }
   for (const companhia of empresas) {
     for (const coluna of COLUNAS) {
-      assert.deepEqual(abrir(enderecoDoRecibo(companhia, coluna)), [companhia.nome, coluna])
+      const endereco = enderecoDoRecibo(companhia, coluna)
+      assert.deepEqual(abrir(endereco, empresas), [companhia.nome, coluna])
     }
   }
   const petrobras = [cia('PETROLEO BRASILEIRO').nome, 'margemLiquida']
@@ -199,6 +213,21 @@ test('the address of a receipt opens the same receipt, by any code of the compan
   for (const outro of ['', '#', '#PETR4', '#PETR4/preco', '#XXXX3/receita', '#PETR4/receita/x']) {
     assert.equal(abrir(outro), null, outro)
   }
+})
+
+test('an address of a receipt of nobody in the table still says whose it asks for', () => {
+  const ler = (endereco) => lerEndereco(endereco, empresas, COLUNAS)
+  assert.deepEqual(ler('#itub4/margemLiquida'), {
+    codigo: 'ITUB4',
+    companhia: null,
+    coluna: 'margemLiquida',
+  })
+  // What is not the address of a receipt asks for none: a section of the page, a column
+  // that does not exist, and whatever somebody writes to see it on the screen.
+  for (const outro of ['#data', '#fora-plano-de-banco', '#ITUB4/preco', '#<b>x</b>/receita']) {
+    assert.equal(ler(outro), null, outro)
+  }
+  assert.equal(ler(`#${'A'.repeat(500)}/receita`), null)
 })
 
 test('the page and the collector agree on where the CVM keeps a filing', () => {

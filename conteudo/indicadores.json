@@ -9,7 +9,8 @@
     "receita": "Receita, R$",
     "busca": "Filtrar por nome ou código",
     "buscaCurta": "Nome ou código",
-    "vazio": "Nenhuma companhia com esse filtro.",
+    "vazio": "Nenhuma companhia da tabela com esse filtro.",
+    "mostrarTodas": "Mostrar as {n} companhias",
     "contagem": "companhias",
     "contagemUma": "companhia",
     "semValor": "—"
@@ -27,11 +28,12 @@
     "naLinha": "sem conferir",
     "avisoIngenua": "Leitura ingênua: a fórmula pura, sem conferir nada. {n} destes números não se sustentam.",
     "riscados": "{n} números riscados, cada um com o motivo.",
+    "convite": "Veja quem ganha sem a conferência",
     "doTopo": "Estariam no top {n}:",
     "riscado": "riscado",
     "manchete": {
       "titulo": "Ordene {n} companhias da bolsa pelo retorno, e a campeã perdeu R$ {prejuizo}.",
-      "subtitulo": "Pela fórmula ela rendeu {retorno} sobre o patrimônio: prejuízo dividido por número negativo sai positivo. Aqui isso é riscado, e todo número abre o recibo dele."
+      "subtitulo": "Pela fórmula, a {campea} rendeu {retorno} sobre o patrimônio: prejuízo dividido por número negativo sai positivo. Aqui isso é riscado, e todo número abre o recibo dele."
     },
     "cartao": {
       "rotulo": "Retorno sobre o patrimônio, pela fórmula pura",
@@ -67,6 +69,7 @@
       "individual": "Demonstração individual"
     },
     "exercicio": "até {data}",
+    "fimIgnorado": "A ficha cadastral põe em {data} o fim da negociação de {codigos}, e não traz fim de listagem. O código continua aqui.",
     "taxa": "por ano, em {anos} anos",
     "foraDaConta": "fora da conta",
     "contaRecusada": "A conta daria",
@@ -80,7 +83,9 @@
     "fechar": "Fechar",
     "buscando": "Buscando as linhas entregues",
     "falhou": "As linhas não chegaram.",
-    "denovo": "Tentar de novo"
+    "denovo": "Tentar de novo",
+    "semRecibo": "Não há recibo neste endereço",
+    "desconhecido": "Nenhuma companhia da tabela tem este código ou CNPJ."
   },
   "grandezas": {
     "bilhoes": "bi",
@@ -101,11 +106,11 @@
   },
   "avisos": {
     "exercicio": "exercício até {data}",
+    "atrasada": "exercício até {data}, o último que entregou",
     "individual": "demonstração individual",
     "escalaCorrigida": "declarou unidades e entregou milhares: corrigido",
     "escalaIndefinida": "duas escalas para o mesmo valor na CVM: reais em branco",
     "encerrado": "{codigos} até {data}",
-    "fimIgnorado": "a ficha encerra {codigos} em {data}; ignorado",
     "registroCancelado": "registro na CVM cancelado em {data}",
     "mercado": "ficha declara {mercado}",
     "codigoDeclarado": "no lugar do código, declarou “{codigo}”",
@@ -143,7 +148,7 @@
       {
         "chave": "receita-negativa",
         "curto": "receita negativa",
-        "texto": "Devoluções ou estornos superaram as vendas. Prejuízo dividido por receita negativa dá margem positiva."
+        "texto": "A companhia entregou receita abaixo de zero. Prejuízo dividido por número negativo dá margem positiva."
       },
       {
         "chave": "conta-diferente",
@@ -168,7 +173,12 @@
       {
         "chave": "serie-curta",
         "curto": "um ano só",
-        "texto": "Um exercício não faz taxa de crescimento."
+        "texto": "Só há um exercício com esta conta, e um não faz taxa de crescimento."
+      },
+      {
+        "chave": "um-ano-nesta-base",
+        "curto": "um ano nesta base",
+        "texto": "Só um exercício foi entregue no tipo de demonstração que esta linha usa, consolidada ou individual. Os anteriores só têm o outro tipo, e uma taxa entre os dois compararia um grupo com uma companhia só."
       },
       {
         "chave": "receita-sem-base",
@@ -221,7 +231,10 @@
   },
   "foraDoConjunto": {
     "titulo": "Quem ficou de fora, e por quê",
-    "texto": "Toda companhia que entregou a demonstração anual à CVM está na tabela ou nesta lista, com o motivo. Nenhuma some em silêncio.",
+    "texto": "A tabela é de quem tem, na própria ficha cadastral, ação na bolsa no exercício mostrado ou depois dele. Toda outra companhia que entregou a demonstração anual à CVM está nesta lista, com o motivo. Quem ainda não entregou a deste ano entra pela do ano anterior, a não ser que a CVM já tenha cancelado o registro.",
+    "naoEsta": "Fora da tabela",
+    "porque": "Ver por quê",
+    "maisNaLista": "e mais {n} na lista",
     "motivos": [
       {
         "chave": "plano-de-banco",
@@ -236,7 +249,7 @@
       {
         "chave": "negociacao-encerrada",
         "titulo": "Saíram da bolsa antes do exercício",
-        "texto": "Declararam o fim da negociação de todas as ações em data anterior ao exercício que a tabela mostra."
+        "texto": "Na ficha cadastral, todas as ações que tinham na bolsa deixaram de negociar antes do exercício que a tabela mostra."
       },
       {
         "chave": "demonstracao-zerada",
@@ -244,9 +257,14 @@
         "texto": "Tanto a consolidada quanto a individual estão na CVM com o ativo total em zero."
       },
       {
+        "chave": "so-no-balcao",
+        "titulo": "Ação só no balcão",
+        "texto": "Na ficha cadastral, o mercado das ações é o balcão, organizado ou não. Nenhuma está na bolsa."
+      },
+      {
         "chave": "sem-acao-em-bolsa",
         "titulo": "Sem ação em bolsa",
-        "texto": "Entregam a demonstração porque têm dívida ou outro título com o público. Na ficha cadastral não declaram ação negociada em bolsa."
+        "texto": "Na ficha cadastral não declaram ação negociada, nem na bolsa nem no balcão. Quem tem dívida ou outro título com o público também entrega a demonstração."
       }
     ]
   },

@@ -5,7 +5,7 @@
   "exercicio": "2025-12-31",
   "coletadoEm": "2026-12-24",
   "naoContemPreco": "Nenhum indicador aqui depende de cotação. Ver a nota \"por que não há preço\" no site.",
-  "entregues": 675,
+  "entregues": 687,
   "empresas": [
     {
       "cnpj": "33.000.167/0001-01",
@@ -480,7 +480,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.26825172255485324, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.21244404210881196 },
-        "retornoSobrePatrimonio": { "valor": 0.3152206487001136 },
+        "retornoSobrePatrimonio": { "valor": 0.3152206487001136, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.1868350262686853 },
         "alavancagem": { "valor": 2.9386828932240876 },
         "crescimentoDeReceita": { "valor": 0.05165005113221133, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -505,7 +505,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.2681333919470591, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.21248857069261698 },
-        "retornoSobrePatrimonio": { "valor": 0.3057343035121381 },
+        "retornoSobrePatrimonio": { "valor": 0.3057343035121381, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.1850344782870614 },
         "alavancagem": { "valor": 2.8208695392603227 },
         "crescimentoDeReceita": { "valor": 0.051693095173684034, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -705,7 +705,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.15890032449326813, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.09560148788821052 },
-        "retornoSobrePatrimonio": { "valor": 0.05535499811618668 },
+        "retornoSobrePatrimonio": { "valor": 0.05535499811618668, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.6815131188182735 },
         "alavancagem": { "valor": 1.3601829719562486 },
         "crescimentoDeReceita": { "valor": 0.02351749691133964, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -730,7 +730,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.08375281145839553, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.07518120978033464 },
-        "retornoSobrePatrimonio": { "valor": 0.21574128219356503 },
+        "retornoSobrePatrimonio": { "valor": 0.21574128219356503, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.2533267202031304 },
         "alavancagem": { "valor": 2.5198921343364655 },
         "crescimentoDeReceita": { "valor": 0.17806946917653121, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -1311,7 +1311,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.04923977516872879, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.03281770836694838 },
-        "retornoSobrePatrimonio": { "valor": 0.17206676547698532 },
+        "retornoSobrePatrimonio": { "valor": 0.17206676547698532, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.3555124199407638 },
         "alavancagem": { "valor": 1.7882116566388235 },
         "crescimentoDeReceita": { "valor": 0.33609701451603646, "de": "2022-12-31", "ate": "2025-12-31" }
@@ -1361,7 +1361,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.14447412596028225, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.11610155570214503 },
-        "retornoSobrePatrimonio": { "valor": 0.08733473207265774 },
+        "retornoSobrePatrimonio": { "valor": 0.08733473207265774, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.8191494718759829 },
         "alavancagem": { "valor": 1.489522934570567 },
         "crescimentoDeReceita": { "valor": 0.3721606513856055, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -2161,7 +2161,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.25423998784315033, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2436655660840873 },
-        "retornoSobrePatrimonio": { "valor": 0.20893643762714986 },
+        "retornoSobrePatrimonio": { "valor": 0.20893643762714986, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.843173027370332 },
         "alavancagem": { "valor": 1.276995624928489 },
         "crescimentoDeReceita": { "valor": 0.18426864652171515, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -2468,31 +2468,6 @@
       }
     },
     {
-      "cnpj": "01.417.222/0001-77",
-      "nome": "MRS LOGISTICA S.A.",
-      "tickers": ["MRSA3", "MRSA5", "MRSA6"],
-      "codigoDeclarado": null,
-      "encerrados": [],
-      "fimIgnorado": [],
-      "mercado": "Balcão Organizado",
-      "registroCanceladoEm": null,
-      "exercicio": "2025-12-31",
-      "base": "consolidado",
-      "escala": "declarada",
-      "receita": 7585058000,
-      "lucro": 1555063000,
-      "patrimonio": 8651391000,
-      "ativoTotal": 24732735000,
-      "indicadores": {
-        "margemLiquida": { "valor": 0.2050166261088577 },
-        "margemOperacional": { "valor": 0.3714284056891852 },
-        "retornoSobrePatrimonio": { "valor": 0.1797471643577316 },
-        "liquidezCorrente": { "valor": 1.5381424805235155 },
-        "alavancagem": { "valor": 1.8588159984908785 },
-        "crescimentoDeReceita": { "valor": 0.07972770856201161, "de": "2024-12-31", "ate": "2025-12-31" }
-      }
-    },
-    {
       "cnpj": "51.466.860/0001-56",
       "nome": "SAO MARTINHO S.A.",
       "tickers": ["SMTO3"],
@@ -2590,6 +2565,58 @@
         "liquidezCorrente": { "valor": 1.6611819861578738 },
         "alavancagem": { "valor": 0.7928974525725115 },
         "crescimentoDeReceita": { "valor": 0.1008289012220589, "de": "2021-12-31", "ate": "2025-12-31" }
+      }
+    },
+    {
+      "cnpj": "33.412.081/0001-96",
+      "nome": "REFINARIA DE PETROLEOS MANGUINHOS S.A.",
+      "tickers": [],
+      "codigoDeclarado": null,
+      "encerrados": [
+        { "codigo": "RPMG3", "em": "2026-09-25" }
+      ],
+      "fimIgnorado": [],
+      "mercado": null,
+      "registroCanceladoEm": null,
+      "exercicio": "2024-12-31",
+      "base": "consolidado",
+      "escala": "declarada",
+      "receita": 6983506000,
+      "lucro": -1041119000,
+      "patrimonio": -6512155000,
+      "ativoTotal": 8693163000,
+      "indicadores": {
+        "margemLiquida": { "valor": -0.14908256683677223 },
+        "margemOperacional": { "valor": -0.18232217456389382 },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.15987319097902308 },
+        "liquidezCorrente": { "valor": 0.8206007610841917 },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.3349134042417603 },
+        "crescimentoDeReceita": { "valor": 0.46999192510044585, "de": "2020-12-31", "ate": "2024-12-31" }
+      }
+    },
+    {
+      "cnpj": "12.648.266/0001-24",
+      "nome": "AMBIPAR PARTICIP. E EMPREEND. S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "tickers": ["AMBP3"],
+      "codigoDeclarado": null,
+      "encerrados": [],
+      "fimIgnorado": [],
+      "mercado": null,
+      "registroCanceladoEm": null,
+      "exercicio": "2024-12-31",
+      "base": "consolidado",
+      "escala": "declarada",
+      "receita": 6413676000,
+      "lucro": -172178000,
+      "patrimonio": 2732554000,
+      "ativoTotal": 14655272000,
+      "indicadores": {
+        "margemLiquida": { "valor": -0.02684544713515307 },
+        "margemOperacional": { "valor": 0.18278363297428807 },
+        "retornoSobrePatrimonio": { "valor": -0.0630099167299164 },
+        "liquidezCorrente": { "valor": 2.9113832973969096 },
+        "alavancagem": { "valor": 4.363214048102983 },
+        "crescimentoDeReceita": { "valor": 0.7388114931900154, "de": "2020-12-31", "ate": "2024-12-31" }
       }
     },
     {
@@ -2738,7 +2765,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.06613131146025256, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.06568070478851067 },
-        "retornoSobrePatrimonio": { "valor": 0.293064810228724 },
+        "retornoSobrePatrimonio": { "valor": 0.293064810228724, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 0.9495910332491736 },
         "alavancagem": { "valor": 4.895525914436715 },
         "crescimentoDeReceita": { "valor": 0.01268557038355489, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -3020,6 +3047,31 @@
       }
     },
     {
+      "cnpj": "21.240.146/0001-84",
+      "nome": "AGROGALAXY PARTICIPAÇÕES S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "tickers": ["AGXY3"],
+      "codigoDeclarado": null,
+      "encerrados": [],
+      "fimIgnorado": [],
+      "mercado": null,
+      "registroCanceladoEm": null,
+      "exercicio": "2024-12-31",
+      "base": "consolidado",
+      "escala": "declarada",
+      "receita": 4612367000,
+      "lucro": -3020012000,
+      "patrimonio": -1745639000,
+      "ativoTotal": 3638761000,
+      "indicadores": {
+        "margemLiquida": { "valor": -0.6547640289682065 },
+        "margemOperacional": { "valor": -0.42802990308446837 },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 1.7300323835569669 },
+        "liquidezCorrente": { "valor": 0.34777143765373353 },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.0844865404588235 },
+        "crescimentoDeReceita": { "valor": 0.15067995760402453, "de": "2020-12-31", "ate": "2024-12-31" }
+      }
+    },
+    {
       "cnpj": "61.079.117/0001-05",
       "nome": "ALPARGATAS S.A.",
       "tickers": ["ALPA3", "ALPA4"],
@@ -3063,7 +3115,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.10845109798965515, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.09531746069112064 },
-        "retornoSobrePatrimonio": { "valor": 0.1604862497847667 },
+        "retornoSobrePatrimonio": { "valor": 0.1604862497847667, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.4183463227291493 },
         "alavancagem": { "valor": 0.7668811756200958 },
         "crescimentoDeReceita": { "valor": 0.09635886842680597, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -3213,35 +3265,10 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.03106686898950548, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.027139260740075468 },
-        "retornoSobrePatrimonio": { "valor": 0.04106973556803044 },
+        "retornoSobrePatrimonio": { "valor": 0.04106973556803044, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.9228692556893172 },
         "alavancagem": { "valor": 0.7699853576263317 },
         "crescimentoDeReceita": { "valor": -0.05143913076303264, "de": "2021-12-31", "ate": "2025-12-31" }
-      }
-    },
-    {
-      "cnpj": "03.758.318/0001-24",
-      "nome": "INVESTIMENTOS E PARTICIP. EM INFRA S.A. - INVEPAR",
-      "tickers": ["IVPR3", "IVPR4"],
-      "codigoDeclarado": null,
-      "encerrados": [],
-      "fimIgnorado": [],
-      "mercado": "Balcão Organizado",
-      "registroCanceladoEm": null,
-      "exercicio": "2025-12-31",
-      "base": "consolidado",
-      "escala": "declarada",
-      "receita": 3818051000,
-      "lucro": 741462000,
-      "patrimonio": -3467089000,
-      "ativoTotal": 16313322000,
-      "indicadores": {
-        "margemLiquida": { "valor": 0.19419908220188783 },
-        "margemOperacional": { "valor": 0.5356122796683439 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.21385721566420707 },
-        "liquidezCorrente": { "valor": 1.1245635104871314 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -5.705192742384173 },
-        "crescimentoDeReceita": { "valor": 0.23621594368603427, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3340,7 +3367,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.3273090062683149, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2115155323152319 },
-        "retornoSobrePatrimonio": { "valor": 0.4800776156664998 },
+        "retornoSobrePatrimonio": { "valor": 0.4800776156664998, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.2670958013107514 },
         "alavancagem": { "valor": 0.598040657590907 },
         "crescimentoDeReceita": { "valor": 0.1751003023426545, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -3765,7 +3792,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.038563675633461664, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.03518930634956468 },
-        "retornoSobrePatrimonio": { "valor": 0.051394246161820985 },
+        "retornoSobrePatrimonio": { "valor": 0.051394246161820985, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 6.772528983364478 },
         "alavancagem": { "valor": 0.8337439587748319 },
         "crescimentoDeReceita": { "valor": 0.13969769506205898, "de": "2022-12-31", "ate": "2025-12-31" }
@@ -3840,7 +3867,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.24950577342541097, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.12571676880102123 },
-        "retornoSobrePatrimonio": { "valor": 0.20444406678846072 },
+        "retornoSobrePatrimonio": { "valor": 0.20444406678846072, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.0464508419583805 },
         "alavancagem": { "valor": 0.4272168494317299 },
         "crescimentoDeReceita": { "valor": 0.02486207521469863, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -3940,7 +3967,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.08082232504902645, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.020171312007004637 },
-        "retornoSobrePatrimonio": { "valor": 0.05741743861912819 },
+        "retornoSobrePatrimonio": { "valor": 0.05741743861912819, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.0642679964637924 },
         "alavancagem": { "valor": 0.3570985137125537 },
         "crescimentoDeReceita": { "valor": -0.005807193373267072, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -4115,7 +4142,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.004418974226528271, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.059859975848276924 },
-        "retornoSobrePatrimonio": { "valor": 0.00472379292316524 },
+        "retornoSobrePatrimonio": { "valor": 0.00472379292316524, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.853143293923202 },
         "alavancagem": { "valor": 2.691322318777425 },
         "crescimentoDeReceita": { "valor": 0.10352516976949966, "de": "2022-03-31", "ate": "2026-03-31" }
@@ -4215,7 +4242,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.1489923996732107, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.12289619075912493 },
-        "retornoSobrePatrimonio": { "valor": 0.1925831012788607 },
+        "retornoSobrePatrimonio": { "valor": 0.1925831012788607, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.601724859270304 },
         "alavancagem": { "valor": 1.0623930421658032 },
         "crescimentoDeReceita": { "valor": 0.03255473833324363, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -4265,7 +4292,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.1557354041672547, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.1311834822109749 },
-        "retornoSobrePatrimonio": { "valor": 0.1362575156418299 },
+        "retornoSobrePatrimonio": { "valor": 0.1362575156418299, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.785665834277527 },
         "alavancagem": { "valor": 1.3764987998665912 },
         "crescimentoDeReceita": { "valor": -0.04157311510697026, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -4490,7 +4517,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.09506091403772797, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.08467956097799643 },
-        "retornoSobrePatrimonio": { "valor": 0.16567610856037404 },
+        "retornoSobrePatrimonio": { "valor": 0.16567610856037404, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.858798465257731 },
         "alavancagem": { "valor": 0.9163369657792567 },
         "crescimentoDeReceita": { "valor": 0.36487065492571635, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -4615,7 +4642,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.36535025506697927, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2948028518396447 },
-        "retornoSobrePatrimonio": { "valor": 0.10695430005720818 },
+        "retornoSobrePatrimonio": { "valor": 0.10695430005720818, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 8.329160457780837 },
         "alavancagem": { "valor": 0.4056214412125869 },
         "crescimentoDeReceita": { "valor": 0.11843648330161005, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -4865,7 +4892,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.15457392883774507, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.15102321492300863 },
-        "retornoSobrePatrimonio": { "valor": 0.14415794832245865 },
+        "retornoSobrePatrimonio": { "valor": 0.14415794832245865, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.96723702505027 },
         "alavancagem": { "valor": 1.322576367959789 },
         "crescimentoDeReceita": { "valor": 0.15518470815070873, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5267,7 +5294,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.13430437946339469, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.09013025348098914 },
-        "retornoSobrePatrimonio": { "valor": 0.12337513915633032 },
+        "retornoSobrePatrimonio": { "valor": 0.12337513915633032, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.5953496321161103 },
         "alavancagem": { "valor": 1.253449514823335 },
         "crescimentoDeReceita": { "valor": 0.09688710598029293, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5717,7 +5744,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.11258500432993428, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.07493672925491565 },
-        "retornoSobrePatrimonio": { "valor": 0.0954945434129776 },
+        "retornoSobrePatrimonio": { "valor": 0.0954945434129776, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.2599502435557044 },
         "alavancagem": { "valor": 0.4388751789348296 },
         "crescimentoDeReceita": { "valor": 0.04961614792061675, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5792,7 +5819,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.016438197865056552, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.002015853985404318 },
-        "retornoSobrePatrimonio": { "valor": 0.014666397453356647 },
+        "retornoSobrePatrimonio": { "valor": 0.014666397453356647, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 5.09300506402075 },
         "alavancagem": { "valor": 0.4994193298020566 },
         "crescimentoDeReceita": { "valor": -0.01957830795135318, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5917,7 +5944,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.06878110129044593, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.05458216178196253 },
-        "retornoSobrePatrimonio": { "valor": 0.1380676236651139 },
+        "retornoSobrePatrimonio": { "valor": 0.1380676236651139, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.6126717784731057 },
         "alavancagem": { "valor": 1.0240165062866842 },
         "crescimentoDeReceita": { "valor": 0.34589996577709115, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5992,7 +6019,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.16372870260802008, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.1018714009790416 },
-        "retornoSobrePatrimonio": { "valor": 0.25585310127951844 },
+        "retornoSobrePatrimonio": { "valor": 0.25585310127951844, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.4344190948763345 },
         "alavancagem": { "valor": 0.8017069613334196 },
         "crescimentoDeReceita": { "valor": 0.0951606299383192, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -6042,7 +6069,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.07638763610429095, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.06286714557974729 },
-        "retornoSobrePatrimonio": { "valor": 0.08921846339287319 },
+        "retornoSobrePatrimonio": { "valor": 0.08921846339287319, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.905860537211657 },
         "alavancagem": { "valor": 0.34872653269629833 },
         "crescimentoDeReceita": { "valor": -0.021826067765295165, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -6092,7 +6119,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.46109018799452905, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.44753435985060763 },
-        "retornoSobrePatrimonio": { "valor": 0.20179177997140904 },
+        "retornoSobrePatrimonio": { "valor": 0.20179177997140904, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 6.68165906050109 },
         "alavancagem": { "valor": 0.1631768377235973 },
         "crescimentoDeReceita": { "valor": 0.1043640068106213, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -6192,7 +6219,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.46001530026775467, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.36234434102596796 },
-        "retornoSobrePatrimonio": { "valor": 0.16818831273264637 },
+        "retornoSobrePatrimonio": { "valor": 0.16818831273264637, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.329710080364939 },
         "alavancagem": { "valor": 0.3359764989787063 },
         "crescimentoDeReceita": { "valor": 0.027946622008880206, "de": "2022-03-31", "ate": "2026-03-31" }
@@ -6267,7 +6294,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 1.1828946885943201, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": 0.41885989036173293 },
-        "retornoSobrePatrimonio": { "valor": 2.7203535438714845 },
+        "retornoSobrePatrimonio": { "valor": 2.7203535438714845, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.8270071979077462 },
         "alavancagem": { "valor": 1.2876997512332926 },
         "crescimentoDeReceita": { "valor": 0.08091268357624903, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -6524,31 +6551,6 @@
         "liquidezCorrente": { "valor": 1.7760288144685417 },
         "alavancagem": { "valor": 1.8345041775834934 },
         "crescimentoDeReceita": { "valor": 0.010059403378556375, "de": "2021-12-31", "ate": "2025-12-31" }
-      }
-    },
-    {
-      "cnpj": "19.526.748/0001-50",
-      "nome": "COMPANHIA INDUSTRIAL CATAGUASES",
-      "tickers": ["CATA3"],
-      "codigoDeclarado": null,
-      "encerrados": [],
-      "fimIgnorado": [],
-      "mercado": "Balcão Não-Organizado",
-      "registroCanceladoEm": null,
-      "exercicio": "2025-12-31",
-      "base": "consolidado",
-      "escala": "declarada",
-      "receita": 298894000,
-      "lucro": 15808000,
-      "patrimonio": 206113000,
-      "ativoTotal": 429620000,
-      "indicadores": {
-        "margemLiquida": { "valor": 0.05288831492100879 },
-        "margemOperacional": { "valor": 0.06178109965405796 },
-        "retornoSobrePatrimonio": { "valor": 0.07669579308437605 },
-        "liquidezCorrente": { "valor": 2.0500615225079515 },
-        "alavancagem": { "valor": 1.0843906012721176 },
-        "crescimentoDeReceita": { "valor": 0.08890506100226703, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6896,7 +6898,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.2564266656164775, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2468322027390247 },
-        "retornoSobrePatrimonio": { "valor": 0.2273074388748522 },
+        "retornoSobrePatrimonio": { "valor": 0.2273074388748522, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.4976170013282288 },
         "alavancagem": { "valor": 0.732349745375522 },
         "crescimentoDeReceita": { "valor": -0.022626296134810486, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -7128,31 +7130,6 @@
       }
     },
     {
-      "cnpj": "38.199.406/0001-18",
-      "nome": "RIO ALTO ENERGIAS RENOVÁVEIS S.A.",
-      "tickers": ["RIOS3"],
-      "codigoDeclarado": null,
-      "encerrados": [],
-      "fimIgnorado": [],
-      "mercado": "Balcão Organizado",
-      "registroCanceladoEm": null,
-      "exercicio": "2025-12-31",
-      "base": "consolidado",
-      "escala": "declarada",
-      "receita": 139905000,
-      "lucro": -537416000,
-      "patrimonio": -1297173000,
-      "ativoTotal": 1255588000,
-      "indicadores": {
-        "margemLiquida": { "valor": -3.8412923054930133, "alerta": "maior-que-a-receita" },
-        "margemOperacional": { "valor": -0.37439691219041493 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.41429786158052934 },
-        "liquidezCorrente": { "valor": 0.014321372921727102 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.9679418242593703 },
-        "crescimentoDeReceita": { "valor": 1.7205272836648722, "de": "2021-12-31", "ate": "2025-12-31" }
-      }
-    },
-    {
       "cnpj": "02.950.811/0001-89",
       "nome": "PDG REALTY S.A. EMPREEND E PARTICIPACOES",
       "tickers": ["PDGR3"],
@@ -7221,7 +7198,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.28747228381374723, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.26408835067371655 },
-        "retornoSobrePatrimonio": { "valor": 0.03694448737044112 },
+        "retornoSobrePatrimonio": { "valor": 0.03694448737044112, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.342274970480487 },
         "alavancagem": { "valor": 0.4178686859055504 },
         "crescimentoDeReceita": { "valor": 0.40624651497693587, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -7298,7 +7275,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.0491333071012902, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.010220142067223062 },
-        "retornoSobrePatrimonio": { "valor": 0.007203068856480561 },
+        "retornoSobrePatrimonio": { "valor": 0.007203068856480561, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 0.8202217006475695 },
         "alavancagem": { "valor": 0.38742036016862313 },
         "crescimentoDeReceita": { "valor": -0.01897892922044353, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -7673,7 +7650,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 4.0739616392990206, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -1.6898716710362909, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": 0.310349358519523 },
+        "retornoSobrePatrimonio": { "valor": 0.310349358519523, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 8.96885969311002 },
         "alavancagem": { "valor": 0.20954678523937917 },
         "crescimentoDeReceita": { "valor": -0.047881759169557614, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -7876,7 +7853,7 @@
         "retornoSobrePatrimonio": { "valor": 0.0911982551006498 },
         "liquidezCorrente": { "valor": 4.151492494392362 },
         "alavancagem": { "valor": 0.2948380060889717 },
-        "crescimentoDeReceita": { "valor": null, "motivo": "serie-curta" }
+        "crescimentoDeReceita": { "valor": null, "motivo": "um-ano-nesta-base" }
       }
     },
     {
@@ -7998,37 +7975,9 @@
       "indicadores": {
         "margemLiquida": { "valor": null, "motivo": "receita-zero" },
         "margemOperacional": { "valor": null, "motivo": "receita-zero" },
-        "retornoSobrePatrimonio": { "valor": 0.03436808741222405 },
+        "retornoSobrePatrimonio": { "valor": 0.03436808741222405, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 64.5 },
         "alavancagem": { "valor": 0.000029691652191986222 },
-        "crescimentoDeReceita": { "valor": null, "motivo": "receita-sem-base" }
-      }
-    },
-    {
-      "cnpj": "02.217.319/0001-07",
-      "nome": "YBYRÁ CAPITAL S.A.",
-      "tickers": [],
-      "codigoDeclarado": null,
-      "encerrados": [
-        { "codigo": "YBRA3", "em": "2025-01-24" },
-        { "codigo": "YBRA4", "em": "2025-01-24" }
-      ],
-      "fimIgnorado": [],
-      "mercado": "Balcão Não-Organizado",
-      "registroCanceladoEm": null,
-      "exercicio": "2025-12-31",
-      "base": "consolidado",
-      "escala": "declarada",
-      "receita": 0,
-      "lucro": -289467,
-      "patrimonio": 150675,
-      "ativoTotal": 200675,
-      "indicadores": {
-        "margemLiquida": { "valor": null, "motivo": "receita-zero" },
-        "margemOperacional": { "valor": null, "motivo": "receita-zero" },
-        "retornoSobrePatrimonio": { "valor": -1.9211348929815828 },
-        "liquidezCorrente": { "valor": 0.0135 },
-        "alavancagem": { "valor": 0.3318400530944085 },
         "crescimentoDeReceita": { "valor": null, "motivo": "receita-sem-base" }
       }
     },
@@ -8126,7 +8075,7 @@
       "indicadores": {
         "margemLiquida": { "valor": null, "motivo": "receita-zero" },
         "margemOperacional": { "valor": null, "motivo": "receita-zero" },
-        "retornoSobrePatrimonio": { "valor": 0.07152319283618717 },
+        "retornoSobrePatrimonio": { "valor": 0.07152319283618717, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.6247667622138975 },
         "alavancagem": { "valor": 0.045998893010787065 },
         "crescimentoDeReceita": { "valor": null, "motivo": "receita-sem-base" }
@@ -8201,7 +8150,7 @@
       "indicadores": {
         "margemLiquida": { "valor": null, "motivo": "receita-zero" },
         "margemOperacional": { "valor": null, "motivo": "receita-zero" },
-        "retornoSobrePatrimonio": { "valor": 0.08085948182410192 },
+        "retornoSobrePatrimonio": { "valor": 0.08085948182410192, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 13.899856055932553 },
         "alavancagem": { "valor": 0.01622422941550278 },
         "crescimentoDeReceita": { "valor": null, "motivo": "receita-sem-base" }
@@ -8279,7 +8228,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 623.4383378016086 },
         "liquidezCorrente": { "valor": 0.028645833333333332 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.029490616621984 },
-        "crescimentoDeReceita": { "valor": null, "motivo": "serie-curta" }
+        "crescimentoDeReceita": { "valor": null, "motivo": "um-ano-nesta-base" }
       }
     },
     {
@@ -8351,7 +8300,7 @@
       "indicadores": {
         "margemLiquida": { "valor": null, "motivo": "receita-zero" },
         "margemOperacional": { "valor": null, "motivo": "receita-zero" },
-        "retornoSobrePatrimonio": { "valor": 0.08236352980576021 },
+        "retornoSobrePatrimonio": { "valor": 0.08236352980576021, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.1020316027088035 },
         "alavancagem": { "valor": 0.4474631614199598 },
         "crescimentoDeReceita": { "valor": null, "motivo": "receita-sem-base" }

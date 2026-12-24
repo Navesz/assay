@@ -3,10 +3,10 @@
     "idioma": "en",
     "titulo": "assay · Brazilian fundamentals, with a receipt for every number",
     "gabaritoDeTitulo": "%s · assay",
-    "descricao": "Six ratios for companies on Brazil's stock exchange, each with its receipt: the arithmetic, the filed lines and the document. No price, no advice.",
+    "descricao": "Six ratios for companies from Brazil's stock exchange, each with its receipt: the arithmetic, the filed lines and the document. No price, no advice.",
     "og": {
       "caminho": "/og-en.png",
-      "alt": "assay: ratios of Brazilian listed companies, with source, date and limits"
+      "alt": "assay: ratios of companies from Brazil's stock exchange, with source, date and limits"
     }
   },
   "home": {

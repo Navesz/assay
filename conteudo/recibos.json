@@ -1759,21 +1759,6 @@
         { "refer": "2025-12-31", "documento": 155321, "versao": 1, "recebidaEm": "2026-03-12", "escala": "MIL", "vezes": 1000, "receita": 7699157, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
       ]
     },
-    "01.417.222/0001-77": {
-      "linhas": {
-        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 5559596 },
-        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 3614487 },
-        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 12466857 },
-        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": 8651391 },
-        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 7585058 },
-        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": 2817306 },
-        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": 1555063 }
-      },
-      "entregas": [
-        { "refer": "2024-12-31", "documento": 145311, "versao": 1, "recebidaEm": "2025-03-11", "escala": "MIL", "vezes": 1000, "receita": 7024973, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2025-12-31", "documento": 155442, "versao": 1, "recebidaEm": "2026-03-17", "escala": "MIL", "vezes": 1000, "receita": 7585058, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
-      ]
-    },
     "51.466.860/0001-56": {
       "linhas": {
         "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 7246028 },
@@ -1844,6 +1829,42 @@
         { "refer": "2023-12-31", "documento": 134930, "versao": 1, "recebidaEm": "2024-03-20", "escala": "MIL", "vezes": 1000, "receita": 5814798, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2024-12-31", "documento": 145344, "versao": 1, "recebidaEm": "2025-03-12", "escala": "MIL", "vezes": 1000, "receita": 6390593, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2025-12-31", "documento": 155805, "versao": 2, "recebidaEm": "2026-03-27", "escala": "MIL", "vezes": 1000, "receita": 7016663, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
+      ]
+    },
+    "33.412.081/0001-96": {
+      "linhas": {
+        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 8268498 },
+        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 10076152 },
+        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 5129166 },
+        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": -6512155 },
+        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 6983506 },
+        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": -1273248 },
+        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": -1041119 }
+      },
+      "entregas": [
+        { "refer": "2020-12-31", "documento": 102432, "versao": 1, "recebidaEm": "2021-03-30", "escala": "MIL", "vezes": 1000, "receita": 1495594, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2021-12-31", "documento": 116957, "versao": 2, "recebidaEm": "2022-06-10", "escala": "MIL", "vezes": 1000, "receita": 2211159, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2022-12-31", "documento": 129323, "versao": 1, "recebidaEm": "2023-07-28", "escala": "MIL", "vezes": 1000, "receita": 4981609, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2023-12-31", "documento": 139091, "versao": 1, "recebidaEm": "2024-06-13", "escala": "MIL", "vezes": 1000, "receita": 5041332, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2024-12-31", "documento": 145994, "versao": 1, "recebidaEm": "2025-03-31", "escala": "MIL", "vezes": 1000, "receita": 6983506, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
+      ]
+    },
+    "12.648.266/0001-24": {
+      "linhas": {
+        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 6243543 },
+        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 2144528 },
+        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 9778190 },
+        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": 2732554 },
+        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 6413676 },
+        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": 1172315 },
+        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": -172178 }
+      },
+      "entregas": [
+        { "refer": "2020-12-31", "documento": 102743, "versao": 2, "recebidaEm": "2021-04-08", "escala": "MIL", "vezes": 1000, "receita": 701612, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2021-12-31", "documento": 112504, "versao": 1, "recebidaEm": "2022-03-14", "escala": "MIL", "vezes": 1000, "receita": 1916332, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2022-12-31", "documento": 124738, "versao": 1, "recebidaEm": "2023-03-28", "escala": "MIL", "vezes": 1000, "receita": 3789791, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2023-12-31", "documento": 139617, "versao": 3, "recebidaEm": "2024-07-12", "escala": "MIL", "vezes": 1000, "receita": 4872707, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2024-12-31", "documento": 154596, "versao": 2, "recebidaEm": "2026-02-04", "escala": "MIL", "vezes": 1000, "receita": 6413676, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
       ]
     },
     "42.500.384/0001-51": {
@@ -2152,6 +2173,24 @@
         { "refer": "2025-12-31", "documento": 155448, "versao": 1, "recebidaEm": "2026-03-17", "escala": "MIL", "vezes": 1000, "receita": 4624113, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
       ]
     },
+    "21.240.146/0001-84": {
+      "linhas": {
+        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 1811716 },
+        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 5209502 },
+        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 174898 },
+        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": -1745639 },
+        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 4612367 },
+        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": -1974231 },
+        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": -3020012 }
+      },
+      "entregas": [
+        { "refer": "2020-12-31", "documento": 102238, "versao": 1, "recebidaEm": "2021-03-25", "escala": "MIL", "vezes": 1000, "receita": 2630908, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2021-12-31", "documento": 113081, "versao": 1, "recebidaEm": "2022-03-28", "escala": "MIL", "vezes": 1000, "receita": 6580618, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2022-12-31", "documento": 124779, "versao": 1, "recebidaEm": "2023-03-29", "escala": "MIL", "vezes": 1000, "receita": 11592510, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2023-12-31", "documento": 135144, "versao": 1, "recebidaEm": "2024-03-26", "escala": "MIL", "vezes": 1000, "receita": 9399096, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
+        { "refer": "2024-12-31", "documento": 146441, "versao": 1, "recebidaEm": "2025-04-22", "escala": "MIL", "vezes": 1000, "receita": 4612367, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
+      ]
+    },
     "61.079.117/0001-05": {
       "linhas": {
         "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 2711014 },
@@ -2294,24 +2333,6 @@
         { "refer": "2023-12-31", "documento": 135235, "versao": 1, "recebidaEm": "2024-03-27", "escala": "MIL", "vezes": 1000, "receita": 3499079, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2024-12-31", "documento": 145818, "versao": 1, "recebidaEm": "2025-03-26", "escala": "MIL", "vezes": 1000, "receita": 3388498, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2025-12-31", "documento": 155705, "versao": 1, "recebidaEm": "2026-03-25", "escala": "MIL", "vezes": 1000, "receita": 3923762, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
-      ]
-    },
-    "03.758.318/0001-24": {
-      "linhas": {
-        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 4396273 },
-        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 3909315 },
-        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 15871096 },
-        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": -3467089 },
-        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 3818051 },
-        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": 2044995 },
-        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": 741462 }
-      },
-      "entregas": [
-        { "refer": "2021-12-31", "documento": 113177, "versao": 1, "recebidaEm": "2022-03-29", "escala": "MIL", "vezes": 1000, "receita": 1634799, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2022-12-31", "documento": 124574, "versao": 1, "recebidaEm": "2023-03-24", "escala": "MIL", "vezes": 1000, "receita": 2461896, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2023-12-31", "documento": 135212, "versao": 1, "recebidaEm": "2024-03-27", "escala": "MIL", "vezes": 1000, "receita": 2931053, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2024-12-31", "documento": 145861, "versao": 2, "recebidaEm": "2025-03-27", "escala": "MIL", "vezes": 1000, "receita": 3331291, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2025-12-31", "documento": 155790, "versao": 1, "recebidaEm": "2026-03-27", "escala": "MIL", "vezes": 1000, "receita": 3818051, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
       ]
     },
     "00.924.429/0001-75": {
@@ -4661,24 +4682,6 @@
         { "refer": "2025-12-31", "documento": 155335, "versao": 1, "recebidaEm": "2026-03-12", "escala": "MIL", "vezes": 1000, "receita": 299829, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
       ]
     },
-    "19.526.748/0001-50": {
-      "linhas": {
-        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 264911 },
-        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 129221 },
-        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 94286 },
-        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": 206113 },
-        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 298894 },
-        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": 18466 },
-        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": 15808 }
-      },
-      "entregas": [
-        { "refer": "2021-12-31", "documento": 112571, "versao": 1, "recebidaEm": "2022-03-16", "escala": "MIL", "vezes": 1000, "receita": 212597, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2022-12-31", "documento": 124029, "versao": 1, "recebidaEm": "2023-03-09", "escala": "MIL", "vezes": 1000, "receita": 320305, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2023-12-31", "documento": 135003, "versao": 1, "recebidaEm": "2024-03-22", "escala": "MIL", "vezes": 1000, "receita": 302174, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2024-12-31", "documento": 145665, "versao": 1, "recebidaEm": "2025-03-21", "escala": "MIL", "vezes": 1000, "receita": 316150, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2025-12-31", "documento": 155534, "versao": 1, "recebidaEm": "2026-03-20", "escala": "MIL", "vezes": 1000, "receita": 298894, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
-      ]
-    },
     "33.467.572/0001-34": {
       "linhas": {
         "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 185103 },
@@ -5091,24 +5094,6 @@
         { "refer": "2023-12-31", "documento": 135763, "versao": 3, "recebidaEm": "2024-04-17", "escala": "MIL", "vezes": 1000, "receita": 160572, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2024-12-31", "documento": 145891, "versao": 2, "recebidaEm": "2025-03-28", "escala": "MIL", "vezes": 1000, "receita": 154454, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2025-12-31", "documento": 159207, "versao": 1, "recebidaEm": "2026-06-24", "escala": "MIL", "vezes": 1000, "receita": 150810, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
-      ]
-    },
-    "38.199.406/0001-18": {
-      "linhas": {
-        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 20064 },
-        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 1400983 },
-        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 1151778 },
-        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": -1297173 },
-        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 139905 },
-        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": -52380 },
-        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": -537416 }
-      },
-      "entregas": [
-        { "refer": "2021-12-31", "documento": 118384, "versao": 1, "recebidaEm": "2022-07-08", "escala": "MIL", "vezes": 1000, "receita": 2554, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2022-12-31", "documento": 133241, "versao": 2, "recebidaEm": "2023-12-21", "escala": "MIL", "vezes": 1000, "receita": 70022, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2023-12-31", "documento": 139323, "versao": 2, "recebidaEm": "2024-06-28", "escala": "MIL", "vezes": 1000, "receita": 127637, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2024-12-31", "documento": 146227, "versao": 1, "recebidaEm": "2025-04-07", "escala": "MIL", "vezes": 1000, "receita": 195994, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2025-12-31", "documento": 159274, "versao": 1, "recebidaEm": "2026-06-30", "escala": "MIL", "vezes": 1000, "receita": 139905, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
       ]
     },
     "02.950.811/0001-89": {
@@ -5709,23 +5694,6 @@
         { "refer": "2023-12-31", "documento": 135720, "versao": 2, "recebidaEm": "2024-04-16", "escala": "MIL", "vezes": 1000, "receita": 0, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2024-12-31", "documento": 146091, "versao": 2, "recebidaEm": "2025-04-01", "escala": "MIL", "vezes": 1000, "receita": 0, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
         { "refer": "2025-12-31", "documento": 155815, "versao": 1, "recebidaEm": "2026-03-30", "escala": "MIL", "vezes": 1000, "receita": 0, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
-      ]
-    },
-    "02.217.319/0001-07": {
-      "linhas": {
-        "ativoCirculante": { "conta": "1.01", "rotulo": "Ativo Circulante", "valor": 675 },
-        "passivoCirculante": { "conta": "2.01", "rotulo": "Passivo Circulante", "valor": 50000 },
-        "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 0 },
-        "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": 150675 },
-        "receita": { "conta": "3.01", "rotulo": "Receita de Venda de Bens e/ou Serviços", "valor": 0 },
-        "operacional": { "conta": "3.05", "rotulo": "Resultado Antes do Resultado Financeiro e dos Tributos", "valor": -289485 },
-        "lucro": { "conta": "3.11", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": -289467 }
-      },
-      "entregas": [
-        { "refer": "2022-12-31", "documento": 124876, "versao": 1, "recebidaEm": "2023-03-31", "escala": "UNIDADE", "vezes": 1, "receita": 0, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2023-12-31", "documento": 139532, "versao": 4, "recebidaEm": "2024-07-09", "escala": "UNIDADE", "vezes": 1, "receita": 25604343, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2024-12-31", "documento": 146094, "versao": 1, "recebidaEm": "2025-04-01", "escala": "UNIDADE", "vezes": 1, "receita": 0, "rotulo": "Receita de Venda de Bens e/ou Serviços" },
-        { "refer": "2025-12-31", "documento": 156260, "versao": 2, "recebidaEm": "2026-04-16", "escala": "UNIDADE", "vezes": 1, "receita": 0, "rotulo": "Receita de Venda de Bens e/ou Serviços" }
       ]
     },
     "02.762.124/0001-30": {

@@ -2,6 +2,7 @@ import { companhias } from '@/conteudo/dados'
 import { foraDoConjunto } from '@/conteudo/fora'
 import type { Glossario as Textos } from '@/conteudo/indicadores'
 import { naPasta } from '@/conteudo/carregar'
+import { idDaLista } from '@/lib/de-fora'
 
 /** Only the reasons that are in some cell today: the others explain nothing on screen. */
 const NA_TABELA = new Set(
@@ -127,6 +128,10 @@ function DadosAbertos({ textos: d }: { textos: Textos['dadosAbertos'] }) {
  * the reason was on record; the record was in a JSON nobody reads. Closed by
  * default, because the biggest group has more names than the table has rows on a
  * phone, and `details` opens with a key and without JavaScript.
+ *
+ * `data-fora` and the `id` are for `lib/de-fora.ts`: the search of the table reads these
+ * names from here. They are inside the `details`, and not on it, because a link to what is
+ * inside opens it.
  */
 function DeFora({ idioma, textos }: Props) {
   const { titulo, texto, motivos } = textos.foraDoConjunto
@@ -137,26 +142,35 @@ function DeFora({ idioma, textos }: Props) {
       <p className="max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">{texto}</p>
       <div className="border-t border-[var(--linha)]">
         {motivos.map((m) => {
-          const nomes = foraDoConjunto
+          const empresas = foraDoConjunto
             .filter((f) => f.motivo === m.chave)
-            .map((f) => f.nome)
-            .sort(emOrdem.compare)
-          if (!nomes.length) return null
+            .sort((a, b) => emOrdem.compare(a.nome, b.nome))
+          if (!empresas.length) return null
           return (
             <details key={m.chave} className="border-b border-[var(--linha)] py-4">
               <summary className="min-h-7 cursor-pointer text-sm">
                 <span className="font-semibold">{m.titulo}</span>{' '}
-                <span className="text-[var(--tinta-suave)]">{nomes.length}</span>
+                <span className="text-[var(--tinta-suave)]">{empresas.length}</span>
               </summary>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">
                 {m.texto}
               </p>
               <ul
+                id={idDaLista(m.chave)}
+                data-fora={m.titulo}
                 lang="pt-BR"
-                className="mt-3 gap-x-8 text-xs leading-relaxed text-[var(--tinta-suave)] sm:columns-2 lg:columns-3"
+                className="mt-3 scroll-mt-40 gap-x-8 text-xs leading-relaxed text-[var(--tinta-suave)] sm:columns-2 lg:columns-3"
               >
-                {nomes.map((nome) => (
-                  <li key={nome}>{nome}</li>
+                {empresas.map(({ cnpj, nome, codigos }) => (
+                  <li key={cnpj}>
+                    {nome}
+                    {codigos.length > 0 && (
+                      <>
+                        {' '}
+                        <span className="linha-codigos">{codigos.join(' ')}</span>
+                      </>
+                    )}
+                  </li>
                 ))}
               </ul>
             </details>

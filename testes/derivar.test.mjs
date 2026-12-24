@@ -13,13 +13,9 @@
 // No network and no cache: this runs in CI, on both systems.
 
 import { strict as assert } from 'node:assert'
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
 import { test } from 'node:test'
-import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
-const {
+import {
   anoCompleto,
   derivar,
   entregasDoAno,
@@ -27,44 +23,10 @@ const {
   fatoresDeEscala,
   foraDaConta,
   lerCsv,
+  papeisDe,
   quantia,
-} = await import(pathToFileURL(join(RAIZ, 'ferramental', 'derivar.mjs')).href)
-
-const AMOSTRA = readFileSync(join(RAIZ, 'testes', 'cvm-amostra.txt'), 'utf8')
-
-/** The sample as the CVM serves it: a set of latin-1 files, one per section. */
-function arquivos(texto) {
-  const secoes = new Map()
-  for (const secao of texto.split(/^## /m).slice(1)) {
-    const [nome, ...linhas] = secao.trimEnd().split('\n')
-    secoes.set(nome, linhas.join('\r\n'))
-  }
-  return {
-    // A section the sample does not have is a file with only the header.
-    ler: (nome) => Buffer.from(secoes.get(nome) ?? 'CNPJ_CIA;CD_CONTA', 'latin1'),
-  }
-}
-
-const ANOS = [2021, 2022, 2023, 2024, 2025, 2026]
-const deUmTexto = (texto) => {
-  const zip = arquivos(texto)
-  return derivar({
-    dfp: new Map(ANOS.map((ano) => [ano, zip])),
-    fca: new Map([[2026, zip]]),
-    cadastro: zip.ler('cad_cia_aberta.csv'),
-    ano: 2025,
-  })
-}
-
-/** The sample with one passage changed, in every place where it appears. */
-function comTroca(...trocas) {
-  let texto = AMOSTRA
-  for (const [de, para] of trocas) {
-    assert.ok(texto.includes(de), `the sample no longer has: ${de}`)
-    texto = texto.replaceAll(de, para)
-  }
-  return texto
-}
+} from '../ferramental/derivar.mjs'
+import { AMOSTRA, ANOS, arquivos, comTroca, deUmTexto } from './amostra.mjs'
 
 const CONJUNTO = deUmTexto(AMOSTRA)
 const na = (conjunto, nome) => {
@@ -165,6 +127,7 @@ test('a bank is out, with the label that says so', () => {
   assert.deepEqual(deFora('BCO BRASIL'), {
     cnpj: '00.000.000/0001-91',
     nome: 'BCO BRASIL S.A.',
+    codigos: ['BBAS3'],
     exercicio: '2025-12-31',
     motivo: 'plano-de-banco',
     detalhe: 'Receitas de Intermediação Financeira',
@@ -281,7 +244,7 @@ test('a company that really changed the scale is left alone', () => {
 
 test('when nobody can tell which scale is wrong, the money is blank and the ratios stay', () => {
   // Three years in units against two in thousands, with the same digits.
-  const nts = ANOS.slice(0, 5).map(
+  const nts = ANOS.slice(1, 6).map(
     (ano) => entregasDoAno(ano, arquivos(AMOSTRA)).find((e) => e.nome.includes('NTS')).individual,
   )
   assert.equal(fatoresDeEscala(nts), null)
@@ -444,6 +407,52 @@ test('a profit above the operating result is marked, and stays', () => {
   assert.deepEqual([alerta, ressalva], ['maior-que-a-receita', undefined])
 })
 
+test('the return made of a profit from below the operation has the same mark', () => {
+  // Minupar: 516,149 of profit, 182,767 from the operation. It is first in return on
+  // equity, and nothing on the cell said where most of that profit came from.
+  const minupar = cia('MINUPAR').indicadores
+  quase(minupar.retornoSobrePatrimonio.valor, 2.7204)
+  assert.equal(minupar.retornoSobrePatrimonio.ressalva, 'alem-da-operacao')
+  assert.equal(minupar.margemLiquida.alerta, 'maior-que-a-receita')
+  // Braskem has no return to put a mark on, and Petrobras nothing to be marked for.
+  assert.ok(!('ressalva' in cia('BRASKEM').indicadores.retornoSobrePatrimonio))
+  assert.ok(!('ressalva' in cia('PETROLEO BRASILEIRO').indicadores.retornoSobrePatrimonio))
+})
+
+test('with both, the return says the small equity, and the margin the other', () => {
+  // Comgás owes 9.4 times its equity. Here its operating result goes below the profit.
+  const linha = /^.*COMGAS;REAL;MIL;2025-12-31;3\.05;.*$/m.exec(AMOSTRA)[0]
+  const comgas = deUmTexto(comTroca([linha, linha.replace(/\d+$/, '1')]))
+  const { margemLiquida, retornoSobrePatrimonio } = na(comgas, 'CIA GAS').indicadores
+  assert.equal(margemLiquida.ressalva, 'alem-da-operacao')
+  assert.equal(retornoSobrePatrimonio.ressalva, 'patrimonio-pequeno')
+})
+
+test('the two limits of a small equity are 20% and five times, and past them', () => {
+  // A company of round numbers: an equity of 1,000, and the rest in thousandths of it.
+  const com = (lucro, devido) =>
+    na(
+      deUmTexto(
+        AMOSTRA.replace(/(VIBRA ENERGIA S\/A;REAL;MIL;2025-12-31;2\.03;[^;]+);\d+/, '$1;1000')
+          .replace(/(VIBRA ENERGIA S\/A;REAL;MIL;2025-12-31;3\.11;[^;]+);\d+/, `$1;${lucro}`)
+          .replace(/(VIBRA ENERGIA S\/A;REAL;MIL;2025-12-31;2\.01;[^;]+);\d+/, `$1;${devido}`)
+          .replace(/(VIBRA ENERGIA S\/A;REAL;MIL;2025-12-31;2\.02;[^;]+);\d+/, '$1;0'),
+      ),
+      'VIBRA',
+    ).indicadores
+  for (const [lucro, devido, marcada] of [
+    [201, 5001, true],
+    [200, 5001, false],
+    [201, 5000, false],
+    [450, 4000, false],
+  ]) {
+    const { retornoSobrePatrimonio: retorno, alavancagem } = com(lucro, devido)
+    assert.deepEqual([retorno.valor, alavancagem.valor], [lucro / 1000, devido / 1000])
+    const obtida = retorno.ressalva === 'patrimonio-pequeno'
+    assert.equal(obtida, marcada, `${lucro} and ${devido} over 1,000`)
+  }
+})
+
 test('a high return over a small equity is marked, and stays', () => {
   const comgas = cia('CIA GAS DE SAO PAULO').indicadores
   quase(comgas.retornoSobrePatrimonio.valor, 1.0728)
@@ -473,6 +482,17 @@ test('the growth rate says the two dates it was measured between, five years at 
   quase(valor, Number(((225_849_347 / 191_269_874) ** (1 / 4) - 1).toFixed(4)))
 })
 
+test('between two closing months the rate counts months, and not only years', () => {
+  // Raízen as if its first year here had closed in December 2022: three years and a quarter
+  // before March 2026.
+  const deDezembro = AMOSTRA.replace(/^33\.453\.598\/0001-23;2022-03-31;.*$/gm, (linha) =>
+    linha.replaceAll('2022-03-31', '2022-12-31'),
+  )
+  const { valor, de } = na(deUmTexto(deDezembro), 'RAÍZEN').indicadores.crescimentoDeReceita
+  assert.equal(de, '2022-12-31')
+  quase(valor, Number(((225_849_347 / 191_269_874) ** (1 / 3.25) - 1).toFixed(4)))
+})
+
 test('two statements in one calendar year are one year, the last to close', () => {
   // Tenda filed 2023 twice: up to March and up to December. Counting both leaves
   // 2021 out of the five.
@@ -487,6 +507,23 @@ test('the growth rate does not cross a change of what is being measured', () => 
   const { valor, de } = cia('IRB').indicadores.crescimentoDeReceita
   assert.equal(de, '2023-12-31')
   quase(valor, Number(((5_211_349 / 5_794_710) ** (1 / 2) - 1).toFixed(4)))
+})
+
+test('one year in this basis is not one year of the company', () => {
+  // B100 filed 2023 and 2024 only as the individual statement, and 2025 also as the
+  // consolidated one. "One year only" was on its receipt, and it filed three.
+  const b100 = cia('B100')
+  assert.equal(b100.base, 'consolidado')
+  assert.deepEqual(b100.indicadores.crescimentoDeReceita, {
+    valor: null,
+    motivo: 'um-ano-nesta-base',
+  })
+  assert.equal(recibo('B100').entregas.length, 1)
+  // Years filed with nothing in them, in either kind, are not years in the other kind.
+  const vazias = deUmTexto(
+    AMOSTRA.replace(/(B100 S\.A\.;REAL;UNIDADE;[^;]+;1;Ativo Total);\d+/g, '$1;0'),
+  )
+  assert.equal(na(vazias, 'B100').indicadores.crescimentoDeReceita.motivo, 'serie-curta')
 })
 
 test('one year is not a series, and from zero there is no rate', () => {
@@ -525,15 +562,55 @@ test('a subscription warrant is not the company', () => {
   assert.deepEqual(cia('VIVER').tickers, ['VIVR3']) // VIVR11 is the warrant
 })
 
-test('a code outside the exchange counts only if the form says where it trades', () => {
+test('the table is of the exchange, and a share over the counter is out for all alike', () => {
+  // From the same market, one with a B at the end of its codes and the other without. The
+  // second was in the table, under a title that says exchange.
+  for (const [nome, codigos] of [
+    ['MRS', ['MRSA3', 'MRSA5', 'MRSA6']],
+    ['EQUATORIAL MARANHÃO', ['EQMA3B', 'EQMA5B', 'EQMA6B']],
+  ]) {
+    assert.equal(deFora(nome).motivo, 'so-no-balcao', nome)
+    // Whoever looks for one of them by its code finds out where it is.
+    assert.deepEqual(deFora(nome).codigos, codigos)
+  }
+})
+
+test('a listing segment of the exchange says the share is there', () => {
   // Multilaser left the market blank and filled the segment, Novo Mercado.
   assert.deepEqual(cia('GRUPO MULTILASER').tickers, ['MLAS3'])
   assert.equal(cia('GRUPO MULTILASER').mercado, null)
-  // MRS says organised over-the-counter, and the table repeats it.
-  assert.deepEqual(cia('MRS').tickers, ['MRSA3', 'MRSA5', 'MRSA6'])
-  assert.equal(cia('MRS').mercado, 'Balcão Organizado')
+  // Brisanet has the same segment, and wrote the over-the-counter market next to it. It
+  // is in, and the row repeats what the form says.
+  assert.deepEqual(cia('BRISANET').tickers, ['BRST3'])
+  assert.equal(cia('BRISANET').mercado, 'Balcão Não-Organizado')
   // Schlosser left both blank, and its "SC303" has the shape of a code.
   assert.equal(deFora('CIA INDUSTRIAL SCHLOSSER').motivo, 'sem-acao-em-bolsa')
+  assert.deepEqual(deFora('CIA INDUSTRIAL SCHLOSSER').codigos, [])
+})
+
+test('every company of the table had a share on the exchange in the year shown, or after', () => {
+  // What the headline, the README and the data package say of all of them, asked again of
+  // the rows of the form and not of what the collector concluded.
+  const zip = arquivos(AMOSTRA)
+  const versoes = new Map()
+  for (const r of lerCsv(zip.ler('fca_cia_aberta_2026.csv'))) {
+    versoes.set(r.CNPJ_CIA, Math.max(Number(r.VERSAO), versoes.get(r.CNPJ_CIA) ?? 0))
+  }
+  const linhas = lerCsv(zip.ler('fca_cia_aberta_valor_mobiliario_2026.csv'))
+  for (const { cnpj, nome, exercicio, fimIgnorado } of CONJUNTO.empresas) {
+    const naBolsa = linhas.filter(
+      (l) =>
+        l.CNPJ_Companhia === cnpj &&
+        Number(l.Versao) === versoes.get(cnpj) &&
+        (l.Mercado === 'Bolsa' || /^(Novo Mercado|Nível)/.test(l.Segmento)),
+    )
+    const inicio = `${Number(exercicio.slice(0, 4)) - 1}${exercicio.slice(4)}`
+    const vale = (l) => {
+      const fim = l.Data_Fim_Negociacao || l.Data_Fim_Listagem
+      return !fim || fim > inicio || fim <= l.Data_Inicio_Negociacao || fimIgnorado.length
+    }
+    assert.ok(naBolsa.some(vale), nome)
+  }
 })
 
 test('a code with an end of trading is not shown as current', () => {
@@ -571,8 +648,18 @@ test('a code replaced by another before the fiscal year is not shown as current'
 test('shares that left the exchange before the fiscal year are a reason to be out', () => {
   // Mendes Júnior also has the same codes open over the counter. What ended is the
   // trading on the exchange.
-  const { motivo, detalhe } = deFora('MENDES JUNIOR')
+  const { motivo, detalhe, codigos } = deFora('MENDES JUNIOR')
   assert.deepEqual([motivo, detalhe], ['negociacao-encerrada', '2020-01-11'])
+  assert.deepEqual(codigos, ['MEND3', 'MEND5', 'MEND6'])
+})
+
+test('who is left out keeps the codes it is looked up by', () => {
+  assert.deepEqual(deFora('BCO BRASIL').codigos, ['BBAS3'])
+  // BTG typed "000000" for its units.
+  assert.deepEqual(deFora('BCO BTG').codigos, [])
+  // With no market and no segment, what is typed there says nothing.
+  const linha = { Valor_Mobiliario: 'Ações Ordinárias', Codigo_Negociacao: 'ABCD3', Mercado: '' }
+  assert.deepEqual(papeisDe([{ ...linha, Segmento: '' }], '2025-12-31').codigos, [])
 })
 
 test('a cancelled registration has its date, and an old one does not count', () => {
@@ -707,36 +794,89 @@ test('a filing that moved, or that mixes scales, stops the collection', () => {
 
 // ── nobody disappears ─────────────────────────────────────────────────────
 
+/** Counted straight from the text of the index, without the code under test. */
+const indiceDe = (ano, texto = AMOSTRA) =>
+  (texto.split(`## dfp_cia_aberta_${ano}.csv\n`)[1] ?? '')
+    .split('\n\n')[0]
+    .split('\n')
+    .slice(1)
+    .map((linha) => linha.split(';')[0])
+const CADASTRO = arquivos(AMOSTRA).ler('cad_cia_aberta.csv')
+const doisLados = ({ empresas, foraDoConjunto }) =>
+  [...empresas, ...foraDoConjunto].map((e) => e.cnpj).sort()
+
 test('everybody in the index comes out on one side, once, and the totals add up', () => {
-  // Counted here straight from the text of the index, without the code under test.
-  const indice = (ano) =>
-    [
-      ...AMOSTRA.split(`## dfp_cia_aberta_${ano}.csv\n`)[1]
-        .split('\n\n')[0]
-        .matchAll(/^\d[^;]+/gm),
-    ].map(([cnpj]) => cnpj)
-  const entregaram = [...new Set([...indice(2025), ...indice(2026)])].sort()
-  const publicadas = CONJUNTO.empresas.map((e) => e.cnpj)
-  const fora = CONJUNTO.foraDoConjunto.map((e) => e.cnpj)
-  assert.deepEqual([...publicadas, ...fora].sort(), entregaram)
+  const entregaram = [
+    ...new Set([...indiceDe(2025), ...indiceDe(2026), '12.648.266/0001-24']), // and Ambipar
+  ].sort()
+  assert.deepEqual(doisLados(CONJUNTO), entregaram)
   assert.equal(CONJUNTO.entregues, entregaram.length)
   for (const e of CONJUNTO.foraDoConjunto) assert.ok(e.motivo, `${e.nome} is out with no reason`)
   // Inter & Co is in the sample only with 2021: it is not a filer of now.
   assert.ok(!entregaram.includes('42.737.954/0001-21'))
 })
 
+test('who has not filed this year is shown by the last one, while it is registered', () => {
+  // Ambipar filed 2024 and has not filed 2025. It was on neither side, in silence.
+  const ambipar = cia('AMBIPAR')
+  assert.equal(ambipar.exercicio, '2024-12-31')
+  assert.equal(ambipar.receita, 6_413_676_000)
+  assert.deepEqual(ambipar.tickers, ['AMBP3'])
+  // Five years like everybody, which begin one year earlier.
+  const { de, ate } = ambipar.indicadores.crescimentoDeReceita
+  assert.deepEqual([de, ate], ['2020-12-31', '2024-12-31'])
+  assert.equal(recibo('AMBIPAR').entregas.length, 5)
+  // It does not change what year the others are of.
+  assert.equal(CONJUNTO.exercicio, '2025-12-31')
+  // Natura &Co also filed 2024 and not 2025: the CVM cancelled it in July.
+  assert.ok(!doisLados(CONJUNTO).includes('32.785.497/0001-97'))
+})
+
+test('in the week the base year moves on, nobody who is late disappears', () => {
+  // Everybody that filed 2025 is now one year behind, Petrobras included. Raízen closes in
+  // March and is the only one with a statement in the file of 2026.
+  const virada = deUmTexto(AMOSTRA, 2026)
+  const [ha, hoje] = [doisLados(virada), new Set(indiceDe(2025))]
+  const cancelada = '02.860.694/0001-62' // T4F, whose registration ended in 2026
+  assert.deepEqual(
+    ha,
+    [...hoje].filter((c) => c !== cancelada && c !== '06.164.253/0001-87').sort(),
+  )
+  assert.equal(na(virada, 'PETROLEO').exercicio, '2025-12-31')
+  assert.equal(na(virada, 'PETROLEO').indicadores.crescimentoDeReceita.de, '2021-12-31')
+  assert.equal(na(virada, 'RAÍZEN').exercicio, '2026-03-31')
+})
+
 test('who is in the index and on no side, or on both, stops the collection', () => {
   const [primeira, segunda, ...resto] = CONJUNTO.empresas
-  const indice = [...CONJUNTO.empresas, ...CONJUNTO.foraDoConjunto].map((e) => e.cnpj)
-  assert.deepEqual(foraDaConta(indice, CONJUNTO), [])
+  const cvm = {
+    indice: [...indiceDe(2025), ...indiceDe(2026)],
+    anteriores: indiceDe(2024),
+    cadastro: CADASTRO,
+  }
+  assert.deepEqual(foraDaConta(cvm, CONJUNTO), [])
   const { foraDoConjunto } = CONJUNTO
-  assert.deepEqual(foraDaConta(indice, { empresas: [segunda, ...resto], foraDoConjunto }), [
+  assert.deepEqual(foraDaConta(cvm, { empresas: [segunda, ...resto], foraDoConjunto }), [
     primeira.cnpj,
   ])
   const nosDois = [...foraDoConjunto, segunda]
-  assert.deepEqual(foraDaConta(indice, { ...CONJUNTO, foraDoConjunto: nosDois }), [segunda.cnpj])
+  assert.deepEqual(foraDaConta(cvm, { ...CONJUNTO, foraDoConjunto: nosDois }), [segunda.cnpj])
   // And whoever is on a side without being in the index was invented.
-  assert.deepEqual(foraDaConta(indice.slice(1), CONJUNTO), [primeira.cnpj])
+  const semAPrimeira = {
+    ...cvm,
+    indice: cvm.indice.filter((c) => c !== primeira.cnpj),
+    anteriores: cvm.anteriores.filter((c) => c !== primeira.cnpj),
+  }
+  assert.deepEqual(foraDaConta(semAPrimeira, CONJUNTO), [primeira.cnpj])
+  // Who is only in the index of the year before may be missing if it was cancelled, and
+  // for no other reason.
+  const semAmbipar = CONJUNTO.empresas.filter((e) => !e.nome.startsWith('AMBIPAR'))
+  assert.deepEqual(foraDaConta(cvm, { empresas: semAmbipar, foraDoConjunto }), [
+    '12.648.266/0001-24',
+  ])
+  // T4F was cancelled too, and it filed this year: it has to be there.
+  const semT4f = CONJUNTO.empresas.filter((e) => !e.nome.startsWith('T4F'))
+  assert.deepEqual(foraDaConta(cvm, { empresas: semT4f, foraDoConjunto }), ['02.860.694/0001-62'])
 })
 
 test('the biggest revenue comes first, and who has none comes last', () => {

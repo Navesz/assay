@@ -15,6 +15,9 @@ const aoMudarTamanho = escutar('resize')
 /**
  * THE OPEN RECEIPT IS THE ADDRESS, and nowhere else. A state of its own next to it would
  * be two answers to "which receipt is open", and the Back button only changes one.
+ *
+ * `semCompanhia` is the code of an address that asks for the receipt of somebody who is not
+ * in the table. Left unanswered, the example stayed on screen under the address of ITUB4.
  */
 export function useReciboAberto(colunas: string[]) {
   const endereco = useSyncExternalStore(
@@ -22,7 +25,11 @@ export function useReciboAberto(colunas: string[]) {
     () => window.location.hash,
     () => '',
   )
-  return useMemo(() => lerEndereco(endereco, companhias, colunas), [endereco, colunas])
+  return useMemo(() => {
+    const lido = lerEndereco(endereco, companhias, colunas)
+    if (!lido?.companhia) return { aberto: null, semCompanhia: lido?.codigo ?? null }
+    return { aberto: { companhia: lido.companhia, coluna: lido.coluna }, semCompanhia: null }
+  }, [endereco, colunas])
 }
 
 /** Takes the receipt out of the address without leaving a step behind in the history. */

@@ -8,6 +8,8 @@ import dados from './fora.json'
 export type DeFora = {
   cnpj: string
   nome: string
+  /** Every trading code in its registration form: how somebody looks it up. */
+  codigos: string[]
   exercicio: string
   motivo: string
   detalhe: string | null

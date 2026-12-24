@@ -23,6 +23,8 @@
 //   6. THE FISCAL YEAR DOES NOT ALWAYS END IN DECEMBER. Raízen closes in March, and
 //      its newest statement is in the file of the following year.
 //   7. THE TRADING CODE IS TYPED BY THE COMPANY. CSN typed "4030".
+//   8. WHO IS LATE HAS NOT GONE AWAY. Ambipar filed 2024, has not filed 2025, and is
+//      still registered. Without this rule it was in no list at all.
 //
 // THE NUMBER A RULE THROWS AWAY IS KEPT, under `ingenuo`: what the plain formula gives
 // over the same filed lines when nobody checks anything. The page shows it struck out,
@@ -423,29 +425,32 @@ function margem(resultado, receita) {
 }
 
 /**
- * TWO NUMBERS THAT ARE RIGHT AND ASK FOR A SECOND LOOK. They stay in the ranking; the
- * mark takes the warning of the glossary to the company it is about.
+ * NUMBERS THAT ARE RIGHT AND ASK FOR A SECOND LOOK. They stay in the ranking; the mark
+ * takes the warning of the glossary to the company it is about.
  *
  * A profit above the operating result: 3.11 is 3.05 plus the financial result, the tax
- * and what was discontinued, so the difference came from one of those three.
- *
- * A high return over a small equity. The two limits are a choice, and the text of the
- * page says them: more than 20% a year, owing more than five times the equity.
+ * and what was discontinued, so the difference came from one of those three. It is on
+ * every number made of that profit: Minupar was first in return on equity, 272.0%, with
+ * nothing on the cell, while the net margin of the same row was marked.
  */
-function comRessalva(margemLiquida, lucro, operacional) {
+function comLucroDeFora(razao, lucro, operacional) {
   const alem = lucro.valor > 0 && operacional.valor !== null && lucro.valor > operacional.valor
-  return alem && margemLiquida.valor !== null && !margemLiquida.alerta
-    ? { ...margemLiquida, ressalva: 'alem-da-operacao' }
-    : margemLiquida
+  return alem && razao.valor !== null && !razao.alerta
+    ? { ...razao, ressalva: 'alem-da-operacao' }
+    : razao
 }
+/**
+ * A high return over a small equity. The two limits are a choice, and the README says
+ * them: more than 20% a year, owing more than five times the equity. It comes after the
+ * other mark and takes its place: this one is about the return itself, and the other is
+ * also on the net margin of the same row.
+ */
 const RETORNO_ALTO = 0.2
 const DIVIDA_ALTA = 5
 const comBasePequena = (retorno, alavancagem) =>
   retorno.valor > RETORNO_ALTO && alavancagem.valor > DIVIDA_ALTA
     ? { ...retorno, ressalva: 'patrimonio-pequeno' }
     : retorno
-
-const ANOS_DE_CRESCIMENTO = 5
 
 const anosEntre = (de, ate) =>
   Number(ate.slice(0, 4)) -
@@ -465,7 +470,7 @@ const anosEntre = (de, ate) =>
  */
 export function crescimentoDe(receitas) {
   const conferido = crescimentoConferido(receitas)
-  const [primeira, ultima] = [receitas.slice(-ANOS_DE_CRESCIMENTO)[0], receitas.at(-1)]
+  const [primeira, ultima] = [receitas[0], receitas.at(-1)]
   // A revenue that ended in zero fell 100%, and that is what happened: the cell has no
   // rate because there is no base, but the formula is not telling a lie to strike out.
   if (!primeira.declarada || !ultima.declarada || primeira === ultima) return conferido
@@ -479,9 +484,7 @@ export function crescimentoDe(receitas) {
 function crescimentoConferido(receitas) {
   const ultima = receitas.at(-1)
   if (ultima.valor === null) return vazio(ultima.motivo)
-  const serie = receitas
-    .slice(-ANOS_DE_CRESCIMENTO)
-    .filter((r) => r.valor !== null && r.rotulo === ultima.rotulo)
+  const serie = receitas.filter((r) => r.valor !== null && r.rotulo === ultima.rotulo)
   if (serie.length < 2) return vazio('serie-curta')
   const [primeira] = serie
   // From a loss to a profit there is no rate, and from zero there is no base.
@@ -502,6 +505,17 @@ const ACAO =
   /^(?:Ações Ordinárias|Ações Preferenciais|Units|BDRs|Certificados de depósito de valores mobiliários)$/i
 // The exchange itself trades as B3SA3: the four characters are not always letters.
 const CODIGO = /^[A-Z][A-Z0-9]{3}\d{1,2}$/
+// Over the counter some codes end in B (EQMA3B). Good for looking a company up.
+const CODIGO_DE_BALCAO = /^[A-Z][A-Z0-9]{3}\d{1,2}B?$/
+
+/**
+ * ON THE EXCHANGE, by what the company declared about the share: the market, or a listing
+ * segment that exists nowhere else. In the forms of 2026 those three segments come with
+ * "Bolsa" in 283 rows out of 285. The other two are Multilaser, that left the market
+ * blank, and Brisanet, that wrote "Balcão Não-Organizado" next to "Novo Mercado".
+ */
+const SEGMENTO_DA_BOLSA = /^(?:Novo Mercado|Nível [12] de Governança Corporativa)$/
+const naBolsa = (l) => l.Mercado === 'Bolsa' || SEGMENTO_DA_BOLSA.test(l.Segmento)
 
 const ordemDeCodigo = (a, b) =>
   a.slice(0, 4) === b.slice(0, 4) ? Number(a.slice(4)) - Number(b.slice(4)) : a < b ? -1 : 1
@@ -529,31 +543,29 @@ function fimDe(linhas) {
 /**
  * What the company's registration form (FCA) says about its shares.
  *
- * `emBolsa: false` with no `encerradaEm`: it declared no share on the exchange.
- * With it: every share stopped trading before the fiscal year on screen began.
+ * ONLY THE ONES ON THE EXCHANGE put a company in the table, and by the same measure for
+ * all of them. Until 2026-12-24 one over the counter was in when its code had no B at the
+ * end: MRS was in, and Rumo Malha Norte, from the same market, was out.
+ *
+ * `emBolsa: false` with an `encerradaEm`: every share left the exchange before the fiscal
+ * year on screen began. Without it, there was none there; and `noBalcao` says whether the
+ * form has shares over the counter.
  */
 export function papeisDe(linhas, refer) {
+  // A form with neither market nor segment does not say the share trades. That is
+  // Schlosser, whose "SC303" would otherwise pass for a code.
+  const acoes = linhas
+    .filter((l) => ACAO.test(l.Valor_Mobiliario) && (l.Mercado || l.Segmento))
+    .map((l) => ({ ...l, codigo: l.Codigo_Negociacao.trim().toUpperCase() }))
   const grupos = new Map()
-  for (const l of linhas) {
-    // A form with neither market nor segment does not say the share trades. That
-    // is Schlosser, whose "SC303" would otherwise pass for a code.
-    if (!ACAO.test(l.Valor_Mobiliario) || (!l.Mercado && !l.Segmento)) continue
-    const codigo = l.Codigo_Negociacao.trim().toUpperCase()
-    grupos.set(codigo, [...(grupos.get(codigo) ?? []), l])
-  }
+  for (const l of acoes.filter(naBolsa)) grupos.set(l.codigo, [...(grupos.get(l.codigo) ?? []), l])
 
   const inicio = umAnoAntes(refer)
   const vivos = []
   const encerrados = []
   const antigos = []
-  for (const [codigo, todas] of grupos) {
-    const naBolsa = todas.filter((l) => l.Mercado === 'Bolsa')
-    const valido = CODIGO.test(codigo)
-    // Outside the exchange, only a code in its format says the share trades there.
-    if (!valido && !naBolsa.length) continue
-    const daqui = naBolsa.length ? naBolsa : todas
-    const papel = { codigo, valido, mercado: daqui[0].Mercado }
-
+  for (const [codigo, daqui] of grupos) {
+    const papel = { codigo, valido: CODIGO.test(codigo), mercado: daqui[0].Mercado }
     const fim = fimDe(daqui)
     if (!fim) vivos.push(papel)
     else (fim.em > inicio ? encerrados : antigos).push({ ...papel, ...fim })
@@ -582,6 +594,11 @@ export function papeisDe(linhas, refer) {
   return {
     emBolsa,
     encerradaEm: emBolsa ? null : (ultimoFim ?? null),
+    noBalcao: acoes.some((l) => !naBolsa(l)),
+    // Every code in the form, for whoever looks up a company that is not in the table.
+    codigos: [...new Set(acoes.map((l) => l.codigo))]
+      .filter((codigo) => CODIGO_DE_BALCAO.test(codigo))
+      .sort(),
     tickers: vivos
       .filter((p) => p.valido)
       .map((p) => p.codigo)
@@ -636,13 +653,21 @@ function cancelamentosDe(cadastro) {
 
 // ── one company ───────────────────────────────────────────────────────────
 
-/** The filings of one company, one per year (the last to close), in date order. */
+/** The fiscal years a company is read over, its newest one included. */
+const JANELA = 5
+const anoDe = (entrega) => Number(entrega.refer.slice(0, 4))
+
+/**
+ * The filings of one company, one per year (the last to close), in date order. Five years
+ * counted from ITS newest one, and not from everybody's: who is late has the same window.
+ */
 function porAno(entregas) {
   const anos = new Map()
   for (const e of [...entregas].sort((a, b) => (a.refer < b.refer ? -1 : 1))) {
-    anos.set(e.refer.slice(0, 4), e)
+    anos.set(anoDe(e), e)
   }
-  return [...anos.values()]
+  const ultimo = Math.max(...anos.keys())
+  return [...anos.values()].filter((e) => anoDe(e) > ultimo - JANELA)
 }
 
 /** What the numbers of a company are made from: which statement, which years, which scale. */
@@ -650,7 +675,10 @@ function leituraDe(entregas) {
   const ultima = entregas.at(-1)
   const base = baseDe(ultima)
   const serie = entregas.filter((e) => preenchida(e[base]))
-  return { ultima, base, serie, fatores: fatoresDeEscala(serie.map((e) => e[base])) }
+  // B100 filed three years: the newest consolidated, the two before it only as the
+  // individual one. "One year only" would not be true of it.
+  const soUmNestaBase = serie.length === 1 && entregas.some((e) => e !== ultima && baseDe(e))
+  return { ultima, base, serie, soUmNestaBase, fatores: fatoresDeEscala(serie.map((e) => e[base])) }
 }
 
 /** The revenue as declared, for the company whose declaration was not the one used. */
@@ -664,7 +692,7 @@ const receitaRiscada = (emReais, declarada) =>
             : { ingenuo: declarada, correcao: 'escala' },
       }
 
-function companhia({ ultima, base, serie, fatores }, papeis, canceladoEm) {
+function companhia({ ultima, base, serie, soUmNestaBase, fatores }, papeis, canceladoEm) {
   const { cnpj, nome, refer } = ultima
 
   const atual = (qual) => quantia(ultima[base], qual, nome)
@@ -698,6 +726,18 @@ function companhia({ ultima, base, serie, fatores }, papeis, canceladoEm) {
     razaoIngenua(exigivelCru, cru('patrimonio')),
   )
 
+  const crescimento = crescimentoDe(
+    serie.map((e, i) => {
+      const r = quantia(e[base], 'receita', nome)
+      return {
+        ...(fatores ? r : vazio('escala-indefinida')),
+        refer: e.refer,
+        valor: fatores && r.valor !== null ? r.valor * fatores[i] : null,
+        declarada: semConferir(e[base], 'receita'),
+      }
+    }),
+  )
+
   return {
     cnpj,
     nome,
@@ -716,28 +756,24 @@ function companhia({ ultima, base, serie, fatores }, papeis, canceladoEm) {
     patrimonio: emReais(patrimonio),
     ativoTotal: emReais(atual('ativoTotal')),
     indicadores: {
-      margemLiquida: comRessalva(margemLiquida, lucro, operacional),
+      margemLiquida: comLucroDeFora(margemLiquida, lucro, operacional),
       margemOperacional: comIngenuo(
         margem(operacional, receita),
         razaoIngenua([cru('operacional')], cru('receita')),
       ),
-      retornoSobrePatrimonio: comBasePequena(retorno, alavancagem),
+      retornoSobrePatrimonio: comBasePequena(
+        comLucroDeFora(retorno, lucro, operacional),
+        alavancagem,
+      ),
       liquidezCorrente: comIngenuo(
         divisao(ativoCirculante, passivoCirculante, semPassivoCirculante),
         razaoIngenua([cru('ativoCirculante')], cru('passivoCirculante')),
       ),
       alavancagem,
-      crescimentoDeReceita: crescimentoDe(
-        serie.map((e, i) => {
-          const r = quantia(e[base], 'receita', nome)
-          return {
-            ...(fatores ? r : vazio('escala-indefinida')),
-            refer: e.refer,
-            valor: fatores && r.valor !== null ? r.valor * fatores[i] : null,
-            declarada: semConferir(e[base], 'receita'),
-          }
-        }),
-      ),
+      crescimentoDeReceita:
+        crescimento.motivo === 'serie-curta' && soUmNestaBase
+          ? vazio('um-ano-nesta-base')
+          : crescimento,
     },
   }
 }
@@ -756,18 +792,16 @@ function reciboDe({ ultima, base, serie, fatores }) {
   const linhas = NOS_INDICADORES.map((nome) => [nome, linhaDe(ultima[base], nome)])
   return {
     linhas: Object.fromEntries(linhas.filter(([, linha]) => linha)),
-    entregas: serie
-      .map((e, i) => ({
-        refer: e.refer,
-        documento: e.documento,
-        versao: e.versao,
-        recebidaEm: e.recebidaEm,
-        escala: e[base].escala,
-        vezes: fatores && ESCALAS[e[base].escala] * fatores[i],
-        receita: linhaDe(e[base], 'receita')?.valor ?? null,
-        rotulo: linhaDe(e[base], 'receita')?.rotulo ?? null,
-      }))
-      .slice(-ANOS_DE_CRESCIMENTO),
+    entregas: serie.map((e, i) => ({
+      refer: e.refer,
+      documento: e.documento,
+      versao: e.versao,
+      recebidaEm: e.recebidaEm,
+      escala: e[base].escala,
+      vezes: fatores && ESCALAS[e[base].escala] * fatores[i],
+      receita: linhaDe(e[base], 'receita')?.valor ?? null,
+      rotulo: linhaDe(e[base], 'receita')?.rotulo ?? null,
+    })),
   }
 }
 
@@ -778,7 +812,9 @@ function reciboDe({ ultima, base, serie, fatores }) {
 function motivoDeFora(entrega, linhas, papeis) {
   if (!linhas) return { motivo: 'sem-ficha-cadastral', detalhe: null }
   if (papeis.encerradaEm) return { motivo: 'negociacao-encerrada', detalhe: papeis.encerradaEm }
-  if (!papeis.emBolsa) return { motivo: 'sem-acao-em-bolsa', detalhe: null }
+  if (!papeis.emBolsa) {
+    return { motivo: papeis.noBalcao ? 'so-no-balcao' : 'sem-acao-em-bolsa', detalhe: null }
+  }
   const base = baseDe(entrega)
   if (!base) return { motivo: 'demonstracao-zerada', detalhe: null }
   // The revenue of a financial institution is interest, and with it comes another
@@ -805,18 +841,24 @@ function maisComum(valores) {
  *
  * WHO FILED IN `ano`, OR AFTER IT, COMES OUT ON ONE SIDE OR THE OTHER: in
  * `empresas`, or in `foraDoConjunto` with the reason.
+ *
+ * AND SO DOES WHO IS LATE (rule 8): filed the year before, nothing since, and the register
+ * does not say it was cancelled. It is shown by the statement it has, with the date on the
+ * row. `ano` moves on with 90% of the filers, so in the week it does there are up to
+ * seventy of them, and one can be Vale.
  */
 export function derivar({ dfp, fca, cadastro, ano }) {
+  const fichas = fichasDe(fca)
+  const cancelamentos = cancelamentosDe(cadastro)
   const porCnpj = new Map()
   const entregaram = new Set()
   for (const [doAno, arquivo] of [...dfp].sort(([a], [b]) => a - b)) {
     for (const e of entregasDoAno(doAno, arquivo)) {
       porCnpj.set(e.cnpj, [...(porCnpj.get(e.cnpj) ?? []), e])
-      if (doAno >= ano) entregaram.add(e.cnpj)
+      const atrasada = doAno === ano - 1 && !cancelamentos.has(e.cnpj)
+      if (doAno >= ano || atrasada) entregaram.add(e.cnpj)
     }
   }
-  const fichas = fichasDe(fca)
-  const cancelamentos = cancelamentosDe(cadastro)
 
   const empresas = []
   const recibos = new Map()
@@ -832,8 +874,10 @@ export function derivar({ dfp, fca, cadastro, ano }) {
     const linhas = fichas.get(cnpj)
     const papeis = papeisDe(linhas ?? [], ultima.refer)
     const fora = motivoDeFora(ultima, linhas, papeis)
-    if (fora) foraDoConjunto.push({ cnpj, nome: ultima.nome, exercicio: ultima.refer, ...fora })
-    else {
+    const { codigos } = papeis
+    if (fora) {
+      foraDoConjunto.push({ cnpj, nome: ultima.nome, codigos, exercicio: ultima.refer, ...fora })
+    } else {
       const leitura = leituraDe(entregas)
       empresas.push(companhia(leitura, papeis, cancelamentos.get(cnpj)))
       recibos.set(cnpj, reciboDe(leitura))
@@ -858,13 +902,20 @@ export function derivar({ dfp, fca, cadastro, ano }) {
 /**
  * NOBODY DISAPPEARS: the CNPJs that are in the index and on neither side, or on both.
  * It is empty, or the collection stops.
+ *
+ * `anteriores` is the index of the year before. Whoever is only there can be missing for
+ * one reason, a registration the CVM cancelled.
  */
-export function foraDaConta(indice, { empresas, foraDoConjunto }) {
-  const vezes = new Map([...indice].map((cnpj) => [cnpj, 0]))
+export function foraDaConta({ indice, anteriores, cadastro }, { empresas, foraDoConjunto }) {
+  const vezes = new Map([...indice, ...anteriores].map((cnpj) => [cnpj, 0]))
   for (const { cnpj } of [...empresas, ...foraDoConjunto]) {
     vezes.set(cnpj, (vezes.get(cnpj) ?? 1) + 1)
   }
-  return [...vezes].filter(([, n]) => n !== 1).map(([cnpj]) => cnpj)
+  const [deAgora, cancelamentos] = [new Set(indice), cancelamentosDe(cadastro)]
+  const podeFaltar = (cnpj) => !deAgora.has(cnpj) && cancelamentos.has(cnpj)
+  return [...vezes]
+    .filter(([cnpj, n]) => n !== 1 && !(n === 0 && podeFaltar(cnpj)))
+    .map(([cnpj]) => cnpj)
 }
 
 /**

@@ -9,7 +9,8 @@
     "receita": "Revenue, R$",
     "busca": "Filter by name or code",
     "buscaCurta": "Name or code",
-    "vazio": "No company matches this filter.",
+    "vazio": "No company in the table matches this filter.",
+    "mostrarTodas": "Show all {n} companies",
     "contagem": "companies",
     "contagemUma": "company",
     "semValor": "—"
@@ -27,15 +28,16 @@
     "naLinha": "not checked",
     "avisoIngenua": "Naive reading: the plain formula, nothing checked. {n} of these numbers do not hold.",
     "riscados": "{n} numbers struck out, each with its reason.",
+    "convite": "See who wins without the check",
     "doTopo": "Would be in the top {n}:",
     "riscado": "struck out",
     "manchete": {
-      "titulo": "Rank {n} companies listed in Brazil by return on equity, and the winner lost R$ {prejuizo}.",
-      "subtitulo": "By the formula it returned {retorno}: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt."
+      "titulo": "Rank {n} companies from Brazil's stock exchange by return on equity, and the winner lost R$ {prejuizo}.",
+      "subtitulo": "By the formula, {campea} returned {retorno}: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt."
     },
     "cartao": {
       "rotulo": "Return on equity, by the plain formula",
-      "lugar": "First among {n} companies listed in Brazil.",
+      "lugar": "First among {n} companies from Brazil's exchange.",
       "prejuizo": "It lost R$ {prejuizo}."
     }
   },
@@ -64,9 +66,10 @@
     "lidoComo": "declared in {declarada}, read in {lida}",
     "bases": {
       "consolidado": "Consolidated statement",
-      "individual": "Parent company statement"
+      "individual": "Individual statement"
     },
     "exercicio": "to {data}",
+    "fimIgnorado": "The registration form says {codigos} stopped trading on {data}, and gives no end of listing. The code stays here.",
     "taxa": "a year, over {anos} years",
     "foraDaConta": "not in the sum",
     "contaRecusada": "The sum would give",
@@ -80,7 +83,9 @@
     "fechar": "Close",
     "buscando": "Fetching the filed lines",
     "falhou": "The lines did not arrive.",
-    "denovo": "Try again"
+    "denovo": "Try again",
+    "semRecibo": "There is no receipt at this address",
+    "desconhecido": "No company in the table has this code or CNPJ."
   },
   "grandezas": {
     "bilhoes": "bn",
@@ -101,11 +106,11 @@
   },
   "avisos": {
     "exercicio": "year to {data}",
-    "individual": "parent company statement",
+    "atrasada": "year to {data}, the newest it filed",
+    "individual": "individual statement",
     "escalaCorrigida": "declared units and filed thousands: corrected",
     "escalaIndefinida": "two scales for the same amount at the CVM: amounts left blank",
     "encerrado": "{codigos} until {data}",
-    "fimIgnorado": "its form ends {codigos} on {data}; ignored",
     "registroCancelado": "CVM registration cancelled on {data}",
     "mercado": "its form says {mercado}",
     "codigoDeclarado": "where the code goes, it declared “{codigo}”",
@@ -137,7 +142,7 @@
       {
         "chave": "receita-negativa",
         "curto": "negative revenue",
-        "texto": "Returns or reversals were bigger than sales. A loss divided by negative revenue gives a positive margin."
+        "texto": "The company filed revenue below zero. A loss divided by a number below zero comes out as a positive margin."
       },
       {
         "chave": "conta-diferente",
@@ -162,7 +167,12 @@
       {
         "chave": "serie-curta",
         "curto": "one year only",
-        "texto": "One fiscal year does not make a growth rate."
+        "texto": "There is only one fiscal year with this account, and one does not make a growth rate."
+      },
+      {
+        "chave": "um-ano-nesta-base",
+        "curto": "one year on this basis",
+        "texto": "Only one fiscal year was filed in the kind of statement this row uses, consolidated or individual. The earlier ones have only the other kind, and a rate across the two would compare a group with a single company."
       },
       {
         "chave": "receita-sem-base",
@@ -215,7 +225,10 @@
   },
   "foraDoConjunto": {
     "titulo": "Who was left out, and why",
-    "texto": "Every company that filed the annual statement with the CVM is in the table or in this list, with the reason. None disappears in silence.",
+    "texto": "The table is for companies that have, by their own registration form, a share on the exchange in the fiscal year shown or after it. Every other company that filed the annual statement with the CVM is in this list, with the reason. One that has not filed this year's yet comes in by the year before, unless the CVM has already cancelled its registration.",
+    "naoEsta": "Not in the table",
+    "porque": "See why",
+    "maisNaLista": "and {n} more in the list",
     "motivos": [
       {
         "chave": "plano-de-banco",
@@ -230,17 +243,22 @@
       {
         "chave": "negociacao-encerrada",
         "titulo": "Left the exchange before the fiscal year",
-        "texto": "They declared the end of trading of all their shares on a date before the fiscal year the table shows."
+        "texto": "In their form, every share they had on the exchange stopped trading before the fiscal year the table shows."
       },
       {
         "chave": "demonstracao-zerada",
         "titulo": "Statement filed with nothing but zeros",
-        "texto": "Both the consolidated and the parent company statement are at the CVM with total assets of zero."
+        "texto": "Both the consolidated and the individual statement are at the CVM with total assets of zero."
+      },
+      {
+        "chave": "so-no-balcao",
+        "titulo": "Shares over the counter only",
+        "texto": "In their form, the market for the shares is over the counter, organised or not. None is on the exchange."
       },
       {
         "chave": "sem-acao-em-bolsa",
         "titulo": "No share on the exchange",
-        "texto": "They file the statement because they have debt or another security held by the public. In their form they declare no share traded on the exchange."
+        "texto": "In their form they declare no share being traded, on the exchange or over the counter. A company with debt or another security held by the public files the statement too."
       }
     ]
   },

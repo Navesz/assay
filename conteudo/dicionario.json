@@ -1,7 +1,7 @@
 {
   "nome": "assay-empresas",
-  "titulo": "Ratios of companies listed in Brazil, from their filings with the CVM",
-  "descricao": "One row per company with a share on the Brazilian exchange, banks excluded. Every amount comes from the newest annual statement the company filed with the CVM, and every ratio says why when it has no number.",
+  "titulo": "Ratios of companies from Brazil's stock exchange, from their filings with the CVM",
+  "descricao": "One row per company with a share on the exchange in the fiscal year shown or after it, by its own registration form. Banks are left out. Every amount comes from the newest annual statement the company filed with the CVM, and every ratio says why when it has no number.",
   "licenca": {
     "nome": "ODbL-1.0",
     "titulo": "Open Data Commons Open Database License v1.0",
@@ -24,8 +24,38 @@
     {
       "nome": "codigos",
       "tipo": "string",
-      "en": "The trading codes in force, separated by a space. Blank when the company declared none that is valid.",
-      "pt": "Os códigos de negociação em vigor, separados por espaço. Em branco quando a companhia não declarou nenhum que valha."
+      "en": "The trading codes in force, separated by a space. Blank when they stopped trading (codigos_encerrados), when the company typed something else (codigo_declarado) and when it declared none.",
+      "pt": "Os códigos de negociação em vigor, separados por espaço. Em branco quando deixaram de negociar (codigos_encerrados), quando a companhia digitou outra coisa (codigo_declarado) e quando não declarou nenhum."
+    },
+    {
+      "nome": "codigo_declarado",
+      "tipo": "string",
+      "en": "What the company typed in its registration form where the trading code goes, when it is not a code. CSN typed 4030.",
+      "pt": "O que a companhia digitou na ficha cadastral no lugar do código de negociação, quando não é um código. A CSN digitou 4030."
+    },
+    {
+      "nome": "codigos_encerrados",
+      "tipo": "string",
+      "en": "The codes that stopped trading since the start of the fiscal year shown, separated by a space.",
+      "pt": "Os códigos que deixaram de negociar desde o começo do exercício mostrado, separados por espaço."
+    },
+    {
+      "nome": "encerrados_em",
+      "tipo": "string",
+      "en": "The day each one stopped, in the same order, separated by a space.",
+      "pt": "O dia em que cada um parou, na mesma ordem, separados por espaço."
+    },
+    {
+      "nome": "mercado_declarado",
+      "tipo": "string",
+      "en": "The market in the registration form, when it is not the exchange although the listing segment only exists there.",
+      "pt": "O mercado que está na ficha cadastral, quando não é a bolsa embora o segmento de listagem só exista nela."
+    },
+    {
+      "nome": "registro_cancelado_em",
+      "tipo": "date",
+      "en": "The day the CVM cancelled the company's registration. Blank while it is in force.",
+      "pt": "O dia em que a CVM cancelou o registro da companhia. Em branco enquanto ele vale."
     },
     {
       "nome": "exercicio",
@@ -36,7 +66,7 @@
     {
       "nome": "base",
       "tipo": "string",
-      "en": "Which statement: consolidado (the group) or individual (the parent company alone).",
+      "en": "Which statement: consolidado (the group) or individual (the company by itself).",
       "pt": "Qual demonstração: consolidado (o grupo) ou individual (só a companhia)."
     },
     {

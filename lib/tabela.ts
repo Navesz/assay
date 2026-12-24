@@ -18,16 +18,36 @@ const simples = (texto: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toUpperCase()
 
-/** By name or by code. A code that stopped trading is still how somebody looks a company up. */
-export function filtrar(companhias: Companhia[], busca: string): Companhia[] {
-  const q = simples(busca.trim())
-  if (!q) return companhias
-  return companhias.filter((c) =>
-    [c.nome, ...c.tickers, ...c.encerrados.map((p) => p.codigo), c.codigoDeclarado ?? ''].some(
-      (nome) => simples(nome).includes(q),
-    ),
-  )
+/** What the CVM shortens and people write out: "BCO BRASIL S.A." is Banco do Brasil. */
+const porInteiro = (texto: string) =>
+  simples(texto)
+    .replace(/\bBCO\b/g, 'BANCO')
+    .replace(/\bCIA\b/g, 'COMPANHIA')
+
+/**
+ * Whether a search finds something with these names: every word of it, in any order, and
+ * without the ones that join the others.
+ */
+export function acha(busca: string, nomes: string[]): boolean {
+  const onde = porInteiro(nomes.join(' '))
+  return porInteiro(busca)
+    .split(/\s+/)
+    .filter((palavra) => !/^(?:D[AEO]S?|E)?$/.test(palavra))
+    .every((palavra) => onde.includes(palavra))
 }
+
+/** By name or by code. A code that stopped trading is still how somebody looks a company up. */
+export const filtrar = (companhias: Companhia[], busca: string): Companhia[] =>
+  busca.trim()
+    ? companhias.filter((c) =>
+        acha(busca, [
+          c.nome,
+          ...c.tickers,
+          ...c.encerrados.map((p) => p.codigo),
+          c.codigoDeclarado ?? '',
+        ]),
+      )
+    : companhias
 
 /**
  * THE TWO READINGS OF THE TABLE. `conferida` is the one the page opens in, with and without
@@ -83,6 +103,20 @@ export function ordenar(
   })
 }
 
+/**
+ * THE PLACE OF EACH COMPANY IN THE WHOLE RANKING, by CNPJ. It is for the table with a
+ * filter on: counted over what is on the screen, whoever is searched for alone would be in
+ * first place. Who has no number to compete with has no place.
+ */
+export const lugares = (companhias: Companhia[], coluna: string, desc: boolean, leitura: Leitura) =>
+  new Map(
+    coluna === 'empresa'
+      ? []
+      : ordenar(companhias, coluna, desc, leitura)
+          .filter((c) => valorNaOrdem(c, coluna, leitura) !== null)
+          .map((c, i) => [c.cnpj, i + 1]),
+  )
+
 /** How many cells have a number the plain formula gives and the table does not stand by. */
 export const quantosRiscados = (companhias: Companhia[]) =>
   companhias
@@ -91,8 +125,11 @@ export const quantosRiscados = (companhias: Companhia[]) =>
 
 /**
  * WHO WOULD BE AMONG THE FIRST IF NOBODY CHECKED, in the order and the direction on
- * screen. When the ranking is redone they fall to the end of a table of 336 rows, which is
- * the same as vanishing; this is the list that says where they went.
+ * screen. When the ranking is redone they fall to the end of a table of over three hundred
+ * rows, which is the same as vanishing; this is the list that says where they went.
+ *
+ * `companhias` is ALL of them, whatever the filter: the top 10 of a search with one result
+ * is that result, and for a week the page said Padtec would be in the top 10 by revenue.
  */
 export const riscadosDoTopo = (
   companhias: Companhia[],
@@ -131,6 +168,7 @@ export function abertura(
   if (!achado) return { titulo, subtitulo }
   const partes = {
     n: companhias.length,
+    campea: achado.campea.nome,
     prejuizo: f.porExtenso(achado.prejuizo),
     retorno: f.indicador(achado.retorno, 'porcento'),
   }
@@ -161,8 +199,8 @@ export function cartao(
   return { rotulo: molde.rotulo, numero, frases, alt }
 }
 
-/** The same date once: "YBRA3 YBRA4 até 24/01/2025", and not two sentences. */
-function porData(papeis: Papel[], molde: string, f: Formatos) {
+/** The same date once: "TEKA3 TEKA4 até 24/03/2025", and not two sentences. */
+export function porData(papeis: Papel[], molde: string, f: Formatos) {
   const datas = [...new Set(papeis.map((p) => p.em))]
   return datas.map((em) =>
     preencher(molde, {
@@ -189,7 +227,9 @@ export function avisosDe(
 ): string[] {
   const avisos: string[] = []
   if (c.exercicio !== exercicioComum) {
-    avisos.push(preencher(a.exercicio, { data: f.data(c.exercicio) }))
+    // From a year before, it is not that the company closes in another month: it is late.
+    const atrasada = Number(c.exercicio.slice(0, 4)) < Number(exercicioComum.slice(0, 4))
+    avisos.push(preencher(atrasada ? a.atrasada : a.exercicio, { data: f.data(c.exercicio) }))
   }
   if (c.base === 'individual') avisos.push(a.individual)
   if (c.escala === 'corrigida') avisos.push(a.escalaCorrigida)
@@ -200,7 +240,7 @@ export function avisosDe(
   }
   const mercado = mercados.find((m) => m.chave === c.mercado)
   if (mercado) avisos.push(preencher(a.mercado, { mercado: mercado.texto }))
-  avisos.push(...porData(c.encerrados, a.encerrado, f), ...porData(c.fimIgnorado, a.fimIgnorado, f))
+  avisos.push(...porData(c.encerrados, a.encerrado, f))
   if (c.registroCanceladoEm) {
     avisos.push(preencher(a.registroCancelado, { data: f.data(c.registroCanceladoEm) }))
   }

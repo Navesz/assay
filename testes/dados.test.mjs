@@ -73,17 +73,21 @@ test('every mark and every exclusion has its text', () => {
   }
 })
 
-test('a caveat is only on a company it is true of', () => {
+test('a caveat is on every company it is true of, and on no other', () => {
   let vistas = 0
   for (const { nome, lucro, receita, indicadores } of dados.empresas) {
     const { margemLiquida, margemOperacional, retornoSobrePatrimonio, alavancagem } = indicadores
-    if (margemLiquida.ressalva) {
-      assert.ok(lucro > 0 && lucro > margemOperacional.valor * receita, nome)
-      vistas++
+    const pequeno = retornoSobrePatrimonio.valor > 0.2 && alavancagem.valor > 5
+    assert.equal(retornoSobrePatrimonio.ressalva === 'patrimonio-pequeno', pequeno, nome)
+    // The operating result is not in the file: it comes from the margin, when there is one.
+    if (margemOperacional.valor === null || lucro === null) continue
+    const alem = lucro > 0 && lucro > margemOperacional.valor * receita * (1 + 1e-9)
+    if (margemLiquida.valor !== null && !margemLiquida.alerta) {
+      assert.equal(margemLiquida.ressalva === 'alem-da-operacao', alem, nome)
     }
-    if (retornoSobrePatrimonio.ressalva) {
-      assert.ok(retornoSobrePatrimonio.valor > 0.2 && alavancagem.valor > 5, nome)
-      vistas++
+    if (retornoSobrePatrimonio.valor !== null && !pequeno) {
+      assert.equal(retornoSobrePatrimonio.ressalva === 'alem-da-operacao', alem, nome)
+      vistas += alem
     }
   }
   assert.ok(vistas > 0)

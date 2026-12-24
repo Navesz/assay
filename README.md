@@ -1,6 +1,6 @@
 # assay
 
-**<!-- n:manchete -->Rank 336 companies listed in Brazil by return on equity, and the winner lost R$ 465 million.<!-- /n -->** <!-- n:explicacao -->By the formula it returned 62,343.8%: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt.<!-- /n -->
+**<!-- n:manchete -->Rank 334 companies listed in Brazil by return on equity, and the winner lost R$ 465 million.<!-- /n -->** <!-- n:explicacao -->By the formula it returned 62,343.8%: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt.<!-- /n -->
 
 **[Open the table](https://navesz.github.io/assay/en/)** ·
 [Take the data](#take-the-data) ·
@@ -16,7 +16,7 @@
 </a>
 
 [![verificar](https://github.com/Navesz/assay/actions/workflows/verificar.yml/badge.svg)](https://github.com/Navesz/assay/actions/workflows/verificar.yml)
-[![Companies](https://img.shields.io/badge/companies-336-6fd3b8)](#whats-in-the-table)
+[![Companies](https://img.shields.io/badge/companies-334-6fd3b8)](#whats-in-the-table)
 [![Code](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
 [![Data](https://img.shields.io/badge/data-ODbL--1.0-blue)](#where-the-numbers-come-from)
 
@@ -25,7 +25,7 @@ owners after paying everything it owes. When it owes more than it has, that is a
 zero, and a loss divided by it comes out positive.
 
 assay does the plain sum, and then checks it. It covers
-six ratios for <!-- n:publicadas -->336<!-- /n --> companies on Brazil's stock exchange, worked
+six ratios for <!-- n:publicadas -->334<!-- /n --> companies on Brazil's stock exchange, worked
 out from the statements they filed with the securities regulator. There is no price in it and
 no advice.
 
@@ -151,7 +151,7 @@ Revenue growth is a **CAGR**, not one year against the last: `(last / first) ^ (
 over the last five filings. It is only produced when both ends are positive, because from zero
 or from a negative number there is no rate. When the series is shorter, or when the meaning of
 the account changed halfway (as it did for insurers in 2023), the cell shows the years it
-covers. <!-- n:com-crescimento -->313<!-- /n --> of the companies in the table have one.
+covers. <!-- n:com-crescimento -->312<!-- /n --> of the companies in the table have one.
 
 Every column sorts in both directions, with the mouse, a finger or the keyboard. **A missing value always sorts last**, in both directions —
 treating absence as zero would put the companies with no data at the top of "smallest first",
@@ -200,12 +200,12 @@ a test, with rows copied from the filing that caused it:
 |---|---|
 | source | Comissão de Valores Mobiliários — `dados.cvm.gov.br` |
 | statement | DFP, fiscal year ending <!-- n:exercicio -->2025-12-31<!-- /n --> unless the row says otherwise |
-| companies that filed | <!-- n:entregues -->675<!-- /n --> |
-| companies in the table | **<!-- n:publicadas -->336<!-- /n -->**, <!-- n:individuais -->44<!-- /n --> of them by the individual statement |
-| left out | <!-- n:fora -->339<!-- /n -->, each one named on the page with the reason |
-| — no share on the exchange, by its own form | <!-- n:sem-acao-em-bolsa -->304<!-- /n --> |
-| — a bank's chart of accounts | <!-- n:plano-de-banco -->19<!-- /n --> |
-| — no registration form this year | <!-- n:sem-ficha-cadastral -->11<!-- /n --> |
+| companies that filed | <!-- n:entregues -->687<!-- /n --> |
+| companies in the table | **<!-- n:publicadas -->334<!-- /n -->**, <!-- n:individuais -->44<!-- /n --> of them by the individual statement |
+| left out | <!-- n:fora -->353<!-- /n -->, each one named on the page with the reason |
+| — no share on the exchange, by its own form | <!-- n:sem-acao-em-bolsa -->293<!-- /n --> |
+| — a bank's chart of accounts | <!-- n:plano-de-banco -->20<!-- /n --> |
+| — no registration form this year | <!-- n:sem-ficha-cadastral -->16<!-- /n --> |
 | — stopped trading before the fiscal year | <!-- n:negociacao-encerrada -->5<!-- /n --> |
 | — statement filed with nothing but zeros | <!-- n:demonstracao-zerada -->0<!-- /n --> |
 | data licence | **ODbL-1.0**, share-alike |
@@ -264,7 +264,7 @@ What the gate checks, and how the pictures are made, is in [CONTRIBUTING.md](CON
 
 ## Em português
 
-O assay calcula seis indicadores de <!-- n:publicadas -->336<!-- /n --> companhias da bolsa
+O assay calcula seis indicadores de <!-- n:publicadas -->334<!-- /n --> companhias da bolsa
 brasileira, a partir das demonstrações que elas entregaram à CVM. Todo número abre um recibo,
 com a conta refeita, as linhas entregues e o documento para baixar. Quando a conta não se
 sustenta, o número aparece riscado, com o motivo, e a ordem é refeita sem ele. A chave Ingênua

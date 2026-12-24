@@ -8,8 +8,8 @@ import { companhias } from '@/conteudo/dados'
 import { glossarios } from '@/conteudo/indicadores'
 import recibos from '@/conteudo/recibos.json'
 import { formatosDe } from '@/lib/formatos'
-import type { Registro } from '@/lib/recibo'
-import { abertura } from '@/lib/tabela'
+import { enderecoDoRecibo, type Registro } from '@/lib/recibo'
+import { abertura, manchete } from '@/lib/tabela'
 
 /**
  * THE PAGE, once, for the two languages. `app/(pt)/page.tsx` and `app/en/page.tsx` only
@@ -92,19 +92,21 @@ const CONTATOS = {
 } satisfies { [Bloco in keyof Contato]: (contato: Contato) => ReactNode }
 
 /**
- * The receipt already printed when the page opens, on a screen with room for it: the
- * return on equity of the biggest company that had it struck out, or of the first one if
- * nobody did. It is an example, and the example is the explanation: without it a page of
- * numbers does not say that they open, nor why some of them are struck out.
+ * The receipt already printed when the page opens, on a screen with room for it: the one of
+ * the headline, so that the sentence has its proof next to it. When the data gives no
+ * headline, the biggest company with a return struck out, or the first one of the table.
  *
  * Its lines go in the HTML; the others are only asked for when somebody opens one.
  */
+const RETORNO = 'retornoSobrePatrimonio'
+const ACHADO = manchete(companhias)
 const EXEMPLO =
-  companhias.find((c) => c.indicadores.retornoSobrePatrimonio.ingenuo !== undefined) ??
+  ACHADO?.campea ??
+  companhias.find((c) => c.indicadores[RETORNO].ingenuo !== undefined) ??
   companhias[0]
 const PRIMEIRO = {
   cnpj: EXEMPLO.cnpj,
-  coluna: 'retornoSobrePatrimonio',
+  coluna: RETORNO,
   registro: (recibos.recibos as Record<string, Registro>)[EXEMPLO.cnpj],
 }
 
@@ -113,6 +115,10 @@ export function Pagina({ idioma }: { idioma: Idioma }) {
   const glossario = glossarios[idioma]
   const f = formatosDe(site.meta.idioma, glossario.grandezas)
   const { titulo, subtitulo } = abertura(companhias, glossario, site.home, f)
+  // The number of the headline opens its receipt, like all the others: on a phone, where
+  // there is no paper beside the table, that is where the proof is.
+  const retorno = ACHADO && f.indicador(ACHADO.retorno, 'porcento')
+  const [antes, depois] = retorno ? subtitulo.split(retorno) : [subtitulo]
   return (
     <>
       <Cabecalho idioma={idioma} />
@@ -135,7 +141,13 @@ export function Pagina({ idioma }: { idioma: Idioma }) {
               {titulo}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-pretty text-[var(--tinta-suave)]">
-              {subtitulo}
+              {antes}
+              {ACHADO && depois !== undefined && (
+                <a href={enderecoDoRecibo(ACHADO.campea, RETORNO)} className="numero-no-texto">
+                  {retorno}
+                </a>
+              )}
+              {depois}
             </p>
           </section>
         </Companhias>

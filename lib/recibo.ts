@@ -181,15 +181,18 @@ export const enderecoDoRecibo = (companhia: Companhia, coluna: string) =>
   `#${chaveDe(companhia)}/${coluna}`
 
 /**
- * The company and the column of an address, or `null` when it is not of a receipt. Any
- * code of the company opens it, also one that stopped trading: links get old.
+ * The code, the column and the company of an address, or `null` when it is not of a
+ * receipt. Any code of the company opens it, also one that stopped trading: links get old.
+ *
+ * With `companhia: null` the address asks for a receipt of somebody who is not in the
+ * table. That has an answer, and it is not the receipt of another company.
  */
 export function lerEndereco(
   endereco: string,
   companhias: Companhia[],
   colunas: string[],
-): { companhia: Companhia; coluna: string } | null {
-  const [, quem, coluna] = /^#([\w.%-]+)\/(\w+)$/.exec(endereco) ?? []
+): { codigo: string; companhia: Companhia | null; coluna: string } | null {
+  const [, quem, coluna] = /^#([\w.-]{1,20})\/(\w+)$/.exec(endereco) ?? []
   if (!quem || !colunas.includes(coluna)) return null
   const codigo = quem.toUpperCase()
   const companhia = companhias.find(
@@ -198,5 +201,5 @@ export function lerEndereco(
       c.encerrados.some((p) => p.codigo === codigo) ||
       c.cnpj.replace(/\D/g, '') === codigo,
   )
-  return companhia ? { companhia, coluna } : null
+  return { codigo, companhia: companhia ?? null, coluna }
 }

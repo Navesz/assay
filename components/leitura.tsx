@@ -70,6 +70,7 @@ export function Faixa({
   leitura,
   riscados,
   caidos,
+  convidar,
   coluna,
   quantos,
   escrever,
@@ -80,6 +81,8 @@ export function Faixa({
   riscados: number
   /** Who left the top of the ranking on screen. */
   caidos: Companhia[]
+  /** Switches to the naive reading, for whoever does not know what the switch is for. */
+  convidar: () => void
   coluna: string
   quantos: number
   escrever: (valor: number, coluna: string) => string
@@ -92,6 +95,14 @@ export function Faixa({
       <p role="status" className={comCaidos ? 'max-sm:sr-only' : undefined}>
         {preencher(ingenua ? l.avisoIngenua : l.riscados, { n: riscados })}
       </p>
+      {/* Only until there is a ranking on screen with somebody thrown out of it: from then on
+          the list that follows is the answer. A button and not a link, because nothing gives
+          out an address of the naive reading. */}
+      {!ingenua && !comCaidos && (
+        <button type="button" className="convite" onClick={convidar}>
+          {l.convite}
+        </button>
+      )}
       {comCaidos && (
         <div className="caidos">
           <span id="caidos">{preencher(l.doTopo, { n: quantos })}</span>

@@ -1,6 +1,9 @@
-// WHAT THE WEEKLY PULL REQUEST SAYS, with the real table and one thing changed in it at a
-// time. Whoever accepts it reads this text, and not three hundred lines of JSON: a change
-// the text leaves out is a change nobody decided.
+// WHAT THE WEEKLY PULL REQUEST SAYS, with a table and one thing changed in it at a time.
+// Whoever accepts it reads this text, and not three hundred lines of JSON: a change the text
+// leaves out is a change nobody decided.
+//
+// The table is the one of the sample. With the published one, the values written here would
+// be of last week in the very pull request this is about.
 
 import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
@@ -8,13 +11,16 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
+import { AMOSTRA, deUmTexto } from './amostra.mjs'
+
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ler = (...rel) => readFileSync(join(RAIZ, ...rel), 'utf8')
 const { coletaDe, corpoDe, diferenca, nadaMudou, tituloDe } = await import(
   pathToFileURL(join(RAIZ, 'ferramental', 'diferenca.mjs')).href
 )
 
-const HOJE = coletaDe((nome) => ler('conteudo', nome))
+const { empresas, foraDoConjunto, recibos } = deUmTexto(AMOSTRA)
+const HOJE = { coletadoEm: '2026-12-24', empresas, foraDoConjunto, recibos }
 
 /** Today's collection with something changed in a copy of it. */
 function com(mudar) {
@@ -65,7 +71,7 @@ test('one value that changed: the company, the old value and the new one', () =>
 })
 
 test('a change smaller than what the table prints still shows two different values', () => {
-  const depois = com((c) => (a(c, 'VALE3').indicadores.margemLiquida.valor += 1e-5))
+  const depois = com((c) => (a(c, 'VBBR3').indicadores.margemLiquida.valor += 1e-5))
   const { corpo } = contar(HOJE, depois)
   const [, , , de, para] = corpo
     .split('\n')
@@ -78,7 +84,7 @@ test('a change smaller than what the table prints still shows two different valu
 
 test('a number that is refused, or that gets a mark, is told with the reason', () => {
   const depois = com((c) => {
-    const { indicadores } = a(c, 'VALE3')
+    const { indicadores } = a(c, 'VBBR3')
     indicadores.retornoSobrePatrimonio = {
       valor: null,
       motivo: 'patrimonio-negativo',
@@ -88,25 +94,31 @@ test('a number that is refused, or that gets a mark, is told with the reason', (
   })
   const { corpo } = contar(HOJE, depois)
   assert.match(corpo, /\| retorno sobre o patrimônio \| [\d,]+% \| PL negativo \|/)
-  assert.match(corpo, /\| margem líquida \| 5,5% \| 5,5% \(alem-da-operacao\) \|/)
+  assert.match(corpo, /\| margem líquida \| 1,0% \| 1,0% \(alem-da-operacao\) \|/)
 })
 
 test('who came in, who left and who changed its name are told apart, with the reason', () => {
   const antes = com((c) => {
-    const [vale] = c.empresas.splice(c.empresas.indexOf(a(c, 'VALE3')), 1)
-    c.foraDoConjunto.push({ ...vale, motivo: 'sem-ficha-cadastral', detalhe: null })
-    a(c, 'WEGE3').nome = 'WEG ANTIGA S.A.'
+    const [vibra] = c.empresas.splice(c.empresas.indexOf(a(c, 'VBBR3')), 1)
+    c.foraDoConjunto.push({ ...vibra, motivo: 'sem-ficha-cadastral', detalhe: null })
+    a(c, 'TIMS3').nome = 'TIM ANTIGA S.A.'
   })
   const depois = com((c) => {
-    const [ambev] = c.empresas.splice(c.empresas.indexOf(a(c, 'ABEV3')), 1)
-    c.foraDoConjunto.push({ ...ambev, motivo: 'negociacao-encerrada', detalhe: '2026-01-01' })
+    const [assai] = c.empresas.splice(c.empresas.indexOf(a(c, 'ASAI3')), 1)
+    c.foraDoConjunto.push({ ...assai, motivo: 'negociacao-encerrada', detalhe: '2026-01-01' })
   })
   const { mudou, titulo, corpo } = contar(antes, depois)
   assert.deepEqual(cheias(mudou), { entraram: 1, sairam: 1, renomeadas: 1 })
   assert.equal(titulo, 'dados da CVM: 1 entrou, 1 saiu, 1 mudou de nome')
-  assert.match(corpo, /VALE S\.A\.\*\* VALE3, .*Antes: de fora, sem ficha cadastral no ano\./)
-  assert.match(corpo, /AMBEV S\.A\.\*\* ABEV3\. Agora: saíram da bolsa antes do exercício\./)
-  assert.match(corpo, /\*\*WEG ANTIGA S\.A\.\*\* → \*\*WEG S\.A\.\*\*/)
+  assert.match(
+    corpo,
+    /VIBRA ENERGIA S\/A\*\* VBBR3, .*Antes: de fora, sem ficha cadastral no ano\./,
+  )
+  assert.match(
+    corpo,
+    /SENDAS DISTRIBUIDORA S\.A\.\*\* ASAI3\. Agora: saíram da bolsa antes do exercício\./,
+  )
+  assert.match(corpo, /\*\*TIM ANTIGA S\.A\.\*\* → \*\*TIM S\.A\.\*\*/)
 })
 
 test('a new fiscal year is not a restatement', () => {
@@ -114,7 +126,7 @@ test('a new fiscal year is not a restatement', () => {
     const petrobras = a(c, 'PETR4')
     petrobras.exercicio = '2026-12-31'
     petrobras.receita = 500_000_000_000
-    a(c, 'VALE3').lucro = 1_000
+    a(c, 'VBBR3').lucro = 1_000
   })
   const { mudou, corpo } = contar(HOJE, depois)
   assert.deepEqual(cheias(mudou), { refeitas: 1, exercicioNovo: 1 })
@@ -123,7 +135,7 @@ test('a new fiscal year is not a restatement', () => {
     /PETROBRAS.*\| 31\/12\/2025 → 31\/12\/2026 \| R\$ 497\.549\.000 mil → R\$ 500/,
   )
   // The one to look at comes first.
-  assert.ok(corpo.indexOf('VALE') < corpo.indexOf('PETROBRAS'))
+  assert.ok(corpo.indexOf('VIBRA') < corpo.indexOf('PETROBRAS'))
 })
 
 test('the same numbers in another document is said, because the receipts cite it', () => {
@@ -174,18 +186,18 @@ test('whatever the collector would write, the pull request tells', () => {
 
 test('the pull request says when the headline of the page changes, or stops holding', () => {
   const semB100 = com((c) => c.empresas.splice(c.empresas.indexOf(a(c, 'B1003')), 1))
-  assert.match(contar(HOJE, semB100).corpo, /A manchete da página muda:.*ALLIANÇA/)
+  assert.match(contar(HOJE, semB100).corpo, /A manchete da página muda:.*RAÍZEN/)
   const ninguem = com((c) => {
     c.empresas = c.empresas.filter((e) => !(e.patrimonio < 0))
   })
   assert.match(contar(HOJE, ninguem).corpo, /A manchete da página sai:/)
-  const outra = com((c) => (a(c, 'VALE3').lucro += 1000))
+  const outra = com((c) => (a(c, 'VBBR3').lucro += 1000))
   assert.ok(!contar(HOJE, outra).corpo.includes('manchete'))
 })
 
 test('a name typed at the CVM is text in the pull request, and not a command to GitHub', () => {
   const depois = com((c) => {
-    a(c, 'VALE3').nome = 'VALE @Navesz | <img src=x> [a](http://b) #1 `c`'
+    a(c, 'VBBR3').nome = 'VIBRA @Navesz | <img src=x> [a](http://b) #1 `c`'
   })
   const { corpo } = contar(HOJE, depois)
   const linha = corpo.split('\n').find((l) => l.includes('→'))
@@ -196,28 +208,21 @@ test('a name typed at the CVM is text in the pull request, and not a command to 
 })
 
 test('the month everybody files still fits in a pull request', () => {
-  const todas = com((c) => {
-    for (const e of c.empresas) {
-      e.receita = (e.receita ?? 0) + 1000
-      for (const i of Object.values(e.indicadores)) if (i.valor !== null) i.valor += 0.5
-    }
-  })
-  const { mudou, corpo, titulo } = contar(HOJE, todas)
-  assert.equal(mudou.refeitas.length, HOJE.empresas.length)
+  // Its size is the point, so here it is the table that is published.
+  const publicada = coletaDe((nome) => ler('conteudo', nome))
+  const todas = structuredClone(publicada)
+  for (const e of todas.empresas) {
+    e.receita = (e.receita ?? 0) + 1000
+    for (const i of Object.values(e.indicadores)) if (i.valor !== null) i.valor += 0.5
+  }
+  const { mudou, corpo, titulo } = contar(publicada, todas)
+  assert.equal(mudou.refeitas.length, publicada.empresas.length)
   assert.ok(corpo.length > 40_000 && corpo.length < 65_536, `${corpo.length} characters`)
   assert.match(corpo, /E mais \d+ linhas, que estão no diff\./)
   assert.ok(titulo.length < 256)
   // Cut to almost nothing, the other sections are still announced.
-  const curto = corpoDe(
-    diferenca(
-      HOJE,
-      com((c) => {
-        c.empresas = todas.empresas.slice(1)
-      }),
-    ),
-    { antes: HOJE, depois: todas },
-    900,
-  )
+  const semUma = { ...publicada, empresas: todas.empresas.slice(1) }
+  const curto = corpoDe(diferenca(publicada, semUma), { antes: publicada, depois: semUma }, 900)
   assert.match(curto, /## Saíram da tabela \(1\)/)
 })
 

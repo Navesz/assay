@@ -8,13 +8,18 @@ const CAI = 'cubic-bezier(0.5, 0, 0.9, 0.6)'
 
 export const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** The rows in sight, from top to bottom, and where each one is. The panel is at its top. */
+/**
+ * The rows in sight, from top to bottom, and where each one is. The panel is at its top.
+ *
+ * On a phone it is as tall as the table and goes on under the screen, and the rows past the
+ * first ones take no place at all: those say 0, which is not the top of the screen.
+ */
 function aVista(corpo: HTMLTableSectionElement, painel: Element) {
-  const { bottom: fundo } = painel.getBoundingClientRect()
+  const fundo = Math.min(painel.getBoundingClientRect().bottom, window.innerHeight)
   const linhas = new Map<HTMLTableRowElement, number>()
   for (const linha of corpo.rows) {
-    const { top } = linha.getBoundingClientRect()
-    if (top >= fundo) break
+    const { top, height } = linha.getBoundingClientRect()
+    if (top >= fundo || height === 0) break
     linhas.set(linha, top)
   }
   return { linhas, fundo }
@@ -24,7 +29,7 @@ function aVista(corpo: HTMLTableSectionElement, painel: Element) {
  * THE ROWS GO TO THEIR NEW PLACES, instead of being somewhere else in the next frame: who
  * was thrown out of the ranking is seen falling, and who was under it is seen going up.
  *
- * ONLY THE ROWS IN SIGHT MOVE, a dozen of the 336. The others are already in place under
+ * ONLY THE ROWS IN SIGHT MOVE, a dozen out of hundreds. The others are already in place under
  * the edge of the panel, where nobody is looking, and a phone does not animate two thousand
  * cells. The one that falls leaves by the bottom edge, and does not travel the fifteen
  * thousand pixels to where it ended up.
@@ -78,8 +83,13 @@ export function useTrocaDeOrdem(corpo: RefObject<HTMLTableSectionElement | null>
     }
     for (const [linha, de] of deOnde) {
       if (agora.has(linha) || !linha.isConnected) continue
+      // On a phone it lands past the first rows, where there are none on screen: it is one
+      // until it is out of sight.
+      if (!linha.checkVisibility()) linha.style.display = 'table-row'
       const { top } = linha.getBoundingClientRect()
-      mover(linha, de - top, fundo - top, CAI)
+      mover(linha, de - top, fundo - top, CAI).onfinish = () => {
+        linha.style.display = ''
+      }
     }
   })
 

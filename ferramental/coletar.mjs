@@ -41,9 +41,9 @@ const DOS_RECIBOS = join(RAIZ, 'conteudo', 'recibos.json')
 const DE_FORA = join(RAIZ, 'conteudo', 'fora.json')
 const LEIAME = join(RAIZ, 'README.md')
 
-// A five-year window: four years before the base one. It is what a growth rate
-// needs in order to mean anything.
-const ANOS_ANTES = 4
+// Five years are what a growth rate needs in order to mean anything, and who has not filed
+// the base year yet is shown by the one before: its five begin one year earlier.
+const ANOS_ANTES = 5
 
 /** Opens each yearly ZIP once, and remembers the years the CVM does not have. */
 function arquivosDe(documento) {
@@ -105,7 +105,8 @@ async function principal() {
   // Against the CVM's own index, and not against what the derivation says it read.
   const indice = new Set()
   for (let a = ano; a <= anoAtual; a++) for (const cnpj of await dfp.quem(a)) indice.add(cnpj)
-  const falhas = foraDaConta(indice, derivado)
+  const anteriores = await dfp.quem(ano - 1)
+  const falhas = foraDaConta({ indice, anteriores, cadastro }, derivado)
   if (falhas.length) {
     throw new Error(`as contas não fecham com o índice da CVM: ${falhas.join(', ')}`)
   }

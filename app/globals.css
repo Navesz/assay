@@ -230,7 +230,7 @@ body {
   }
 }
 
-/* THE TABLE PANEL SCROLLS ON ITS OWN, and the reason is technical before it is
+/* THE TABLE PANEL SCROLLS ON ITS OWN, on every screen but a phone's, and the reason is technical before it is
    a matter of taste: the wrapper needs `overflow-x` for the columns to fit
    on a tablet, and an element with `overflow-x: auto` becomes the scroll context
    for whatever is inside it. Measured on 2026-09-08 — with the panel scrolling
@@ -248,7 +248,9 @@ body {
        hundred rows. */
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
+  /* `clip`, and not `hidden`: it cuts the corners the same way and does not become what the
+       head sticks to, which on a phone is the page. */
+  overflow: clip;
   border: 1px solid var(--linha);
   border-radius: 0.5rem;
   /* The layers of the table are counted in here, and never against the bar of the site. */
@@ -263,20 +265,11 @@ body {
 .painel-tabela {
   flex: 1 1 auto;
   min-width: 0;
-  /* For when the parent has no height: narrow screens, where the column is the
-       natural layout. */
-  max-height: calc(100svh - var(--altura-cabecalho) - 6rem);
   overflow: auto;
   /* Walking with the arrows brings the focused number out from under the head and from
        under the first column, and not only into the panel. */
   scroll-padding: 4.75rem 0.5rem 3rem var(--coluna-da-companhia);
 }
-@media (min-width: 40rem) {
-  .painel-tabela {
-    max-height: none;
-  }
-}
-
 /* THERE IS MORE TO THE SIDE: a shadow over the last column while there is something to
    scroll to, and a line under the first one once it has left its place. */
 .moldura::after {
@@ -445,6 +438,10 @@ body {
     line-height: 1.4;
     text-align: right;
   }
+  /* With a filter on, what is on the screen is not what the place is counted over. */
+  .tabela tbody tr:not([data-sem-lugar]) th[data-lugar]::before {
+    content: attr(data-lugar) / '';
+  }
 }
 .linha-notas {
   display: flex;
@@ -561,6 +558,51 @@ body {
     background: var(--papel);
     box-shadow: none;
     color: var(--papel-tinta);
+  }
+}
+
+/* ON A PHONE IT SCROLLS WITH THE PAGE. As a box of its own it was taller than what was left
+   of the screen, and every swipe that began on it moved the box: the glossary, the list of
+   who was left out and the files could only be reached by whoever put the thumb above it.
+   There the columns fit, so nothing has to scroll sideways, and the head sticks to the page,
+   under the bar. The page is short because the first rows come alone: `PRIMEIRAS`, in the
+   table, and the button that brings the others. */
+.mostrar {
+  display: none;
+}
+@media (max-width: 39.99rem) {
+  html {
+    /* The bar and the head of the table, for the row the focus goes to. */
+    scroll-padding-top: calc(var(--altura-cabecalho) + 3.5rem);
+  }
+  .quadro,
+  .moldura {
+    display: block;
+  }
+  .painel-tabela {
+    overflow: visible;
+  }
+  .tabela thead th {
+    top: var(--altura-cabecalho);
+  }
+  /* The end of the table can be far below the screen. */
+  .dica {
+    position: fixed;
+    z-index: 4;
+  }
+}
+@media (max-width: 39.99rem) and (scripting: enabled) {
+  .mostrar {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border-top: 1px solid var(--linha);
+    color: var(--ensaio);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .quadro:has([data-inteira]) .mostrar {
+    display: none;
   }
 }
 
@@ -682,6 +724,46 @@ body {
   color: var(--tinta-suave);
   font-size: 0.8125rem;
   line-height: 1.125rem;
+}
+.convite,
+.de-fora-link,
+.numero-no-texto {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.convite {
+  color: var(--ingenua);
+}
+.convite:hover {
+  color: var(--tinta);
+}
+.numero-no-texto {
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted color-mix(in oklab, currentColor 45%, transparent);
+}
+.numero-no-texto:hover {
+  text-decoration-color: currentColor;
+}
+/* WHO WAS LOOKED FOR AND IS NOT HERE, under what was found. */
+.de-fora {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem 0.75rem 1rem;
+  border-top: 1px solid var(--linha);
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.de-fora-titulo {
+  color: var(--tinta);
+  font-weight: 600;
+}
+.de-fora [lang] {
+  color: var(--tinta);
+}
+.papel .linha-codigos {
+  color: inherit;
 }
 /* One line of text, that breaks where it has to: the title of the list and its items. */
 .caidos ul {
