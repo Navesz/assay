@@ -1,3 +1,7 @@
+'use client'
+
+import { useSyncExternalStore } from 'react'
+
 import type { Companhia } from '@/conteudo/dados'
 import type { Glossario } from '@/conteudo/glossario'
 import { preencher } from '@/lib/formatos'
@@ -14,6 +18,10 @@ type Textos = Glossario['leitura']
  * that opened the naive one would be this site saying those numbers. `autoComplete` is for
  * the browser that fills a form back in on a reload: it would move the switch, and the
  * table, that starts checked, would be under a switch saying it is not.
+ *
+ * IT IS OFF UNTIL THERE IS SOMETHING BEHIND IT. A radio button moves by itself, with no
+ * JavaScript: the switch would go to the naive reading and the table would stay where it
+ * is, checked, under the wrong name.
  */
 export function ChaveDeLeitura({
   textos: l,
@@ -27,8 +35,13 @@ export function ChaveDeLeitura({
   /** Somebody is on the way to the switch: the lines of the receipts are going to be needed. */
   preparar: () => void
 }) {
+  const ligada = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  )
   return (
-    <fieldset className="chave" onPointerEnter={preparar} onFocus={preparar}>
+    <fieldset className="chave" disabled={!ligada} onPointerEnter={preparar} onFocus={preparar}>
       <legend className="sr-only">{l.legenda}</legend>
       {(['ingenua', 'conferida'] as const).map((qual) => (
         <label key={qual} data-qual={qual}>

@@ -148,6 +148,30 @@ test('a change only among the ones left out is told too', () => {
   assert.match(corpo, /→ sem entrega\./)
 })
 
+test('whatever the collector would write, the pull request tells', () => {
+  // A company that is out, for the same reason, with another year on its statement. The
+  // collector writes the file, and saying "nothing changed" would leave it there for good.
+  const ano = com((c) => (c.foraDoConjunto[0].exercicio = '2027-12-31'))
+  const { mudou, titulo, corpo } = contar(HOJE, ano)
+  assert.deepEqual(cheias(mudou), { cadastroDeFora: 1 })
+  assert.equal(titulo, 'dados da CVM: 1 mudança entre as de fora')
+  assert.match(corpo, /exercicio \d{4}-\d\d-\d\d → 2027-12-31/)
+
+  // And the rest of what is in the three files: a change in any field is a change here.
+  for (const [onde, mudar] of [
+    ['a field of a company', (c) => (c.empresas[0].mercado = 'Balcão Organizado')],
+    [
+      'the filed revenue',
+      (c) => (c.empresas[0].receitaRiscada = { ingenuo: 1, correcao: 'escala' }),
+    ],
+    ['a line of a receipt', (c) => (c.recibos[c.empresas[0].cnpj].linhas.lucro.rotulo = 'Outro')],
+    ['the name of who is out', (c) => (c.foraDoConjunto[1].nome = 'OUTRO NOME S.A.')],
+    ['the detail of who is out', (c) => (c.foraDoConjunto[2].detalhe = 'outro')],
+  ]) {
+    assert.ok(!nadaMudou(diferenca(HOJE, com(mudar))), onde)
+  }
+})
+
 test('the pull request says when the headline of the page changes, or stops holding', () => {
   const semB100 = com((c) => c.empresas.splice(c.empresas.indexOf(a(c, 'B1003')), 1))
   assert.match(contar(HOJE, semB100).corpo, /A manchete da página muda:.*ALLIANÇA/)

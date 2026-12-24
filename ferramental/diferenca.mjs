@@ -46,6 +46,9 @@ const CADASTRO = {
   registroCanceladoEm: 'registro cancelado em',
 }
 
+/** The key, and what has a section or a table of its own. */
+const CONTADOS_A_PARTE = ['cnpj', 'nome', 'exercicio', 'indicadores']
+
 const igual = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
 const porCnpj = (lista) => new Map(lista.map((e) => [e.cnpj, e]))
 const ultimaEntrega = ({ recibos }, cnpj) => recibos[cnpj]?.entregas.at(-1)
@@ -95,6 +98,13 @@ function camposMudados(a, d) {
   for (const [chave, nome] of Object.entries(CADASTRO)) {
     if (!igual(a[chave], d[chave])) campos.push([nome, doCadastro(a[chave]), doCadastro(d[chave])])
   }
+  // Whatever has no sentence above is told as it is in the file. A field somebody adds to
+  // the collector one day must not be a change nobody hears about.
+  const ditos = new Set([...Object.keys(QUANTIAS), ...Object.keys(CADASTRO), ...CONTADOS_A_PARTE])
+  for (const chave of new Set([...Object.keys(a), ...Object.keys(d)])) {
+    if (ditos.has(chave) || igual(a[chave], d[chave])) continue
+    campos.push([chave, ...[a, d].map((e) => JSON.stringify(e[chave]) ?? 'nenhum')])
+  }
   return campos
 }
 
@@ -117,6 +127,7 @@ export function diferenca(antes, depois) {
     exercicioNovo: [],
     reentregues: [],
     deFora: [],
+    cadastroDeFora: [],
   }
   for (const [cnpj, empresa] of d) {
     const anterior = a.get(cnpj)
@@ -147,8 +158,14 @@ export function diferenca(antes, depois) {
     if (!d.has(cnpj)) mudou.sairam.push({ empresa, motivo: foraDepois.get(cnpj)?.motivo ?? null })
   }
   for (const [cnpj, empresa] of foraDepois) {
-    const [de, para] = [foraAntes.get(cnpj)?.motivo ?? null, empresa.motivo]
-    if (de !== para && !a.has(cnpj)) mudou.deFora.push({ empresa, de, para })
+    if (a.has(cnpj)) continue // it left the table, and is told there
+    const anterior = foraAntes.get(cnpj)
+    const [de, para] = [anterior?.motivo ?? null, empresa.motivo]
+    if (de !== para) mudou.deFora.push({ empresa, de, para })
+    // The same reason, and another year, name or date. It changes nothing on the table, and
+    // it is a change in the file: a week that wrote it and proposed nothing would write it
+    // again the next one, with nobody ever told.
+    else if (!igual(anterior, empresa)) mudou.cadastroDeFora.push({ empresa, anterior })
   }
   for (const [cnpj, empresa] of foraAntes) {
     if (!foraDepois.has(cnpj) && !d.has(cnpj)) {
@@ -172,7 +189,11 @@ export function tituloDe(mudou) {
     [mudou.sairam, 'saiu', 'saíram'],
     [mudou.renomeadas, 'mudou de nome', 'mudaram de nome'],
     [mudou.reentregues, 'com documento novo', 'com documento novo'],
-    [mudou.deFora, 'mudança entre as de fora', 'mudanças entre as de fora'],
+    [
+      [...mudou.deFora, ...mudou.cadastroDeFora],
+      'mudança entre as de fora',
+      'mudanças entre as de fora',
+    ],
   ]
   return `dados da CVM: ${partes
     .filter(([lista]) => lista.length)
@@ -273,6 +294,17 @@ export function corpoDe(mudou, { antes, depois }, teto = TETO) {
         mudou.deFora.map(
           ({ empresa, de, para }) => `${quem(empresa)}: ${porque(de)} → ${porque(para)}.`,
         ),
+      ),
+    ],
+    [
+      'De fora pelo mesmo motivo, com outro dado',
+      mudou.cadastroDeFora.length,
+      lista(
+        mudou.cadastroDeFora.map(({ empresa, anterior }) => {
+          const campos = Object.keys(empresa).filter((k) => !igual(anterior[k], empresa[k]))
+          const troca = campos.map((k) => `${k} ${cru(anterior[k])} → ${cru(empresa[k])}`)
+          return `${quem(empresa)}: ${troca.join(', ')}.`
+        }),
       ),
     ],
   ].filter(([, n]) => n > 0)

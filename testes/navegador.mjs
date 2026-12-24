@@ -869,6 +869,14 @@ naAba('nothing sticks out of the side of the page, at any width', NOTEBOOK, asyn
       }
     })
     assert.equal(sobra, 0, `${sobra}px at ${width}`)
+    // A row with a fraction of a pixel loses the rule under it once it has moved.
+    const quebradas = await aba.rodar(
+      () =>
+        [...document.querySelectorAll('.tabela tr')]
+          .map((tr) => tr.getBoundingClientRect().height)
+          .filter((altura) => altura % 1 !== 0).length,
+    )
+    assert.equal(quebradas, 0, `${quebradas} rows with a fraction of a pixel at ${width}`)
     // Where the columns do not fit, the edge says there is more.
     assert.equal(mais, !cabe, `at ${width}`)
   }
@@ -934,8 +942,11 @@ naAba(
       (await aba.pedir('DOM.querySelectorAll', { nodeId: root.nodeId, selector })).nodeIds.length
     assert.equal(await quantos('.tabela tbody tr'), empresas.length)
     assert.equal(await quantos('aside .papel ol li'), 2)
-    // Checked, and saying so. The switch does nothing here, and does not lie about it.
+    // Checked, and saying so. The switch is off: a radio button moves with no JavaScript,
+    // and would say "naive" over a table that is not.
     assert.equal(await quantos('.quadro[data-leitura=conferida][data-ordem=conferida]'), 1)
+    assert.equal(await quantos('.chave[disabled] [data-qual=conferida] input[checked]'), 1)
+    assert.equal(await quantos('.chave:enabled'), 0)
     assert.equal(await quantos('.tabela .riscado'), quantosRiscados(empresas))
     // What a screen reader goes by: the name of the table, of each column and of each row.
     assert.equal(await quantos('.tabela > caption'), 1)
