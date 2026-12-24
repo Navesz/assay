@@ -416,7 +416,7 @@ body {
   background: var(--fundo);
 }
 /* THE POSITION IN THE RANKING, counted by the stylesheet over the rows that are in it: a
-   number written by the page would be 336 rows drawn again at every new order. Outside a
+   number written by the page would be every row drawn again at every new order. Outside a
    ranking, and by name there is none, nobody gets one. */
 .tabela tbody {
   counter-reset: lugar;

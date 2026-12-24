@@ -22,7 +22,7 @@ const ESTILO = `
   .numero span::after {
     content: ''; position: absolute; inset: 48% -0.045em auto -0.015em; height: 0.075em; background: var(--baixa);
   }
-  .frases { font-size: 52px; line-height: 1.16; font-weight: 600; letter-spacing: -0.03em; }
+  .frases { font-size: 48px; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
   .frases p { margin: 0; }
   .titulo { max-width: 15em; font-size: 92px; line-height: 1.04; }
   .assinatura { position: absolute; right: 64px; bottom: 60px; display: flex; align-items: center; gap: 16px;

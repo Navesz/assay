@@ -239,7 +239,7 @@ export const enderecoDaEntrega = (documento) =>
 /**
  * The number of a filing, after checking that the address in the index is the one the
  * page is going to build. It was, in the 4,423 rows from 2021 to 2026. The day the CVM
- * changes it, the collection stops, and not the link of 336 receipts.
+ * changes it, the collection stops, and not the link of every receipt.
  */
 function numeroDa(r) {
   if (r.LINK_DOC !== enderecoDaEntrega(r.ID_DOC)) {

@@ -37,7 +37,7 @@
     },
     "cartao": {
       "rotulo": "Return on equity, by the plain formula",
-      "lugar": "First among {n} companies from Brazil's exchange.",
+      "lugar": "First of {n} companies from Brazil's exchange.",
       "prejuizo": "It lost R$ {prejuizo}."
     }
   },

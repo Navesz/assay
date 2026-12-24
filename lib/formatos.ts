@@ -45,7 +45,7 @@ export function formatosDe(idioma: string, g: Grandezas) {
     entregue: numero(0, 3),
     /**
      * An amount in the unit where it can be read. Everything in billions showed "0,0 bi"
-     * in 38 of the 336 rows, from R$ 49 million of revenue to none at all, and those two
+     * in 38 of 336 rows, from R$ 49 million of revenue to none at all, and those two
      * are not the same company.
      */
     reais(valor: number): string {

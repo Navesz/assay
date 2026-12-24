@@ -34,7 +34,7 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE = join(RAIZ, '.cache-cvm')
 const DESTINO = join(RAIZ, 'conteudo', 'empresas.json')
 // A FILE OF ITS OWN, because the page only asks for it when somebody opens a receipt:
-// the lines of 336 companies are not in the way of who came to see the table.
+// the lines of three hundred companies are not in the way of who came to see the table.
 const DOS_RECIBOS = join(RAIZ, 'conteudo', 'recibos.json')
 // AND ANOTHER, because the browser loads `empresas.json` whole: with the two lists in
 // one file, whoever opened the table also downloaded the 339 companies that are not in it.
