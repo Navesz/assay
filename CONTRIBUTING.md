@@ -57,8 +57,8 @@ collecting a free pass.
 **The browser.** `testes/navegador.mjs` opens `out/` in the Chrome that is already on the
 machine, headless, and uses it: the switch goes to the naive ranking and back with the
 mouse, a finger and the keyboard, Tab and Enter sort every column and open a receipt, Esc gives
-the focus back, a link with a receipt opens it again, the first screen of a phone has room
-for five companies with their numbers, and the English page has no Portuguese but names and filed
+the focus back, a link with a receipt opens it again, the first screen of a phone has
+five companies with their numbers, and the English page has no Portuguese but names and filed
 labels. [axe](https://github.com/dequelabs/axe-core) looks at both languages, on a phone and on
 a desktop, in both readings and with a receipt open. It is the one test dependency, because a
 list of accessibility rules is not something to write by hand; it is never sent to the visitor.

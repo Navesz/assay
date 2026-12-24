@@ -42,8 +42,9 @@ function propor({ abre }) {
   const pasta = mkdtempSync(join(tmpdir(), 'assay-propor-'))
   const [remoto, clone, bin] = ['remoto.git', 'clone', 'bin'].map((p) => join(pasta, p))
   const git = (...a) => execFileSync('git', ['-C', clone, ...a], { encoding: 'utf8' }).trim()
-  execFileSync('git', ['init', '--quiet', '--bare', '--initial-branch=main', remoto])
-  execFileSync('git', ['init', '--quiet', '--initial-branch=main', clone])
+  // With no template: sixteen sample hooks for each run would stay in the folder of the system.
+  execFileSync('git', ['init', '--quiet', '--template=', '--bare', '--initial-branch=main', remoto])
+  execFileSync('git', ['init', '--quiet', '--template=', '--initial-branch=main', clone])
   // Whatever the machine has set for its own commits stays out of this one.
   git('config', 'core.hooksPath', join(pasta, 'sem-hooks'))
   git('config', 'commit.gpgsign', 'false')

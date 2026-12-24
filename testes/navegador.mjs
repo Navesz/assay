@@ -841,17 +841,11 @@ naAba(
 
 for (const pagina of PAGINAS) {
   naAba(
-    `${pagina} the first screen of a phone has room for five companies with their numbers`,
+    `${pagina} the first screen of a phone has five companies with their numbers`,
     CELULAR,
     async (aba) => {
       await aba.abrir(pagina)
-      // Without the notices, that are a line more on the row of who has one: between February
-      // and April the biggest companies have filed the new year and the others have not, and
-      // all of them have one. It is the page that is measured here, and not the season.
-      await aba.rodar(() => {
-        for (const aviso of document.querySelectorAll('.linha-aviso')) aviso.style.display = 'none'
-      })
-      const linhas = await aba.rodar(() =>
+      const naTela = () =>
         [...document.querySelectorAll('.tabela tbody tr')]
           .filter((tr) => tr.checkVisibility() && tr.getBoundingClientRect().bottom <= innerHeight)
           .map((tr) =>
@@ -861,10 +855,24 @@ for (const pagina of PAGINAS) {
                 return a.checkVisibility() && left >= 0 && right <= innerWidth
               })
               .map((a) => a.textContent),
-          ),
+          )
+      const conferir = async (como) => {
+        const linhas = await aba.rodar(naTela)
+        assert.ok(linhas.length >= 5, `only ${linhas.length} companies ${como}`)
+        for (const numeros of linhas) assert.equal(numeros.length, 2)
+      }
+      // A notice is one more line on its row. With the two the first five had in December 2026
+      // they fit. Between February and April the biggest companies have filed the new year and
+      // the others have not, each has a notice more, and four fit: that is the season, and not
+      // a page that got taller. The page is measured by the same rows without any.
+      const avisos = await aba.rodar(
+        () => document.querySelectorAll('.tabela tbody tr:nth-child(-n + 5) .linha-aviso').length,
       )
-      assert.ok(linhas.length >= 5, `only ${linhas.length} companies`)
-      for (const numeros of linhas) assert.equal(numeros.length, 2)
+      if (avisos <= 2) await conferir('as it is')
+      await aba.rodar(() => {
+        for (const aviso of document.querySelectorAll('.linha-aviso')) aviso.style.display = 'none'
+      })
+      await conferir('without notices')
     },
   )
 }
