@@ -137,6 +137,9 @@ export function Companhias({
   // Whether opening it left a step in the history. If it did not, because the address came
   // from outside or because the receipt was beside the table, Back would leave the site.
   const deixouPasso = useRef(false)
+  // What was clicked to open it, when it was not a number of the table: the list of who
+  // fell out of the ranking has links to the same receipts.
+  const origem = useRef<HTMLElement | null>(null)
   const fechar = () => {
     if (deixouPasso.current) history.back()
     else limparEndereco()
@@ -166,6 +169,7 @@ export function Companhias({
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     pedidoAqui.current = true
     deixouPasso.current = !cabeAoLado
+    origem.current = link.closest('tbody') ? null : link
     if (cabeAoLado) {
       // Twenty numbers looked at are not twenty steps back. In the dialog the step is
       // wanted: on a phone, Back is how one closes things.
@@ -439,7 +443,11 @@ export function Companhias({
       </p>
 
       {aberto && !cabeAoLado && (
-        <Caixa nome={t.recibo.nome} fechar={fechar} voltarA={() => linkDe(chaveAberta)}>
+        <Caixa
+          nome={t.recibo.nome}
+          fechar={fechar}
+          voltarA={() => (origem.current?.isConnected ? origem.current : linkDe(chaveAberta))}
+        >
           <Recibo {...papel} fechar={fechar} />
         </Caixa>
       )}

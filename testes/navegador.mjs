@@ -14,7 +14,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { after, before, test } from 'node:test'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { abrirChrome, acharChrome, servir } from './chrome.mjs'
 
@@ -22,6 +22,10 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (...caminho) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', ...caminho), 'utf8'))
 const PASTA = new URL(lerJson('site.json').meta.urlBase).pathname
 const { empresas } = lerJson('empresas.json')
+const { celulaDe, manchete, ordenar, quantosRiscados, riscadosDoTopo } = await import(
+  pathToFileURL(join(RAIZ, 'lib', 'tabela.ts')).href
+)
+const { enderecoDoRecibo } = await import(pathToFileURL(join(RAIZ, 'lib', 'recibo.ts')).href)
 const TEXTOS = { '/': lerJson('indicadores.json'), '/en/': lerJson('en', 'indicadores.json') }
 const PAGINAS = Object.keys(TEXTOS)
 
@@ -231,15 +235,219 @@ naAba(
     await aba.rodar(apertar, copiar)
     await aba.esperar((t) => document.querySelector('.papel').innerText.includes(t), copiado)
     const link = await aba.rodar(() => window.copiado)
-    assert.equal(link, `${site.endereco}/en/#PETR3/retornoSobrePatrimonio`)
+    // The one on display: the biggest company with this ratio struck out.
+    const exemplo = enderecoDoRecibo(
+      empresas.find((c) => celulaDe(c, RETORNO).ingenuo !== undefined),
+      RETORNO,
+    )
+    assert.equal(link, `${site.endereco}/en/${exemplo}`)
     // Where the browser does not let it, the address goes to where it can be copied from.
     await aba.rodar(() => {
       navigator.clipboard.writeText = () => Promise.reject(new Error('NotAllowedError'))
     })
     await aba.rodar(apertar, copiar)
-    await aba.esperar(() => location.hash === '#PETR3/retornoSobrePatrimonio')
+    await aba.esperar((c) => location.hash === c, exemplo)
   },
 )
+
+// ── the two readings ──────────────────────────────────────────────────────
+
+const RETORNO = 'retornoSobrePatrimonio'
+const CAMPEA = ordenar(empresas, RETORNO, true, 'ingenua')[0]
+const PRIMEIRA = ordenar(empresas, RETORNO, true)[0]
+
+/** The state of the table, said by what is on the screen and not by its attributes. */
+const naTabela = (coluna) => {
+  const visivel = (e) => e?.checkVisibility() ?? false
+  const [linha] = document.querySelectorAll('.tabela tbody tr')
+  const [riscado] = linha.querySelectorAll(`a[href$="/${coluna}"] .riscado`)
+  return {
+    primeira: linha.querySelector('a').hash,
+    marcada: document.querySelector('.chave :checked').parentElement.dataset.qual,
+    // The words on the row that no crop of the naive table goes without.
+    avisadas: [...document.querySelectorAll('.linha-ingenua')].filter(visivel).length,
+    motivos: [...document.querySelectorAll('.riscado + .so-conferida')].filter(visivel).length,
+    riscado: riscado ? new DOMMatrix(getComputedStyle(riscado, '::after').transform).a === 1 : null,
+    faixa: document.querySelector('.faixa').innerText.replace(/\s+/g, ' ').trim(),
+    andando: document.querySelector('.tabela').getAnimations({ subtree: true }).length > 0,
+  }
+}
+const emLeitura = (aba, qual, primeira) =>
+  aba.esperar(
+    `(() => { const t = (${naTabela})('${RETORNO}');
+      return t.marcada === '${qual}' && t.primeira.startsWith('${primeira}') && !t.andando && t })()`,
+  )
+const linhaDe = (companhia) => enderecoDoRecibo(companhia, '')
+
+for (const [como, tela, trocar] of [
+  ['the mouse', NOTEBOOK, (aba, qual) => aba.tocar(`.chave [data-qual=${qual}]`)],
+  ['a finger', CELULAR, (aba, qual) => aba.tocar(`.chave [data-qual=${qual}]`)],
+  [
+    'the keyboard',
+    NOTEBOOK,
+    async (aba, qual) => {
+      // From the top of the page, with nothing but Tab and the arrows.
+      if (qual === 'ingenua') {
+        for (let n = 0; n < 6; n++) {
+          await aba.tecla('Tab')
+          if (await aba.rodar(() => document.activeElement.name === 'leitura')) break
+        }
+      }
+      assert.ok(await aba.rodar(() => document.activeElement.closest('.chave') !== null))
+      await aba.tecla(qual === 'ingenua' ? 'ArrowLeft' : 'ArrowRight')
+    },
+  ],
+]) {
+  naAba(`the switch goes to the naive ranking and back with ${como}`, tela, async (aba) => {
+    await aba.abrir('/en/')
+    const { leitura } = TEXTOS['/en/']
+    const n = quantosRiscados(empresas)
+    const dizendo = (molde) => molde.replace('{n}', n)
+
+    const aoAbrir = await aba.rodar(naTabela, RETORNO)
+    assert.equal(aoAbrir.marcada, 'conferida')
+    assert.equal(aoAbrir.avisadas, 0)
+    assert.equal(aoAbrir.motivos > 0, true)
+    assert.equal(aoAbrir.faixa, dizendo(leitura.riscados))
+
+    await trocar(aba, 'ingenua')
+    const ingenua = await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+    assert.equal(ingenua.avisadas, empresas.length, 'a row of the naive table with no notice')
+    assert.equal(ingenua.motivos, 0)
+    assert.equal(ingenua.riscado, false)
+    assert.equal(ingenua.faixa, dizendo(leitura.avisoIngenua))
+
+    await trocar(aba, 'conferida')
+    const conferida = await emLeitura(aba, 'conferida', linhaDe(PRIMEIRA))
+    assert.equal(conferida.avisadas, 0)
+    assert.equal(conferida.riscado, null, 'the first place is struck out')
+    // Who fell is said by name next to the table, in the order they had.
+    const caidos = await aba.rodar(() =>
+      [...document.querySelectorAll('.caidos a')].map((a) => a.hash),
+    )
+    assert.deepEqual(
+      caidos,
+      riscadosDoTopo(empresas, RETORNO, true, 10).map((c) => enderecoDoRecibo(c, RETORNO)),
+    )
+    assert.ok(caidos.length > 0)
+  })
+}
+
+naAba(
+  'the false numbers are struck out where they are, and only then lose the place',
+  NOTEBOOK,
+  async (aba) => {
+    await aba.abrir('/')
+    await aba.tocar('.chave [data-qual=ingenua]')
+    await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+    await aba.tocar('.chave [data-qual=conferida]')
+    // The strokes: already the checked reading, still the order of the other.
+    const riscando = await aba.esperar(
+      `(() => { const t = (${naTabela})('${RETORNO}'); return t.riscado && t })()`,
+    )
+    assert.equal(riscando.marcada, 'conferida')
+    assert.ok(riscando.primeira.startsWith(linhaDe(CAMPEA)))
+    await emLeitura(aba, 'conferida', linhaDe(PRIMEIRA))
+    // Changing one's mind halfway leaves the table in the last thing asked for.
+    for (const qual of ['ingenua', 'conferida', 'ingenua']) {
+      await aba.tocar(`.chave [data-qual=${qual}]`)
+    }
+    await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+    await new Promise((ok) => setTimeout(ok, 1000))
+    const depois = await aba.rodar(naTabela, RETORNO)
+    assert.equal(depois.marcada, 'ingenua')
+    assert.equal(depois.avisadas, empresas.length)
+  },
+)
+
+naAba(
+  'the receipt next to the naive ranking says why its first place is wrong',
+  NOTEBOOK,
+  async (aba) => {
+    await aba.abrir('/en/')
+    await aba.tocar('.chave [data-qual=ingenua]')
+    await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+    await aba.esperar(
+      (nome) =>
+        document.querySelector('.papel header p').textContent === nome &&
+        document.querySelectorAll('.papel ol li').length === 2,
+      CAMPEA.nome,
+    )
+    const { motivos } = TEXTOS['/en/'].semNumero
+    const total = await aba.rodar(() => document.querySelector('.papel-total').innerText)
+    const { motivo } = celulaDe(CAMPEA, RETORNO)
+    assert.ok(total.includes(motivos.find((m) => m.chave === motivo).texto))
+    // Opening it did not put anything in the address.
+    assert.equal(await aba.rodar(() => location.hash), '')
+  },
+)
+
+naAba('whoever chose a ratio keeps it, in the direction they chose', NOTEBOOK, async (aba) => {
+  await aba.abrir('/')
+  const cabeca = '.tabela thead th:nth-child(7) button' // the leverage
+  await aba.tocar(cabeca)
+  await aba.tocar(cabeca)
+  await aba.rodar(() => (document.querySelector('.painel-tabela').scrollTop = 3000))
+  await aba.tocar('.chave [data-qual=ingenua]')
+  const [menor] = ordenar(empresas, 'alavancagem', false, 'ingenua')
+  await emLeitura(aba, 'ingenua', linhaDe(menor))
+  const { ordem, rolado } = await aba.rodar(() => ({
+    ordem: document.querySelector('.tabela th:nth-child(7)').ariaSort,
+    rolado: document.querySelector('.painel-tabela').scrollTop,
+  }))
+  assert.equal(ordem, 'ascending')
+  assert.equal(rolado, 0) // where the ranking that changed is
+})
+
+naAba('nobody gets to the naive reading by a link or by coming back', NOTEBOOK, async (aba) => {
+  await aba.abrir('/en/')
+  const antes = await aba.rodar(() => location.href)
+  await aba.tocar('.chave [data-qual=ingenua]')
+  await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+  assert.equal(await aba.rodar(() => location.href), antes)
+  assert.equal(await aba.rodar(() => localStorage.length + sessionStorage.length), 0)
+  await aba.pedir('Page.reload')
+  await aba.esperar(() => document.readyState === 'complete')
+  assert.equal((await aba.rodar(naTabela, RETORNO)).marcada, 'conferida')
+})
+
+naAba('a number struck out at the top opens its receipt', CELULAR, async (aba) => {
+  await aba.abrir('/en/')
+  await aba.tocar('.chave [data-qual=ingenua]')
+  await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+  await aba.tocar('.chave [data-qual=conferida]')
+  await emLeitura(aba, 'conferida', linhaDe(PRIMEIRA))
+  await aba.tocar('.caidos a')
+  const recibo = await aba.esperar(reciboNaTela)
+  assert.equal(recibo.empresa, CAMPEA.nome)
+  await aba.tecla('Escape')
+  await aba.esperar(() => !document.querySelector('dialog'))
+  // The focus goes back to the number in the list, and not to its row, 300 rows down.
+  assert.ok(await aba.rodar(() => document.activeElement.closest('.caidos') !== null))
+  assert.equal(await aba.rodar(() => document.querySelector('.painel-tabela').scrollTop), 0)
+})
+
+for (const pagina of PAGINAS) {
+  naAba(`${pagina} the headline says the numbers of the data`, NOTEBOOK, async (aba) => {
+    await aba.abrir(pagina)
+    const achado = manchete(empresas)
+    assert.ok(achado, 'the data no longer supports the headline: look at the page without it')
+    const [titulo, subtitulo] = await aba.rodar(() => [
+      document.querySelector('h1').textContent,
+      document.querySelector('h1 + p').textContent,
+    ])
+    assert.ok(titulo.includes(String(empresas.length)), titulo)
+    // 465,085,000 is "465": the digits that open the amount, whatever the unit.
+    const [milhoes] = (achado.prejuizo / 1e6).toLocaleString('en').split(',')
+    assert.ok(titulo.includes(`R$ ${milhoes.split('.')[0]}`), titulo)
+    const porcento = new Intl.NumberFormat(await aba.rodar(() => document.documentElement.lang), {
+      style: 'percent',
+      minimumFractionDigits: 1,
+    }).format(achado.retorno)
+    assert.ok(subtitulo.includes(porcento), `${subtitulo} without ${porcento}`)
+    assert.ok(!/[{}]/.test(titulo + subtitulo))
+  })
+}
 
 // ── the keyboard ──────────────────────────────────────────────────────────
 
@@ -337,7 +545,12 @@ naAba(
     await aba.tecla('Tab')
     assert.ok(await aba.rodar(() => !document.activeElement.closest('.tabela')))
     assert.equal(await aba.rodar(dica), 'hidden')
-    await aba.tecla('Tab')
+    // The two links of the line of provenance, the source and the weekly check, on the way.
+    const { procedencia } = TEXTOS['/']
+    for (const texto of [procedencia.fonteNome, procedencia.conferencia.texto]) {
+      assert.equal(await aba.rodar(() => document.activeElement.textContent), texto)
+      await aba.tecla('Tab')
+    }
     assert.ok(await aba.rodar(() => document.activeElement.closest('.papel') !== null))
   },
 )
@@ -486,6 +699,7 @@ naAba('the English page has no Portuguese but names and filed labels', NOTEBOOK,
     (t) => t.length > 3 && !ingles.has(t),
   )
   assert.ok(portugues.length > 100)
+  // Both readings are in the page at once, and what one hides is looked at here too.
   const suspeitos = async () => {
     const textos = await aba.rodar(textosForaDoPortugues)
     return textos.filter(
@@ -556,13 +770,18 @@ const examinar = async (aba) => {
 for (const pagina of PAGINAS) {
   for (const tela of [CELULAR, NOTEBOOK]) {
     naAba(
-      `${pagina} axe finds nothing at ${tela.largura}, with and without a receipt`,
+      `${pagina} axe finds nothing at ${tela.largura}, in both readings and with a receipt`,
       tela,
       async (aba) => {
         await aba.abrir(pagina)
         assert.deepEqual(await examinar(aba), [])
+        await aba.tocar('.chave [data-qual=ingenua]')
+        await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+        assert.deepEqual(await examinar(aba), [], 'in the naive reading')
+        await aba.tocar('.chave [data-qual=conferida]')
+        await emLeitura(aba, 'conferida', linhaDe(PRIMEIRA))
         await abrirRecibo(aba, '#BRKM3/retornoSobrePatrimonio')
-        assert.deepEqual(await examinar(aba), [])
+        assert.deepEqual(await examinar(aba), [], 'with a receipt open')
       },
     )
   }
@@ -623,6 +842,27 @@ naAba(
 )
 
 naAba(
+  'who asked for less movement gets the new order at once',
+  { ...NOTEBOOK, movimento: false },
+  async (aba) => {
+    await aba.abrir('/')
+    // In the same turn of the browser: no stroke to wait for and no row on its way.
+    const trocar = (qual) =>
+      aba.rodar(
+        `(async () => { document.querySelector('.chave [data-qual=${qual}] input').click();
+          await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok)));
+          return (${naTabela})('${RETORNO}') })()`,
+      )
+    const ingenua = await trocar('ingenua')
+    assert.ok(ingenua.primeira.startsWith(linhaDe(CAMPEA)))
+    assert.equal(ingenua.andando, false)
+    const conferida = await trocar('conferida')
+    assert.ok(conferida.primeira.startsWith(linhaDe(PRIMEIRA)))
+    assert.equal(conferida.andando, false)
+  },
+)
+
+naAba(
   'without JavaScript there are all the rows and one receipt',
   { ...NOTEBOOK, script: false },
   async (aba) => {
@@ -632,6 +872,9 @@ naAba(
       (await aba.pedir('DOM.querySelectorAll', { nodeId: root.nodeId, selector })).nodeIds.length
     assert.equal(await quantos('.tabela tbody tr'), empresas.length)
     assert.equal(await quantos('aside .papel ol li'), 2)
+    // Checked, and saying so. The switch does nothing here, and does not lie about it.
+    assert.equal(await quantos('.quadro[data-leitura=conferida][data-ordem=conferida]'), 1)
+    assert.equal(await quantos('.tabela .riscado'), quantosRiscados(empresas))
     // What a screen reader goes by: the name of the table, of each column and of each row.
     assert.equal(await quantos('.tabela > caption'), 1)
     assert.equal(await quantos('.tabela thead th[scope=col] > button'), 8)

@@ -557,7 +557,11 @@ body {
 @media (max-width: 39.99rem) {
   .tabela,
   .painel-tabela {
-    --coluna-da-companhia: 46%;
+    /* So that "exercício até 31/03/2026" takes one line, and five companies fit. */
+    --coluna-da-companhia: 48%;
+  }
+  .bancada-tabela {
+    padding-top: 1rem;
   }
   .tabela {
     min-width: 0;

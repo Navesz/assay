@@ -27,7 +27,7 @@
     "naLinha": "sem conferir",
     "avisoIngenua": "Leitura ingênua: a fórmula pura, sem conferir nada. {n} destes números não se sustentam.",
     "riscados": "{n} números riscados, cada um com o motivo.",
-    "doTopo": "Estariam entre os {n} primeiros:",
+    "doTopo": "Estariam no top {n}:",
     "riscado": "riscado",
     "manchete": {
       "titulo": "Ordene {n} companhias da bolsa pelo retorno, e a campeã perdeu R$ {prejuizo}.",
@@ -85,13 +85,13 @@
   "procedencia": {
     "fonteNome": "CVM, dados.cvm.gov.br",
     "exercicio": "exercício até",
-    "exceto": "salvo quando a linha diz outro",
+    "exceto": "salvo aviso na linha",
     "mudouEm": "última mudança em",
     "conferencia": {
       "texto": "conferida toda segunda-feira",
       "url": "https://github.com/Navesz/assay/actions/workflows/atualizar.yml"
     },
-    "foraDoConjunto": "companhias fora do conjunto",
+    "foraDoConjunto": "companhias de fora",
     "licenca": "dados sob"
   },
   "avisos": {
