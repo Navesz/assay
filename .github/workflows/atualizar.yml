@@ -37,8 +37,8 @@ jobs:
   coletar:
     name: coletar e propor
     runs-on: ubuntu-latest
-    # 8 seconds on 2026-12-24 with the files already here. On a runner they never are, and
-    # the rest of the time is 66 MB from the CVM.
+    # The collection took 6 seconds on a runner on 2026-12-24, with 80 MB from the CVM. The
+    # rest of the time is for the weeks when the page is built to retake the pictures.
     timeout-minutes: 15
     permissions:
       contents: write

@@ -18,7 +18,7 @@ export const BASE = 'https://dados.cvm.gov.br/dados/CIA_ABERTA'
  * The bytes of a file, or `null` when the CVM has not published it: the file of a
  * new year only appears when somebody files the first statement of that year.
  *
- * THE CACHE ASKS BEFORE IT ANSWERS. The six years are 66 MB, and pulling them again
+ * THE CACHE ASKS BEFORE IT ANSWERS. The seven years are 80 MB, and pulling them again
  * on every run is how an open data server ends up blocking somebody. But a cache
  * that never asks is worse: the artifact is stamped with today's date, and until
  * 2026-12-24 that date went on top of files of any age. So the copy keeps the date
