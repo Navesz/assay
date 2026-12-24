@@ -104,13 +104,20 @@ export function Companhias({
     if (faltam) pedir()
   }, [faltam, pedir])
 
-  // `false` when the address came from outside: then Back would leave the site.
-  const abertoDaqui = useRef(false)
+  // Whether the open receipt was asked for on this page, or came with the address.
+  const pedidoAqui = useRef(false)
+  // Whether opening it left a step in the history. If it did not, because the address came
+  // from outside or because the receipt was beside the table, Back would leave the site.
+  const deixouPasso = useRef(false)
   const fechar = () => {
-    if (abertoDaqui.current) history.back()
+    if (deixouPasso.current) history.back()
     else limparEndereco()
-    abertoDaqui.current = false
   }
+  useEffect(() => {
+    if (chaveAberta) return
+    pedidoAqui.current = false
+    deixouPasso.current = false
+  }, [chaveAberta])
 
   const linkDe = (chave: string | null) =>
     chave === null
@@ -120,7 +127,7 @@ export function Companhias({
   // An address that came with the page brings its row to the middle of the panel. Only the
   // panel moves: the page stays at the top, where the receipt is.
   useEffect(() => {
-    if (!chaveAberta || abertoDaqui.current) return
+    if (!chaveAberta || pedidoAqui.current) return
     const linha = linkDe(chaveAberta)?.closest('tr')
     const painel = linha?.closest<HTMLElement>('.painel-tabela')
     if (linha && painel) painel.scrollTop = linha.offsetTop - painel.clientHeight / 2
@@ -129,7 +136,8 @@ export function Companhias({
   const aoClicar = (e: React.MouseEvent) => {
     const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
     if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
-    abertoDaqui.current = true
+    pedidoAqui.current = true
+    deixouPasso.current = !cabeAoLado
     if (cabeAoLado) {
       // Twenty numbers looked at are not twenty steps back. In the dialog the step is
       // wanted: on a phone, Back is how one closes things.

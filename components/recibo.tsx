@@ -63,6 +63,10 @@ export function Recibo({
   const escrever = (valor: number) =>
     indicador ? f.indicador(valor, indicador.unidade) : `${r.escalas.UNIDADE} ${f.reais(valor)}`
 
+  // The sum done here, from the lines, as soon as they are here. `testes/recibo.test.mjs`
+  // holds it to what the cell prints.
+  const total = recibo?.conta ?? celula.valor
+
   // The newest first: it is the one the number is about.
   const parcelas = recibo?.parcelas ?? []
   const citadas = [...new Set(parcelas.map((p) => p.entrega))]
@@ -165,9 +169,9 @@ export function Recibo({
                   =
                 </span>
                 <strong
-                  className={`papel-valor ${(celula.valor ?? 0) < 0 ? 'text-[var(--papel-baixa)]' : ''}`}
+                  className={`papel-valor ${(total ?? 0) < 0 ? 'text-[var(--papel-baixa)]' : ''}`}
                 >
-                  {celula.valor === null ? rotulos.semValor : escrever(celula.valor)}
+                  {total === null ? rotulos.semValor : escrever(total)}
                   {alerta && foraDaOrdem.marca}
                 </strong>
               </p>

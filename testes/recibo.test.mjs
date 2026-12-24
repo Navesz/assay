@@ -19,6 +19,9 @@ const { enderecoDaEntrega: doIndice } = await import(
   pathToFileURL(join(RAIZ, 'ferramental', 'derivar.mjs')).href
 )
 
+const { formatosDe } = await import(pathToFileURL(join(RAIZ, 'lib', 'formatos.ts')).href)
+const { grandezas, lista } = lerJson('conteudo/indicadores.json')
+const f = formatosDe('pt-BR', grandezas)
 const { empresas } = lerJson('conteudo/empresas.json')
 const { recibos } = lerJson('conteudo/recibos.json')
 const INDICADORES = Object.keys(empresas[0].indicadores)
@@ -47,6 +50,11 @@ test('the arithmetic of every receipt gives the number in the cell', () => {
       const { conta } = reciboDe(coluna, recibos[cnpj])
       const erro = Math.abs(conta - valor)
       assert.ok(erro <= Math.abs(valor) * 1e-12, `${nome}, ${coluna}: ${conta} and ${valor}`)
+      // The receipt prints its own sum. A difference in the last bit must not become a
+      // different last digit on the paper.
+      const unidade = lista.find((i) => i.chave === coluna)?.unidade
+      const escrito = (v) => (unidade ? f.indicador(v, unidade) : f.reais(v))
+      assert.equal(escrito(conta), escrito(valor), `${nome}, ${coluna}`)
       conferidos++
     }
   }

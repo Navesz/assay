@@ -442,6 +442,38 @@ naAba(
   },
 )
 
+naAba(
+  'a receipt asked for beside the table closes well after the window narrows',
+  NOTEBOOK,
+  async (aba) => {
+    await aba.abrir('/')
+    await aba.tocar('a[href="#VALE3/receita"]')
+    assert.equal((await aba.esperar(reciboNaTela)).naCaixa, false)
+    await aba.pedir('Emulation.setDeviceMetricsOverride', {
+      width: 1024,
+      height: 768,
+      deviceScaleFactor: 1,
+      mobile: false,
+    })
+    assert.equal((await aba.esperar(reciboNaTela)).naCaixa, true)
+    // Beside the table it left no step in the history: going back would leave the site.
+    await aba.tocar('.papel-fechar')
+    await aba.esperar(() => !document.querySelector('dialog') && location.hash === '')
+    assert.equal(await aba.rodar(() => location.pathname), `${PASTA}/`)
+  },
+)
+
+naAba('a click does not move the table under the finger of who clicked', NOTEBOOK, async (aba) => {
+  await aba.abrir('/')
+  const rolado = () => document.querySelector('.painel-tabela').scrollTop
+  await aba.rodar(() => {
+    document.querySelector('.painel-tabela').scrollTop = 400
+  })
+  await aba.tocar('a[href="#ASAI3/margemLiquida"]')
+  await aba.esperar(reciboNaTela)
+  assert.equal(await aba.rodar(rolado), 400)
+})
+
 // ── the two languages ─────────────────────────────────────────────────────
 
 naAba('the English page has no Portuguese but names and filed labels', NOTEBOOK, async (aba) => {
@@ -467,16 +499,18 @@ naAba('the English page has no Portuguese but names and filed labels', NOTEBOOK,
   assert.deepEqual(await suspeitos(), [])
   // The receipts bring texts the table does not have: one of each kind of column, one
   // refused, one with another scale, one with another chart of accounts.
-  for (const chave of [
-    ...TEXTOS['/'].lista.map((i) => `#PETR3/${i.chave}`),
-    '#PETR3/receita',
-    '#AALR3/retornoSobrePatrimonio',
-    '#PDTC3/receita',
-    '#IRBR3/margemOperacional',
-    '#IRBR3/crescimentoDeReceita',
-    '#NEXP3/margemLiquida',
+  for (const [chave, traz = ''] of [
+    ...TEXTOS['/'].lista.map((i) => [`#PETR3/${i.chave}`]),
+    ['#PETR3/receita'],
+    ['#AALR3/retornoSobrePatrimonio', 'Negative equity'],
+    ['#PDTC3/receita', 'declared in R$, read in R$ thousand'],
+    ['#IRBR3/margemOperacional', 'Another account'],
+    ['#IRBR3/crescimentoDeReceita', '2022 another account'],
+    ['#NEXP3/margemLiquida', '16,320.2%†'],
   ]) {
     await abrirRecibo(aba, chave)
+    const papel = await aba.rodar(() => document.querySelector('.papel').innerText)
+    assert.ok(papel.replace(/\s+/g, ' ').toLowerCase().includes(traz.toLowerCase()), chave)
     assert.deepEqual(await suspeitos(), [], chave)
   }
 })
