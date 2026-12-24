@@ -843,10 +843,16 @@ naAba(
 
 for (const pagina of PAGINAS) {
   naAba(
-    `${pagina} the first screen of a phone has five companies with their numbers`,
+    `${pagina} the first screen of a phone has room for five companies with their numbers`,
     CELULAR,
     async (aba) => {
       await aba.abrir(pagina)
+      // Without the notices, that are a line more on the row of who has one: between February
+      // and April the biggest companies have filed the new year and the others have not, and
+      // all of them have one. It is the page that is measured here, and not the season.
+      await aba.rodar(() => {
+        for (const aviso of document.querySelectorAll('.linha-aviso')) aviso.style.display = 'none'
+      })
       const linhas = await aba.rodar(() =>
         [...document.querySelectorAll('.tabela tbody tr')]
           .filter((tr) => tr.checkVisibility() && tr.getBoundingClientRect().bottom <= innerHeight)
