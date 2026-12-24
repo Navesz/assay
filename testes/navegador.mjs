@@ -56,12 +56,16 @@ after(async () => {
 const naAba = (nome, tela, passos) =>
   test(nome, { skip: pular }, async () => {
     const aba = await chrome.aba(tela)
-    // Hydrated, and not only painted: before that the keys go nowhere.
+    // Hydrated, and not only painted: before that the keys go nowhere. The switch is the
+    // last to know, a moment after React gets to the table: it is off until then.
     aba.abrir = async (caminho) => {
       await aba.ir(`${site.endereco}${caminho}`)
       if (tela.script === false) return
-      await aba.esperar(() =>
-        Object.keys(document.querySelector('.tabela') ?? {}).some((k) => k.startsWith('__react')),
+      await aba.esperar(
+        () =>
+          Object.keys(document.querySelector('.tabela') ?? {}).some((k) =>
+            k.startsWith('__react'),
+          ) && document.querySelector('.chave').matches(':enabled'),
       )
     }
     try {
