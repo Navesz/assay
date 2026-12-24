@@ -429,8 +429,10 @@ test('a profit above the operating result is marked, and stays', () => {
   assert.ok(!('ressalva' in cia('PETROLEO BRASILEIRO').indicadores.margemLiquida))
   // A loss smaller than the operating loss is not a profit from somewhere else.
   const prejuizos = deUmTexto(
-    AMOSTRA.replace(/(TIM S\.A\.;REAL;MIL;2025-12-31;3\.05;[^;]+);6344032/, '$1;-9')
-      .replace(/(TIM S\.A\.;REAL;MIL;2025-12-31;3\.11;[^;]+);4311984/, '$1;-5'),
+    AMOSTRA.replace(/(TIM S\.A\.;REAL;MIL;2025-12-31;3\.05;[^;]+);6344032/, '$1;-9').replace(
+      /(TIM S\.A\.;REAL;MIL;2025-12-31;3\.11;[^;]+);4311984/,
+      '$1;-5',
+    ),
   )
   assert.equal(na(prejuizos, 'TIM').lucro, -5000)
   assert.ok(!('ressalva' in na(prejuizos, 'TIM').indicadores.margemLiquida))

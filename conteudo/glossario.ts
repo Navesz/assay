@@ -19,6 +19,7 @@ export const formaDoGlossario = objeto({
     empresa: linha,
     receita: linha,
     busca: linha,
+    buscaCurta: texto(1, 20),
     vazio: linha,
     contagem: linha,
     // THE SINGULAR IS CONTENT TOO. Filtering by "VALE" showed "1 companhias",
@@ -30,6 +31,23 @@ export const formaDoGlossario = objeto({
   // What is said about the table to whoever does not see it: its name, its caption, the
   // picker of the phone and how to walk through it with the keyboard.
   tabela: objeto({ nome: linha, legenda: linha, escolha: linha, teclado: linha }),
+  // THE TWO WAYS OF READING THE SAME TABLE. `ingenua` is the plain formula with nothing
+  // checked; `conferida` is the one this site stands behind, and the one it opens in.
+  // `naLinha` goes on every row of the naive one, so that no crop of it goes without.
+  leitura: objeto({
+    legenda: linha,
+    ingenua: texto(1, 16),
+    conferida: texto(1, 16),
+    naLinha: texto(1, 16),
+    avisoIngenua: linha,
+    riscados: linha,
+    doTopo: linha,
+    riscado: linha,
+    // THE HEADLINE HAS NO NUMBER WRITTEN IN IT. The holes are filled from the data of the
+    // build, and when the data no longer supports the sentence the page opens with the
+    // title of `site.json` instead. See `manchete`, in `lib/tabela.ts`.
+    manchete: objeto({ titulo: linha, subtitulo: linha }),
+  }),
   // Revenue is a column and not an indicator, and it also has a receipt.
   receita: objeto({ ondeEngana: linha }),
   recibo: objeto({
@@ -57,6 +75,7 @@ export const formaDoGlossario = objeto({
     taxa: linha,
     foraDaConta: linha,
     contaRecusada: linha,
+    contaSemConferir: linha,
     documento: linha,
     recebido: linha,
     baixar: linha,
@@ -77,9 +96,11 @@ export const formaDoGlossario = objeto({
     fonteNome: linha,
     exercicio: linha,
     exceto: linha,
-    coletadoEm: linha,
+    // The day of the last collection that brought something new, and where the ones that
+    // brought nothing are on record.
+    mudouEm: linha,
+    conferencia: objeto({ texto: linha, url: linha }),
     foraDoConjunto: linha,
-    fonte: linha,
     licenca: linha,
   }),
   semPreco: objeto({ titulo: linha, texto: linha }),
@@ -110,10 +131,27 @@ export const formaDoGlossario = objeto({
     marca: texto(1, 1),
     alertas: lista(objeto({ chave: texto(1, 40), texto: linha }), 1, 10),
   }),
+  // A number that was put right: what was wrong with the way it was filed.
+  correcoes: lista(objeto({ chave: texto(1, 40), texto: linha }), 1, 10),
+  // A number that is right, competes with the others, and has a "but". `nota` is the one
+  // line under the table; each `texto` is on the receipt of the company it is about.
+  ressalvas: objeto({
+    marca: texto(1, 1),
+    nota: linha,
+    lista: lista(objeto({ chave: texto(1, 40), texto: linha }), 1, 10),
+  }),
   foraDoConjunto: objeto({
     titulo: linha,
     texto: linha,
     motivos: lista(objeto({ chave: texto(1, 40), titulo: linha, texto: linha }), 1, 10),
+  }),
+  // THE SAME TABLE AS A FILE. Each `url` is a route of `app/data/`, without the folder of
+  // the site in front.
+  dadosAbertos: objeto({
+    titulo: linha,
+    texto: linha,
+    arquivos: lista(objeto({ nome: linha, url: linha, texto: linha }), 1, 5),
+    licenca: linha,
   }),
   // The words a reader from outside the subject, or from outside Brazil, does not have.
   // The one list that differs between the languages.
@@ -146,8 +184,16 @@ const conjuntoDe = (valores: (string | null | undefined)[]) =>
   new Set(valores.filter((v): v is string => v !== undefined && v !== null))
 
 /** What the data puts on the screen by a key, and the list where the text of it has to be. */
+type Celula = {
+  valor: number | null
+  motivo?: string
+  alerta?: string
+  correcao?: string
+  ressalva?: string
+}
 type NaTela = {
-  indicadores: Record<string, { valor: number | null; motivo?: string; alerta?: string }>
+  indicadores: Record<string, Celula>
+  receitaRiscada?: Pick<Celula, 'motivo' | 'correcao'>
   mercado: string | null
 }[]
 const chavesDe = (
@@ -155,6 +201,7 @@ const chavesDe = (
   foraDoConjunto: { motivo: string }[],
 ): [string, Set<string>, (g: Glossario) => { chave: string }[]][] => {
   const celulas = companhias.flatMap((e) => Object.values(e.indicadores))
+  const riscadas = companhias.flatMap((e) => e.receitaRiscada ?? [])
   return [
     // An explanation with no number is a column that never appears; a number with no
     // explanation is precisely what this site promises not to publish.
@@ -163,10 +210,15 @@ const chavesDe = (
     // site says it does not have.
     [
       'semNumero.motivos',
-      conjuntoDe(celulas.map((i) => (i.valor === null ? (i.motivo ?? '(sem motivo)') : null))),
+      conjuntoDe([
+        ...celulas.map((i) => (i.valor === null ? (i.motivo ?? '(sem motivo)') : null)),
+        ...riscadas.map((r) => r.motivo),
+      ]),
       (g) => g.semNumero.motivos,
     ],
     ['foraDaOrdem.alertas', conjuntoDe(celulas.map((i) => i.alerta)), (g) => g.foraDaOrdem.alertas],
+    ['correcoes', conjuntoDe([...celulas, ...riscadas].map((i) => i.correcao)), (g) => g.correcoes],
+    ['ressalvas.lista', conjuntoDe(celulas.map((i) => i.ressalva)), (g) => g.ressalvas.lista],
     [
       'foraDoConjunto.motivos',
       conjuntoDe(foraDoConjunto.map((f) => f.motivo)),
@@ -211,7 +263,7 @@ export function conferirChaves(
 function esqueletoDe(valor: unknown, caminho = ''): string[] {
   if (typeof valor === 'string') {
     const furos = [...valor.matchAll(/\{\w+\}/g)].map(([furo]) => furo).sort()
-    const semIdioma = /\.(?:chave|unidade|marca)$/.test(caminho)
+    const semIdioma = /\.(?:chave|unidade|marca|url)$/.test(caminho)
     return [`${caminho}${semIdioma ? ` = ${valor}` : ''}${furos.length ? ` ${furos}` : ''}`]
   }
   // Each language explains the terms its own reader lacks.

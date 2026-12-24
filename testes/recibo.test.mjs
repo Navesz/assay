@@ -12,9 +12,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (rel) => JSON.parse(readFileSync(join(RAIZ, rel), 'utf8'))
-const { enderecoDaEntrega, enderecoDoRecibo, lerEndereco, reciboDe } = await import(
+const { contaIngenua, enderecoDaEntrega, enderecoDoRecibo, lerEndereco, reciboDe } = await import(
   pathToFileURL(join(RAIZ, 'lib', 'recibo.ts')).href
 )
+const { celulaDe } = await import(pathToFileURL(join(RAIZ, 'lib', 'tabela.ts')).href)
 const { enderecoDaEntrega: doIndice } = await import(
   pathToFileURL(join(RAIZ, 'ferramental', 'derivar.mjs')).href
 )
@@ -80,6 +81,32 @@ test('the receipt of an empty cell has the line that explains the reason', () =>
       assert.ok(conferir[motivo](reciboDe(coluna, recibos[cnpj])), `${nome}, ${coluna}: ${motivo}`)
     }
   }
+})
+
+test('every number struck out is the unchecked sum of the lines on its receipt', () => {
+  const vistos = new Set()
+  for (const companhia of empresas) {
+    for (const coluna of COLUNAS) {
+      const { ingenuo, valor, motivo, correcao } = celulaDe(companhia, coluna)
+      const conta = contaIngenua(coluna, recibos[companhia.cnpj])
+      const onde = `${companhia.nome}, ${coluna}`
+      if (ingenuo === undefined) {
+        // Nothing struck out, and the formula with nothing checked gives the same number.
+        if (valor !== null) assert.ok(Math.abs(conta - valor) <= Math.abs(valor) * 1e-12, onde)
+        continue
+      }
+      assert.ok(Math.abs(conta - ingenuo) <= Math.abs(ingenuo) * 1e-12, `${onde}: ${conta}`)
+      // Refused with a reason, or put right with what was done to it. Never one with neither.
+      assert.equal(valor === null, motivo !== undefined, onde)
+      assert.equal(valor !== null, correcao !== undefined, onde)
+      vistos.add(motivo ?? correcao)
+    }
+  }
+  assert.deepEqual(
+    [...vistos].sort(),
+    ['conta-diferente', 'escala', 'outra-medida', 'patrimonio-negativo', 'receita-negativa'],
+    'a reason for striking a number out came or went: look at its filing before publishing',
+  )
 })
 
 test('the sum the table refuses is on the receipt: a loss over a negative equity', () => {

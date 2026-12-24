@@ -7,7 +7,9 @@ import { linkWhatsapp, naPasta, sites, type Contato, type Idioma } from '@/conte
 import { companhias } from '@/conteudo/dados'
 import { glossarios } from '@/conteudo/indicadores'
 import recibos from '@/conteudo/recibos.json'
+import { formatosDe, preencher } from '@/lib/formatos'
 import type { Registro } from '@/lib/recibo'
+import { manchete } from '@/lib/tabela'
 
 /**
  * THE PAGE, once, for the two languages. `app/(pt)/page.tsx` and `app/en/page.tsx` only
@@ -91,20 +93,43 @@ const CONTATOS = {
 
 /**
  * The receipt already printed when the page opens, on a screen with room for it: the
- * return on equity of the first company. It is an example, and the example is the
- * explanation: without it a page of numbers does not say that they open.
+ * return on equity of the biggest company that had it struck out, or of the first one if
+ * nobody did. It is an example, and the example is the explanation: without it a page of
+ * numbers does not say that they open, nor why some of them are struck out.
  *
  * Its lines go in the HTML; the others are only asked for when somebody opens one.
  */
+const EXEMPLO =
+  companhias.find((c) => c.indicadores.retornoSobrePatrimonio.ingenuo !== undefined) ??
+  companhias[0]
 const PRIMEIRO = {
-  cnpj: companhias[0].cnpj,
+  cnpj: EXEMPLO.cnpj,
   coluna: 'retornoSobrePatrimonio',
-  registro: (recibos.recibos as Record<string, Registro>)[companhias[0].cnpj],
+  registro: (recibos.recibos as Record<string, Registro>)[EXEMPLO.cnpj],
+}
+
+/** The title and the line under it: the ones the data writes, or the ones of `site.json`. */
+function abertura(idioma: Idioma) {
+  const { home, meta } = sites[idioma]
+  const { grandezas, leitura } = glossarios[idioma]
+  const achado = manchete(companhias)
+  if (!achado) return home
+  const f = formatosDe(meta.idioma, grandezas)
+  const partes = {
+    n: companhias.length,
+    prejuizo: f.porExtenso(achado.prejuizo),
+    retorno: f.indicador(achado.retorno, 'porcento'),
+  }
+  return {
+    titulo: preencher(leitura.manchete.titulo, partes),
+    subtitulo: preencher(leitura.manchete.subtitulo, partes),
+  }
 }
 
 export function Pagina({ idioma }: { idioma: Idioma }) {
   const site = sites[idioma]
   const glossario = glossarios[idioma]
+  const { titulo, subtitulo } = abertura(idioma)
   return (
     <>
       <Cabecalho idioma={idioma} />
@@ -124,10 +149,10 @@ export function Pagina({ idioma }: { idioma: Idioma }) {
         >
           <section className="flex flex-col gap-2 sm:gap-3">
             <h1 className="max-w-3xl text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
-              {site.home.titulo}
+              {titulo}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-pretty text-[var(--tinta-suave)]">
-              {site.home.subtitulo}
+              {subtitulo}
             </p>
           </section>
         </Companhias>

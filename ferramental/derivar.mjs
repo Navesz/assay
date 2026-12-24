@@ -470,10 +470,7 @@ export function crescimentoDe(receitas) {
   // rate because there is no base, but the formula is not telling a lie to strike out.
   if (!primeira.declarada || !ultima.declarada || primeira === ultima) return conferido
   const anos = anosEntre(primeira.refer, ultima.refer)
-  const resultado = comIngenuo(
-    conferido,
-    (ultima.declarada / primeira.declarada) ** (1 / anos) - 1,
-  )
+  const resultado = comIngenuo(conferido, (ultima.declarada / primeira.declarada) ** (1 / anos) - 1)
   if (resultado.valor === null || resultado.ingenuo === undefined) return resultado
   const outraEscala = receitas.some((r) => r.valor !== null && r.valor !== r.declarada)
   return { ...resultado, correcao: outraEscala ? 'escala' : 'outra-medida' }

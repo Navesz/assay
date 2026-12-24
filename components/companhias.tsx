@@ -2,19 +2,36 @@
 
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
+import { ChaveDeLeitura, Faixa } from '@/components/leitura'
 import { Recibo } from '@/components/recibo'
-import {
-  companhias,
-  foraDoConjunto,
-  procedencia,
-  type Companhia,
-  type Indicador,
-} from '@/conteudo/dados'
+import { companhias, procedencia, type Companhia, type Indicador } from '@/conteudo/dados'
 import type { Glossario } from '@/conteudo/glossario'
 import { formatosDe, type Formatos } from '@/lib/formatos'
 import { enderecoDoRecibo, type Registro } from '@/lib/recibo'
-import { avisosDe, filtrar, ordenar, outraJanela } from '@/lib/tabela'
+import {
+  avisosDe,
+  celulaDe,
+  filtrar,
+  ordenar,
+  outraJanela,
+  quantosRiscados,
+  riscadosDoTopo,
+  valorNaOrdem,
+  type Leitura,
+} from '@/lib/tabela'
 import { limparEndereco, useCabeAoLado, useReciboAberto, useRegistros } from '@/lib/use-recibo'
+import { semMovimento, useTrocaDeOrdem } from '@/lib/use-troca-de-ordem'
+
+/** The ranking the page is about: the ratio where the plain formula goes wrong the most. */
+const RETORNO = 'retornoSobrePatrimonio'
+/** How many places of a ranking somebody reads before believing it. */
+const TOPO = 10
+/** From the switch to the new order: time for the strokes to go down the column. */
+const RISCAR = 680
+
+const RISCADOS = quantosRiscados(companhias)
+
+const LINK_NO_TEXTO = 'underline underline-offset-2 hover:text-[var(--ensaio)]'
 
 /**
  * THE TABLE, AND THE RECEIPT NEXT TO IT. They come FIRST on the page, before the glossary
@@ -61,9 +78,20 @@ export function Companhias({
   // The number that is the one stop of the table in the tab order. See `andar`, below.
   const [foco, setFoco] = useState<string | null>(null)
 
+  // WHAT THE NUMBERS SAY, AND WHICH RANKING THE ROWS ARE IN. They are the same thing except
+  // for the moment between the strokes and the new order: first the false numbers are
+  // struck out where they are, and only then do they lose the place.
+  const [leitura, setLeitura] = useState<Leitura>('conferida')
+  const [ordem, setOrdem] = useState<Leitura>('conferida')
+
+  const filtradas = useMemo(() => filtrar(companhias, filtro), [filtro])
   const visiveis = useMemo(
-    () => ordenar(filtrar(companhias, filtro), coluna, desc),
-    [filtro, coluna, desc],
+    () => ordenar(filtradas, coluna, desc, ordem),
+    [filtradas, coluna, desc, ordem],
+  )
+  const caidos = useMemo(
+    () => riscadosDoTopo(filtradas, coluna, desc, TOPO),
+    [filtradas, coluna, desc],
   )
 
   const ordenarPor = (c: string) => {
@@ -87,10 +115,10 @@ export function Companhias({
   const aberto = useReciboAberto(colunas)
   const corpo = useRef<HTMLTableSectionElement>(null)
 
-  const exemplo = useMemo(() => {
-    const companhia = companhias.find((c) => c.cnpj === primeiro.cnpj) ?? companhias[0]
-    return { companhia, coluna: primeiro.coluna }
-  }, [primeiro])
+  const [exemplo, setExemplo] = useState(() => ({
+    companhia: companhias.find((c) => c.cnpj === primeiro.cnpj) ?? companhias[0],
+    coluna: primeiro.coluna,
+  }))
   const naTela = aberto ?? exemplo
   const chaveDe = (qual: typeof exemplo) => enderecoDoRecibo(qual.companhia, qual.coluna)
   const chaveAberta = aberto && chaveDe(aberto)
@@ -144,6 +172,41 @@ export function Companhias({
       e.preventDefault()
       location.replace(link.href)
     }
+  }
+
+  // ── the two readings ─────────────────────────────────────────────────────
+  const { irAoTopo, guardar } = useTrocaDeOrdem(corpo)
+  const espera = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(espera.current), [])
+
+  const ler = (para: Leitura) => {
+    clearTimeout(espera.current)
+    irAoTopo()
+    setLeitura(para)
+    if (para === 'conferida') {
+      const reordenar = () => {
+        guardar()
+        setOrdem(para)
+      }
+      if (semMovimento()) reordenar()
+      else espera.current = setTimeout(reordenar, RISCAR)
+      return
+    }
+    guardar()
+    setOrdem(para)
+    // By name or by revenue the two readings give the same order, and the switch would
+    // seem to do nothing. Whoever is already looking at a ratio keeps the one they chose.
+    const semRanking = coluna === 'empresa' || coluna === 'receita'
+    const [aColuna, aDescida] = semRanking ? [RETORNO, true] : [coluna, desc]
+    if (semRanking) {
+      setColuna(aColuna)
+      setDesc(aDescida)
+      setEscolhido(aColuna)
+    }
+    // With no receipt open, the one beside the table is of whoever is in first place. It is
+    // always the checked one: next to the naive ranking there is the reason it is wrong.
+    const [primeira] = ordenar(filtradas, aColuna, aDescida, para)
+    if (primeira) setExemplo({ companhia: primeira, coluna: aColuna })
   }
 
   // ── the numbers, with the keyboard ───────────────────────────────────────
@@ -213,18 +276,28 @@ export function Companhias({
         {children}
 
         <div className="flex min-h-0 flex-1 flex-col gap-3 sm:gap-4">
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <ChaveDeLeitura
+              textos={t.leitura}
+              leitura={leitura}
+              ler={ler}
+              preparar={() => registros ?? pedir()}
+            />
             <label className="min-w-0 flex-1">
               <span className="sr-only">{r.busca}</span>
               <input
                 type="search"
                 value={filtro}
                 onChange={(e) => setFiltro(e.target.value)}
-                placeholder={r.busca}
+                placeholder={r.buscaCurta}
                 className="campo-busca"
               />
             </label>
-            <p role="status" className="text-sm whitespace-nowrap text-[var(--tinta-suave)]">
+            {/* On a phone the switch takes its place: the headline says how many they are. */}
+            <p
+              role="status"
+              className="text-sm whitespace-nowrap text-[var(--tinta-suave)] max-sm:sr-only"
+            >
               {visiveis.length} {visiveis.length === 1 ? r.contagemUma : r.contagem}
             </p>
           </div>
@@ -254,82 +327,104 @@ export function Companhias({
             .tabela td:nth-child(${posicaoDe(coluna)}) { color: var(--tinta) }
           `}</style>
 
-          <Painel nome={t.tabela.nome} dica={t.tabela.teclado}>
-            <table className="tabela" onPointerEnter={() => registros ?? pedir()}>
-              <caption className="sr-only">
-                {t.tabela.legenda} {t.tabela.teclado}
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" aria-sort={ariaSort('empresa')}>
-                    <button type="button" onClick={() => ordenarPor('empresa')}>
-                      {r.empresa}
-                      {seta('empresa')}
-                    </button>
-                  </th>
-                  {colunas.map((c) => (
-                    <th key={c} scope="col" aria-sort={ariaSort(c)}>
-                      <button type="button" onClick={() => ordenarPor(c)}>
-                        {t.lista.find((i) => i.chave === c)?.nome ?? r.receita}
-                        {seta(c)}
+          <div className="quadro" data-leitura={leitura} data-ordem={ordem}>
+            <div onClick={aoClicar}>
+              <Faixa
+                textos={t.leitura}
+                leitura={leitura}
+                riscados={RISCADOS}
+                caidos={caidos}
+                coluna={coluna}
+                quantos={TOPO}
+                escrever={(valor, c) => escreverCelula(valor, c, t, f)}
+              />
+            </div>
+            <Painel nome={t.tabela.nome} dica={t.tabela.teclado}>
+              <table className="tabela" onPointerEnter={() => registros ?? pedir()}>
+                <caption className="sr-only">
+                  {t.tabela.legenda} {t.tabela.teclado}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort={ariaSort('empresa')}>
+                      <button type="button" onClick={() => ordenarPor('empresa')}>
+                        {r.empresa}
+                        {seta('empresa')}
                       </button>
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              {/* One listener for the whole body, and not one per number: they are links to
+                    {colunas.map((c) => (
+                      <th key={c} scope="col" aria-sort={ariaSort(c)}>
+                        <button type="button" onClick={() => ordenarPor(c)}>
+                          {t.lista.find((i) => i.chave === c)?.nome ?? r.receita}
+                          {seta(c)}
+                        </button>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                {/* One listener for the whole body, and not one per number: they are links to
                   an address, and what is added here is where the address opens. */}
-              <tbody ref={corpo} onClick={aoClicar} onKeyDown={andar} onFocus={aoFocar}>
-                {visiveis.map((c) => {
-                  const desta = (chave: string | null) =>
-                    chave?.startsWith(enderecoDoRecibo(c, '')) ? chave : null
-                  return (
-                    <Linha
-                      key={c.cnpj}
-                      c={c}
-                      t={t}
-                      f={f}
-                      parada={desta(parada)}
-                      aberta={desta(chaveAberta)}
-                      exemplo={aberto ? null : desta(chaveDe(exemplo))}
-                    />
-                  )
-                })}
-              </tbody>
-            </table>
-            {visiveis.length === 0 && (
-              <p className="p-6 text-center text-sm text-[var(--tinta-suave)]">{r.vazio}</p>
-            )}
-          </Painel>
+                <tbody ref={corpo} onClick={aoClicar} onKeyDown={andar} onFocus={aoFocar}>
+                  {visiveis.map((c) => {
+                    const desta = (chave: string | null) =>
+                      chave?.startsWith(enderecoDoRecibo(c, '')) ? chave : null
+                    return (
+                      <Linha
+                        key={c.cnpj}
+                        c={c}
+                        t={t}
+                        f={f}
+                        semLugar={coluna === 'empresa' || valorNaOrdem(c, coluna, ordem) === null}
+                        parada={desta(parada)}
+                        aberta={desta(chaveAberta)}
+                        exemplo={aberto ? null : desta(chaveDe(exemplo))}
+                      />
+                    )
+                  })}
+                </tbody>
+              </table>
+              {visiveis.length === 0 && (
+                <p className="p-6 text-center text-sm text-[var(--tinta-suave)]">{r.vazio}</p>
+              )}
+            </Painel>
+          </div>
 
           {/* THE PROVENANCE STAYS GLUED TO THE TABLE, and not in some distant
               footer: it is the site's promise, and a promise that demands scrolling
               to the very end is a promise not kept. */}
           <div className="text-xs leading-relaxed text-[var(--tinta-fraca)]">
             <p>
-              {rp.fonteNome} · {rp.exercicio} {f.data(procedencia.exercicio)}, {rp.exceto} ·{' '}
-              {rp.coletadoEm} {f.data(procedencia.coletadoEm)} · {foraDoConjunto.length}{' '}
-              {rp.foraDoConjunto} ·{' '}
-              <a
-                href={procedencia.fonteUrl}
-                className="underline underline-offset-2 hover:text-[var(--ensaio)]"
-              >
-                {rp.fonte}
+              <a href={procedencia.fonteUrl} className={LINK_NO_TEXTO}>
+                {rp.fonteNome}
               </a>{' '}
-              · {rp.licenca} {procedencia.licenca}
+              · {rp.exercicio} {f.data(procedencia.exercicio)}, {rp.exceto} · {rp.mudouEm}{' '}
+              {f.data(procedencia.coletadoEm)},{' '}
+              <a href={rp.conferencia.url} className={LINK_NO_TEXTO}>
+                {rp.conferencia.texto}
+              </a>{' '}
+              · {procedencia.foraDoConjunto} {rp.foraDoConjunto} · {rp.licenca}{' '}
+              {procedencia.licenca}
             </p>
-            {t.foraDaOrdem.alertas.map((a) => (
-              <p key={a.chave}>
-                {t.foraDaOrdem.marca} {a.texto}
-              </p>
-            ))}
+            <p>
+              {t.foraDaOrdem.alertas.map((a) => (
+                <span key={a.chave} className="mr-4">
+                  {t.foraDaOrdem.marca} {a.texto}
+                </span>
+              ))}
+              <span>
+                {t.ressalvas.marca} {t.ressalvas.nota}
+              </span>
+            </p>
           </div>
         </div>
       </div>
 
       <aside aria-label={t.recibo.nome} className="bancada-recibo">
         {cabeAoLado && (
-          <div key={chaveAberta} className={chaveAberta ? 'impressora' : undefined}>
+          <div
+            key={chaveDe(naTela)}
+            className={chaveAberta || leitura === 'ingenua' ? 'impressora' : undefined}
+          >
             <Recibo {...papel} />
           </div>
         )}
@@ -355,31 +450,58 @@ export function Companhias({
 /** Negative in red: a loss does not slip by unnoticed. */
 const tom = (v: number) => (v < 0 ? 'text-[var(--baixa)]' : undefined)
 
-/** One indicator of one company: the number, or the reason there is none. */
+/** A number of a column the way the column writes it. */
+const escreverCelula = (valor: number, coluna: string, t: Glossario, f: Formatos) => {
+  const indicador = t.lista.find((i) => i.chave === coluna)
+  return indicador ? f.indicador(valor, indicador.unidade) : f.reais(valor)
+}
+
+/**
+ * ONE NUMBER, IN THE TWO READINGS AT ONCE. The one the plain formula gives and what the
+ * check puts in its place are both here, and the frame says which is on: the stylesheet
+ * strikes the first and shows the second. This way changing the reading draws none of the
+ * 2,352 cells again, and the page without JavaScript comes out checked.
+ */
 function Celula({
-  indicador,
-  unidade,
+  celula,
+  coluna,
   t,
   f,
 }: {
-  indicador: Indicador
-  unidade: string
+  celula: Indicador
+  coluna: string
   t: Glossario
   f: Formatos
 }) {
-  const { valor, motivo, alerta } = indicador
+  const { valor, ingenuo, motivo, alerta, ressalva } = celula
+  const escrever = (v: number) => escreverCelula(v, coluna, t, f)
+  const porque = t.semNumero.motivos.find((m) => m.chave === motivo)?.curto ?? t.rotulos.semValor
+  const anos = outraJanela(celula)
+  const marca = alerta ? t.foraDaOrdem.marca : ressalva && t.ressalvas.marca
+  const riscado = ingenuo !== undefined && (
+    <span className={`riscado ${ingenuo < 0 ? 'riscado-negativo' : ''}`}>
+      <span className="so-conferida sr-only">{t.leitura.riscado} </span>
+      {escrever(ingenuo)}
+    </span>
+  )
   if (valor === null) {
-    const porque = t.semNumero.motivos.find((m) => m.chave === motivo)
-    return <span className="sem-numero">{porque?.curto}</span>
+    return (
+      <>
+        {riscado}
+        <span className={`sem-numero ${riscado ? 'so-conferida' : ''}`}>{porque}</span>
+      </>
+    )
   }
-  const anos = outraJanela(indicador)
   return (
     <>
-      <span className={tom(valor)}>
-        {f.indicador(valor, unidade)}
-        {alerta && t.foraDaOrdem.marca}
+      {riscado}
+      <span className={riscado ? 'so-conferida' : undefined}>
+        <span className={`valor ${tom(valor) ?? ''}`}>
+          {escrever(valor)}
+          {marca && <span className="marca so-conferida">{marca}</span>}
+        </span>
+        {anos && <span className="outros-anos">{anos}</span>}
       </span>
-      {anos && <span className="outros-anos">{anos}</span>}
     </>
   )
 }
@@ -393,6 +515,7 @@ const Linha = memo(function Linha({
   c,
   t,
   f,
+  semLugar,
   parada,
   aberta,
   exemplo,
@@ -400,12 +523,14 @@ const Linha = memo(function Linha({
   c: Companhia
   t: Glossario
   f: Formatos
+  /** It is in the table and not in the ranking on screen, and gets no position. */
+  semLugar: boolean
   parada: string | null
   aberta: string | null
   exemplo: string | null
 }) {
   const avisos = avisosDe(c, t, procedencia.exercicio, f)
-  const numero = (coluna: string, conteudo: React.ReactNode) => {
+  const numero = (coluna: string) => {
     const chave = enderecoDoRecibo(c, coluna)
     return (
       <td key={coluna}>
@@ -415,13 +540,13 @@ const Linha = memo(function Linha({
           aria-current={chave === aberta || undefined}
           className={chave === exemplo ? 'numero numero-exemplo' : 'numero'}
         >
-          {conteudo}
+          <Celula celula={celulaDe(c, coluna)} coluna={coluna} t={t} f={f} />
         </a>
       </td>
     )
   }
   return (
-    <tr>
+    <tr data-sem-lugar={semLugar || undefined}>
       <th scope="row">
         <span lang="pt-BR" className="linha-nome">
           {c.nome}
@@ -429,17 +554,15 @@ const Linha = memo(function Linha({
         <span className="linha-notas">
           {c.tickers.length > 0 && <span className="linha-codigos">{c.tickers.join(' ')}</span>}
           {avisos.map((aviso) => (
-            <span key={aviso}>{aviso}</span>
+            <span key={aviso} className="linha-aviso">
+              {aviso}
+            </span>
           ))}
+          <span className="linha-ingenua">{t.leitura.naLinha}</span>
         </span>
       </th>
-      {numero('receita', c.receita === null ? t.rotulos.semValor : f.reais(c.receita))}
-      {t.lista.map((i) =>
-        numero(
-          i.chave,
-          <Celula indicador={c.indicadores[i.chave]} unidade={i.unidade} t={t} f={f} />,
-        ),
-      )}
+      {numero('receita')}
+      {t.lista.map((i) => numero(i.chave))}
     </tr>
   )
 })

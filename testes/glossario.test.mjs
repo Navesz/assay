@@ -14,7 +14,8 @@ const modulo = (nome) => import(pathToFileURL(join(RAIZ, 'conteudo', nome)).href
 const { conferirChaves, conferirTraducao, formaDoGlossario } = await modulo('glossario.ts')
 const { esquemaSite, traduzir } = await modulo('esquema.ts')
 
-const { empresas, foraDoConjunto } = lerJson('empresas.json')
+const { empresas } = lerJson('empresas.json')
+const { foraDoConjunto } = lerJson('fora.json')
 const PT = lerJson('indicadores.json')
 const EN = lerJson('en/indicadores.json')
 const SITE = lerJson('site.json')
@@ -67,6 +68,9 @@ test('a translated list one item short is an error', () => {
   for (const caminho of [
     ['semNumero', 'motivos'],
     ['foraDoConjunto', 'motivos'],
+    ['correcoes'],
+    ['ressalvas', 'lista'],
+    ['dadosAbertos', 'arquivos'],
     ['lista'],
     ['mercados'],
   ]) {
@@ -82,6 +86,11 @@ test('a translated list one item short is an error', () => {
 test('a hole lost in the translation, or a unit changed, is an error', () => {
   const semFuro = (dono, chave) => (dono[chave] = 'fiscal year to')
   assert.throws(() => comparar(mudar(EN, ['avisos', 'exercicio'], semFuro)), /avisos\.exercicio/)
+  // A headline that lost a number is a sentence with a hole in the middle.
+  assert.throws(
+    () => comparar(mudar(EN, ['leitura', 'manchete', 'titulo'], semFuro)),
+    /manchete\.titulo/,
+  )
   const outraUnidade = (dono, chave) => (dono[chave] = 'vezes')
   assert.throws(() => comparar(mudar(EN, ['lista', 0, 'unidade'], outraUnidade)), /unidade/)
 })
@@ -98,6 +107,14 @@ test('a key of the data with no text is an error in either language', () => {
       [celula({ valor: null, motivo: 'motivo-novo' }), [], 'motivo-novo'],
       [celula({ valor: null }), [], '(sem motivo)'],
       [celula({ valor: 1, alerta: 'alerta-novo' }), [], 'alerta-novo'],
+      [celula({ valor: 1, ressalva: 'ressalva-nova' }), [], 'ressalva-nova'],
+      [celula({ valor: 1, ingenuo: 2, correcao: 'correcao-nova' }), [], 'correcao-nova'],
+      [com({ receitaRiscada: { ingenuo: 2, correcao: 'outra-nova' } }), [], 'outra-nova'],
+      [
+        com({ receitaRiscada: { ingenuo: 2, motivo: 'motivo-da-receita' } }),
+        [],
+        'motivo-da-receita',
+      ],
       [com({ mercado: 'Feira' }), [], 'Feira'],
       [empresas, [{ motivo: 'saiu-por-outra' }], 'saiu-por-outra'],
       [com({ indicadores: { ...primeira.indicadores, giro: { valor: 1 } } }), [], 'giro'],

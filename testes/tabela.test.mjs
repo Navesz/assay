@@ -11,7 +11,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (rel) => JSON.parse(readFileSync(join(RAIZ, rel), 'utf8'))
 const modulo = (nome) => import(pathToFileURL(join(RAIZ, 'lib', nome)).href)
-const { avisosDe, filtrar, ordenar, outraJanela } = await modulo('tabela.ts')
+const {
+  avisosDe,
+  celulaDe,
+  filtrar,
+  manchete,
+  ordenar,
+  outraJanela,
+  quantosRiscados,
+  riscadosDoTopo,
+  valorNaOrdem,
+} = await modulo('tabela.ts')
 const { formatosDe } = await modulo('formatos.ts')
 
 const { empresas, exercicio } = lerJson('conteudo/empresas.json')
@@ -58,6 +68,105 @@ test('a number that is not comparable never comes first, in either direction', (
 test('no company that owes more than it owns is in the ranking of return on equity', () => {
   const primeiras = ordenar(empresas, 'retornoSobrePatrimonio', true).slice(0, 20)
   for (const c of primeiras) assert.ok(c.patrimonio > 0, c.nome)
+})
+
+// ── the two readings ──────────────────────────────────────────────────────
+
+const RETORNO = 'retornoSobrePatrimonio'
+const COLUNAS = ['receita', ...Object.keys(empresas[0].indicadores)]
+
+test('the naive ranking is the plain formula, false numbers and marked ones included', () => {
+  for (const coluna of COLUNAS) {
+    for (const desc of [true, false]) {
+      const ordem = ordenar(empresas, coluna, desc, 'ingenua')
+      const valores = ordem.map((c) => {
+        const { valor, ingenuo } = celulaDe(c, coluna)
+        return ingenuo ?? valor
+      })
+      const comNumero = valores.filter((v) => v !== null)
+      assert.deepEqual(valores.slice(0, comNumero.length), comNumero, 'the blanks are at the end')
+      assert.deepEqual(
+        comNumero,
+        [...comNumero].sort((a, b) => (desc ? b - a : a - b)),
+        coluna,
+      )
+    }
+  }
+  // Whoever is in first place there is not in the other one at all.
+  const [campea] = ordenar(empresas, RETORNO, true, 'ingenua')
+  assert.ok(campea.patrimonio < 0 && campea.lucro < 0)
+  assert.equal(valorNaOrdem(campea, RETORNO), null)
+  assert.ok(valorNaOrdem(campea, RETORNO, 'ingenua') > 1)
+})
+
+test('without saying which, the reading is the checked one', () => {
+  assert.deepEqual(ordenar(empresas, RETORNO, true), ordenar(empresas, RETORNO, true, 'conferida'))
+  assert.notDeepEqual(ordenar(empresas, RETORNO, true), ordenar(empresas, RETORNO, true, 'ingenua'))
+})
+
+test('the count is of the numbers struck out, revenue included', () => {
+  const texto = JSON.stringify(empresas)
+  assert.equal(quantosRiscados(empresas), texto.match(/"ingenuo":/g).length)
+  const padtec = empresas.filter((c) => c.tickers.includes('PDTC3'))
+  assert.equal(quantosRiscados(padtec), 2) // the revenue and the growth
+})
+
+test('who lost a place at the top is who would have had it, in the order on screen', () => {
+  for (const [coluna, desc, alguem] of [
+    [RETORNO, true, true],
+    [RETORNO, false, false], // the ten worst returns are real ones
+    ['alavancagem', false, true],
+    ['margemLiquida', true, true],
+  ]) {
+    const dez = ordenar(empresas, coluna, desc, 'ingenua').slice(0, 10)
+    const caidos = riscadosDoTopo(empresas, coluna, desc, 10)
+    assert.equal(caidos.length > 0, alguem, coluna)
+    // In the order of the naive ranking, and nobody that is still in the other.
+    assert.deepEqual(
+      caidos,
+      dez.filter((c) => celulaDe(c, coluna).ingenuo !== undefined),
+    )
+  }
+  assert.deepEqual(riscadosDoTopo(empresas, 'empresa', true, 10), [])
+  assert.deepEqual(riscadosDoTopo(empresas, 'receita', true, 10), [])
+  assert.deepEqual(riscadosDoTopo([], RETORNO, true, 10), [])
+})
+
+test('the headline is of whoever the data puts there, and there is none when it stops holding', () => {
+  const [primeira, segunda] = ordenar(empresas, RETORNO, true, 'ingenua')
+  const { campea, retorno, prejuizo } = manchete(empresas)
+  assert.equal(campea, primeira)
+  assert.equal(retorno, primeira.indicadores[RETORNO].ingenuo)
+  assert.equal(prejuizo, -primeira.lucro)
+  assert.equal(manchete(empresas.filter((c) => c !== primeira)).campea, segunda)
+
+  // With nobody refused, first place is a real return, and the sentence would be a lie.
+  const semRecusa = empresas.filter((c) => c.indicadores[RETORNO].ingenuo === undefined)
+  assert.equal(manchete(semRecusa), null)
+  // The same company with its equity back on the right side: nothing struck out.
+  const recuperada = {
+    ...primeira,
+    indicadores: { ...primeira.indicadores, [RETORNO]: { valor: 700 } },
+  }
+  assert.equal(manchete([recuperada, ...empresas]), null)
+  // And refused for another reason, "owes more than it has" would not be the reason.
+  const deOutroMotivo = {
+    ...primeira,
+    indicadores: {
+      ...primeira.indicadores,
+      [RETORNO]: { valor: null, motivo: 'escala-indefinida', ingenuo: 700 },
+    },
+  }
+  assert.equal(manchete([deOutroMotivo, ...empresas]), null)
+  assert.equal(manchete([{ ...primeira, lucro: 1 }]), null)
+})
+
+test('an amount in a sentence is written out, with the plural of each language', () => {
+  assert.equal(pt.porExtenso(465_085_000), '465 milhões')
+  assert.equal(pt.porExtenso(1_371_831_000), '1,37 bilhão')
+  assert.equal(pt.porExtenso(27_135_104_000), '27,1 bilhões')
+  assert.equal(en.porExtenso(465_085_000), '465 million')
+  assert.equal(en.porExtenso(1_371_831_000), '1.37 billion')
 })
 
 test('a company is found by name, by code, by an old code and by what it typed', () => {

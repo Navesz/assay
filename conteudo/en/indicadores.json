@@ -8,6 +8,7 @@
     "empresa": "Company",
     "receita": "Revenue, R$",
     "busca": "Filter by name or code",
+    "buscaCurta": "Name or code",
     "vazio": "No company matches this filter.",
     "contagem": "companies",
     "contagemUma": "company",
@@ -18,6 +19,20 @@
     "legenda": "Revenue and six ratios for each company. Every number opens its receipt.",
     "escolha": "Ratio shown next to revenue",
     "teclado": "Arrow keys move between numbers and Enter opens the receipt."
+  },
+  "leitura": {
+    "legenda": "How to read the table",
+    "ingenua": "Naive",
+    "conferida": "Assayed",
+    "naLinha": "not checked",
+    "avisoIngenua": "Naive reading: the plain formula, nothing checked. {n} of these numbers do not hold.",
+    "riscados": "{n} numbers struck out, each with its reason.",
+    "doTopo": "Would be in the top {n}:",
+    "riscado": "struck out",
+    "manchete": {
+      "titulo": "Rank {n} companies listed in Brazil by return on equity, and the winner lost R$ {prejuizo}.",
+      "subtitulo": "By the formula it returned {retorno}: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt."
+    }
   },
   "receita": {
     "ondeEngana": "Size is not profit. A distributor passes on nearly everything it takes in and still sits at the top, next to companies that keep a good part of it. The margin is what answers that."
@@ -50,6 +65,7 @@
     "taxa": "a year, over {anos} years",
     "foraDaConta": "not in the sum",
     "contaRecusada": "The sum would give",
+    "contaSemConferir": "Unchecked, it would give",
     "documento": "CVM filing",
     "recebido": "Version {versao}, received {data}",
     "baixar": "Download",
@@ -70,9 +86,12 @@
     "fonteNome": "CVM, dados.cvm.gov.br",
     "exercicio": "fiscal year to",
     "exceto": "unless the row says otherwise",
-    "coletadoEm": "collected on",
+    "mudouEm": "last changed",
+    "conferencia": {
+      "texto": "checked every Monday",
+      "url": "https://github.com/Navesz/assay/actions/workflows/atualizar.yml"
+    },
     "foraDoConjunto": "companies left out",
-    "fonte": "source",
     "licenca": "data under"
   },
   "avisos": {
@@ -161,6 +180,30 @@
       }
     ]
   },
+  "correcoes": [
+    {
+      "chave": "escala",
+      "texto": "The company filed thousands and declared units, which shrank the amount a thousand times. The same year is in two filings in a row, and comparing them is how it showed."
+    },
+    {
+      "chave": "outra-medida",
+      "texto": "The account changed its label halfway: two different measures under one code. The rate uses only the years with the newest label."
+    }
+  ],
+  "ressalvas": {
+    "marca": "*",
+    "nota": "a number with a caveat, which is on its receipt.",
+    "lista": [
+      {
+        "chave": "alem-da-operacao",
+        "texto": "The profit is bigger than the operating result. The difference came from below that line: financial income, tax or a discontinued operation."
+      },
+      {
+        "chave": "patrimonio-pequeno",
+        "texto": "The company owes more than five times its own equity. On a base that small, the same profit shows up as a high return."
+      }
+    ]
+  },
   "semPreco": {
     "titulo": "Why there is no price here",
     "texto": "Every ratio that depends on a quote (P/E, P/B, dividend yield) needs a paid API whose date field, measured on September 7, 2026 with the exchange closed, moved on minute by minute while the price stood still: it was the clock of the cache, not the time of the trade. A site whose contract is to cite the source and the date cannot publish that. What is left comes from the statement the company signed and filed, and it has a real reference date."
@@ -195,6 +238,28 @@
         "texto": "They file the statement because they have debt or another security held by the public. In their form they declare no share traded on the exchange."
       }
     ]
+  },
+  "dadosAbertos": {
+    "titulo": "Take the data",
+    "texto": "The table as a file, made in the same build as this page: one row per company, with the reason where there is no number and the link to the document at the CVM.",
+    "arquivos": [
+      {
+        "nome": "CSV",
+        "url": "/data/empresas.csv",
+        "texto": "one row per company, for a spreadsheet, pandas or SQL"
+      },
+      {
+        "nome": "JSON",
+        "url": "/data/empresas.json",
+        "texto": "everything the page shows, with the numbers struck out and who was left out"
+      },
+      {
+        "nome": "Dictionary",
+        "url": "/data/datapackage.json",
+        "texto": "what each column is, in the Data Package format"
+      }
+    ],
+    "licenca": "CVM data under ODbL-1.0: use it, say where it came from, and publish what you derive from it under the same licence."
   },
   "termos": {
     "titulo": "Brazilian terms",

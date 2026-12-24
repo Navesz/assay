@@ -146,6 +146,27 @@ export function reciboDe(coluna: string, { linhas, entregas }: Registro): Recibo
   return { parcelas, taxa: null, foraDaConta: [], conta: emReais }
 }
 
+/** The digits in the scale the company declared, right or wrong. */
+const DECLARADA: Record<string, number> = { MIL: 1000, UNIDADE: 1 }
+
+/**
+ * THE SAME SUM WITH NOTHING CHECKED: the first and the last year as they were declared,
+ * whatever the account was called in each. It is what gives the number struck out on the
+ * receipt of a cell that was put right.
+ */
+export function contaIngenua(coluna: string, registro: Registro): number | null {
+  const { entregas } = registro
+  const declarada = ({ receita, escala }: Entrega) =>
+    receita === null ? null : receita * DECLARADA[escala]
+  const [primeira, ultima] = [entregas[0], entregas[entregas.length - 1]]
+  if (coluna === 'receita') return declarada(ultima)
+  if (coluna !== 'crescimentoDeReceita') return reciboDe(coluna, registro).conta
+  const [a, b] = [declarada(primeira), declarada(ultima)]
+  if (!a || !b || primeira === ultima) return null
+  const anos = (mesesAte(ultima.refer) - mesesAte(primeira.refer)) / 12
+  return finito((b / a) ** (1 / anos) - 1)
+}
+
 /** Where the CVM serves the filing: the address in its own index, over https. */
 export const enderecoDaEntrega = (documento: number) =>
   `https://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=${documento}`

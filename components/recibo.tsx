@@ -6,6 +6,7 @@ import type { Companhia } from '@/conteudo/dados'
 import type { Glossario } from '@/conteudo/glossario'
 import { preencher, type Formatos } from '@/lib/formatos'
 import {
+  contaIngenua,
   enderecoDaEntrega,
   enderecoDoRecibo,
   reciboDe,
@@ -14,6 +15,7 @@ import {
   type Parcela,
   type Registro,
 } from '@/lib/recibo'
+import { celulaDe } from '@/lib/tabela'
 
 type Contas = Glossario['recibo']['contas']
 type Escalas = Glossario['recibo']['escalas']
@@ -54,12 +56,14 @@ export function Recibo({
   const { recibo: r, semNumero, foraDaOrdem, rotulos } = textos
   const titulo = useId()
   const indicador = textos.lista.find((i) => i.chave === coluna)
-  const celula = indicador
-    ? companhia.indicadores[coluna]
-    : { valor: companhia.receita, motivo: undefined, alerta: undefined }
+  const celula = celulaDe(companhia, coluna)
   const motivo = semNumero.motivos.find((m) => m.chave === celula.motivo)
   const alerta = foraDaOrdem.alertas.find((a) => a.chave === celula.alerta)
+  const correcao = textos.correcoes.find((c) => c.chave === celula.correcao)
+  const ressalva = textos.ressalvas.lista.find((s) => s.chave === celula.ressalva)
   const recibo = registro && reciboDe(coluna, registro)
+  // Done again from the filed digits, like everything on this paper.
+  const semConferir = registro && celula.correcao ? contaIngenua(coluna, registro) : null
   const escrever = (valor: number) =>
     indicador ? f.indicador(valor, indicador.unidade) : `${r.escalas.UNIDADE} ${f.reais(valor)}`
 
@@ -161,6 +165,12 @@ export function Recibo({
             </>
           ) : (
             <>
+              {semConferir !== null && (
+                <p className="flex items-baseline justify-between text-[13px]">
+                  <span>{r.contaSemConferir}</span>
+                  <s className="font-mono text-base">{escrever(semConferir)}</s>
+                </p>
+              )}
               <p className="flex items-baseline justify-between gap-3">
                 {/* A growth rate has one more step than the tape can show. */}
                 <span className="font-mono text-[13px] text-[var(--papel-suave)]">
@@ -172,7 +182,7 @@ export function Recibo({
                   className={`papel-valor ${(total ?? 0) < 0 ? 'text-[var(--papel-baixa)]' : ''}`}
                 >
                   {total === null ? rotulos.semValor : escrever(total)}
-                  {alerta && foraDaOrdem.marca}
+                  {alerta ? foraDaOrdem.marca : ressalva && textos.ressalvas.marca}
                 </strong>
               </p>
               {recibo?.taxa && (
@@ -180,9 +190,15 @@ export function Recibo({
                   {preencher(r.taxa, { anos: f.entregue(recibo.taxa.anos) })}
                 </p>
               )}
+              {correcao && <p className="mt-2 text-[13px] leading-relaxed">{correcao.texto}</p>}
               {alerta && (
                 <p className="mt-2 text-[13px] leading-relaxed">
                   {foraDaOrdem.marca} {alerta.texto}
+                </p>
+              )}
+              {ressalva && (
+                <p className="mt-2 text-[13px] leading-relaxed">
+                  {textos.ressalvas.marca} {ressalva.texto}
                 </p>
               )}
             </>

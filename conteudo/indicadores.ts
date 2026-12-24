@@ -17,7 +17,8 @@
 import bruto from './indicadores.json'
 import brutoEmIngles from './en/indicadores.json'
 import type { Idioma } from './carregar'
-import { companhias, foraDoConjunto } from './dados'
+import { companhias } from './dados'
+import { foraDoConjunto } from './fora'
 import { conferirChaves, conferirTraducao, formaDoGlossario, type Glossario } from './glossario'
 
 export type { Glossario }

@@ -29,6 +29,28 @@ export function filtrar(companhias: Companhia[], busca: string): Companhia[] {
 }
 
 /**
+ * THE TWO READINGS OF THE TABLE. `conferida` is the one the page opens in, with and without
+ * JavaScript. `ingenua` is the same filed lines and the same formulas with nothing checked:
+ * neither the sign of what divides, nor the label of the account, nor the declared scale.
+ */
+export type Leitura = 'conferida' | 'ingenua'
+
+/** The cell of a column, the revenue included, which is not one of the ratios. */
+export const celulaDe = (c: Companhia, coluna: string): Indicador =>
+  coluna === 'receita' ? { valor: c.receita, ...c.receitaRiscada } : c.indicadores[coluna]
+
+/** What a cell puts in the ranking, in each reading. `null` is what does not compete. */
+export function valorNaOrdem(
+  c: Companhia,
+  coluna: string,
+  leitura: Leitura = 'conferida',
+): number | null {
+  const { valor, ingenuo, alerta } = celulaDe(c, coluna)
+  if (leitura === 'ingenua') return ingenuo ?? valor
+  return alerta ? null : valor
+}
+
+/**
  * NO VALUE ALWAYS GOES TO THE END, in both directions of the sort. Treating
  * absence as zero would put the companies missing the datum at the top of
  * "smallest first", as if they were the best at that indicator — the worst
@@ -36,18 +58,20 @@ export function filtrar(companhias: Companhia[], busca: string): Companhia[] {
  * comes from.
  *
  * A MARKED NUMBER DOES NOT COMPETE EITHER. The 16,320% margin of a company with
- * R$ 659 thousand of revenue is arithmetic, not first place.
+ * R$ 659 thousand of revenue is arithmetic, not first place. In the naive reading it is:
+ * whoever checks nothing has no mark to go by.
  */
-export function ordenar(companhias: Companhia[], coluna: string, desc: boolean): Companhia[] {
+export function ordenar(
+  companhias: Companhia[],
+  coluna: string,
+  desc: boolean,
+  leitura: Leitura = 'conferida',
+): Companhia[] {
   if (coluna === 'empresa') {
     const [a, b] = desc ? [-1, 1] : [1, -1]
     return [...companhias].sort((x, y) => (simples(x.nome) > simples(y.nome) ? a : b))
   }
-  const valorDe = (c: Companhia) => {
-    if (coluna === 'receita') return c.receita
-    const { valor, alerta } = c.indicadores[coluna]
-    return alerta ? null : valor
-  }
+  const valorDe = (c: Companhia) => valorNaOrdem(c, coluna, leitura)
   return [...companhias].sort((a, b) => {
     const x = valorDe(a)
     const y = valorDe(b)
@@ -56,6 +80,43 @@ export function ordenar(companhias: Companhia[], coluna: string, desc: boolean):
     if (y === null) return -1
     return desc ? y - x : x - y
   })
+}
+
+/** How many cells have a number the plain formula gives and the table does not stand by. */
+export const quantosRiscados = (companhias: Companhia[]) =>
+  companhias
+    .flatMap((c) => [celulaDe(c, 'receita'), ...Object.values(c.indicadores)])
+    .filter((celula) => celula.ingenuo !== undefined).length
+
+/**
+ * WHO WOULD BE AMONG THE FIRST IF NOBODY CHECKED, in the order and the direction on
+ * screen. When the ranking is redone they fall to the end of a table of 336 rows, which is
+ * the same as vanishing; this is the list that says where they went.
+ */
+export const riscadosDoTopo = (
+  companhias: Companhia[],
+  coluna: string,
+  desc: boolean,
+  quantos: number,
+) =>
+  coluna === 'empresa'
+    ? []
+    : ordenar(companhias, coluna, desc, 'ingenua')
+        .slice(0, quantos)
+        .filter((c) => celulaDe(c, coluna).ingenuo !== undefined)
+
+/**
+ * THE HEADLINE, OR `null` WHEN THE DATA DOES NOT SUPPORT IT: the best return on equity the
+ * plain formula finds, if it belongs to a company that lost money and owes more than it
+ * has. On the day a refreshed table puts somebody else there, the page opens with its
+ * ordinary title, and not with a sentence that stopped being true.
+ */
+export function manchete(companhias: Companhia[]) {
+  const [campea] = ordenar(companhias, 'retornoSobrePatrimonio', true, 'ingenua')
+  const { ingenuo, motivo } = campea.indicadores.retornoSobrePatrimonio
+  return ingenuo !== undefined && motivo === 'patrimonio-negativo' && (campea.lucro ?? 0) < 0
+    ? { campea, retorno: ingenuo, prejuizo: -campea.lucro! }
+    : null
 }
 
 /** The same date once: "YBRA3 YBRA4 até 24/01/2025", and not two sentences. */

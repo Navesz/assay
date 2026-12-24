@@ -1,4 +1,5 @@
-import { companhias, foraDoConjunto } from '@/conteudo/dados'
+import { companhias } from '@/conteudo/dados'
+import { foraDoConjunto } from '@/conteudo/fora'
 import type { Glossario as Textos } from '@/conteudo/indicadores'
 
 /** Only the reasons that are in some cell today: the others explain nothing on screen. */

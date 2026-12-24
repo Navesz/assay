@@ -17,7 +17,11 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ler = (...caminho) => readFileSync(join(RAIZ, ...caminho), 'utf8')
 const modulo = (nome) => import(pathToFileURL(join(RAIZ, 'ferramental', nome)).href)
 
-const dados = JSON.parse(ler('conteudo', 'empresas.json'))
+// Whoever is out is in a file of its own, because the first one goes whole to the browser.
+const dados = {
+  ...JSON.parse(ler('conteudo', 'empresas.json')),
+  foraDoConjunto: JSON.parse(ler('conteudo', 'fora.json')).foraDoConjunto,
+}
 const glossario = JSON.parse(ler('conteudo', 'indicadores.json'))
 const { comContagens, contagens } = await modulo('leiame.mjs')
 
@@ -53,16 +57,38 @@ test('a cell has a finite number or a reason, never both and never neither', () 
 
 test('every mark and every exclusion has its text', () => {
   const escritos = (lista) => new Set(lista.map((m) => m.chave))
-  const alertas = escritos(glossario.foraDaOrdem.alertas)
-  for (const { nome, indicadores } of dados.empresas) {
-    for (const { alerta } of Object.values(indicadores)) {
-      if (alerta) assert.ok(alertas.has(alerta), `${nome}: "${alerta}"`)
+  const textos = {
+    alerta: escritos(glossario.foraDaOrdem.alertas),
+    ressalva: escritos(glossario.ressalvas.lista),
+    correcao: escritos(glossario.correcoes),
+  }
+  for (const { nome, receitaRiscada = {}, indicadores } of dados.empresas) {
+    for (const celula of [receitaRiscada, ...Object.values(indicadores)]) {
+      for (const [marca, com] of Object.entries(textos)) {
+        if (celula[marca]) assert.ok(com.has(celula[marca]), `${nome}: "${celula[marca]}"`)
+      }
     }
   }
   const motivos = escritos(glossario.foraDoConjunto.motivos)
   for (const { nome, motivo } of dados.foraDoConjunto) {
     assert.ok(motivos.has(motivo), `${nome}: "${motivo}"`)
   }
+})
+
+test('a caveat is only on a company it is true of', () => {
+  let vistas = 0
+  for (const { nome, lucro, receita, indicadores } of dados.empresas) {
+    const { margemLiquida, margemOperacional, retornoSobrePatrimonio, alavancagem } = indicadores
+    if (margemLiquida.ressalva) {
+      assert.ok(lucro > 0 && lucro > margemOperacional.valor * receita, nome)
+      vistas++
+    }
+    if (retornoSobrePatrimonio.ressalva) {
+      assert.ok(retornoSobrePatrimonio.valor > 0.2 && alavancagem.valor > 5, nome)
+      vistas++
+    }
+  }
+  assert.ok(vistas > 0)
 })
 
 test('the ratios are the ones of the amounts next to them', () => {

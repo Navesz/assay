@@ -27,6 +27,13 @@ export function formatosDe(idioma: string, g: Grandezas) {
     year: 'numeric',
   })
 
+  // Three digits: "465 milhões", "1,37 bilhão". A sentence is no place for the fourth.
+  const extenso = new Intl.NumberFormat(idioma, {
+    notation: 'compact',
+    compactDisplay: 'long',
+    maximumSignificantDigits: 3,
+  })
+
   return {
     idioma,
     /** By the `unidade` of the glossary. */
@@ -50,6 +57,8 @@ export function formatosDe(idioma: string, g: Grandezas) {
       if (aoMenos(1e3)) return `${inteiro(valor / 1e3)} ${g.milhares}`
       return inteiro(valor)
     },
+    /** An amount inside a sentence. The plural is the `Intl`'s. */
+    porExtenso: (valor: number) => extenso.format(valor),
     data: (iso: string) => data.format(new Date(`${iso}T12:00:00Z`)),
   }
 }

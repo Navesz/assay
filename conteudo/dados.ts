@@ -7,11 +7,21 @@
  */
 import dados from './empresas.json'
 
-/** A number, or `null` with the reason. `alerta` marks one that is right and not comparable. */
+/**
+ * A number, or `null` with the reason.
+ *
+ * `alerta` marks one that is right and does not compete; `ressalva`, one that competes and
+ * has a "but". `ingenuo` is what the plain formula gives with nothing checked, there only
+ * when it is another number: struck out next to the `motivo` there is none, or next to the
+ * right one, with the `correcao` that was made.
+ */
 export type Indicador = {
   valor: number | null
+  ingenuo?: number
   motivo?: string
+  correcao?: string
   alerta?: string
+  ressalva?: string
   de?: string
   ate?: string
 }
@@ -31,18 +41,12 @@ export type Companhia = {
   base: string
   escala: string
   receita: number | null
+  /** The rest of the revenue's cell, when what was declared is not what is shown. */
+  receitaRiscada?: Pick<Indicador, 'ingenuo' | 'motivo' | 'correcao'>
   lucro: number | null
   patrimonio: number | null
   ativoTotal: number | null
   indicadores: Record<string, Indicador>
-}
-
-export type DeFora = {
-  cnpj: string
-  nome: string
-  exercicio: string
-  motivo: string
-  detalhe: string | null
 }
 
 const artefato = dados as {
@@ -53,14 +57,15 @@ const artefato = dados as {
   coletadoEm: string
   entregues: number
   empresas: Companhia[]
-  foraDoConjunto: DeFora[]
 }
 
 export const companhias = artefato.empresas
-export const foraDoConjunto = artefato.foraDoConjunto
 export const procedencia = {
   licenca: artefato.licenca,
   fonteUrl: artefato.fonteUrl,
   exercicio: artefato.exercicio,
+  /** The collection that brought these numbers. One that finds nothing new writes nothing. */
   coletadoEm: artefato.coletadoEm,
+  /** How many filed and are not in the table. Who they are is in `fora.ts`. */
+  foraDoConjunto: artefato.entregues - artefato.empresas.length,
 }
