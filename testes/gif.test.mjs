@@ -21,6 +21,7 @@ function descomprimir(bytes, quantos) {
   }
   for (;;) {
     let codigo = 0
+    assert.ok(bit + largura <= bytes.length * 8, 'the file ends before saying that it ended')
     for (let i = 0; i < largura; i++, bit++) codigo |= ((bytes[bit >> 3] >> (bit & 7)) & 1) << i
     if (codigo === LIMPAR) limpar()
     else if (codigo === FIM) break
