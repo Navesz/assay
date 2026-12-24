@@ -17,5 +17,12 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - run: time node ferramental/coletar.mjs --conferir
+      - run: |
+          node ferramental/coletar.mjs
+          git diff --stat
+          git diff -U0 conteudo/empresas.json | head -60
+          node ferramental/diferenca.mjs --corpo corpo.md; head -c 3000 corpo.md
+          node --version
+          node -p '[(225849347/191269874)**(1/4)-1, Math.pow(1.18,0.25)]'
       - run: node ferramental/vitrine.mjs --conferir
+        if: always()
