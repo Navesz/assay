@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { CAMINHOS, IDIOMAS, alternativas, site } from '@/conteudo/carregar'
+import { procedencia } from '@/conteudo/dados'
 
 /**
  * `force-static` is WHAT MAKES THIS FILE EXIST under `output: "export"`. A
@@ -23,8 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: endereco(CAMINHOS[idioma]),
     // CONTENT date, not `new Date()`. With `new Date()` the same commit
     // generates different bytes on every build, and a build that is not
-    // reproducible cannot be compared between two runs.
-    lastModified: site.meta.atualizadoEm,
+    // reproducible cannot be compared between two runs. The data is content too, and it
+    // changes without anybody touching `site.json`: whichever came last.
+    lastModified: [site.meta.atualizadoEm, procedencia.coletadoEm].sort().at(-1),
     changeFrequency: 'monthly',
     priority: 1,
     alternates: { languages: alternativas(endereco) },

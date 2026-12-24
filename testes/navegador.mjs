@@ -409,6 +409,10 @@ naAba('nobody gets to the naive reading by a link or by coming back', NOTEBOOK, 
   await aba.pedir('Page.reload')
   await aba.esperar(() => document.readyState === 'complete')
   assert.equal((await aba.rodar(naTabela, RETORNO)).marcada, 'conferida')
+  // The browser that fills forms back in is told not to do it with this one.
+  const lembrados = () =>
+    [...document.querySelectorAll('.chave input')].filter((i) => i.autocomplete !== 'off').length
+  assert.equal(await aba.rodar(lembrados), 0)
 })
 
 naAba('a number struck out at the top opens its receipt', CELULAR, async (aba) => {
@@ -423,8 +427,21 @@ naAba('a number struck out at the top opens its receipt', CELULAR, async (aba) =
   await aba.tecla('Escape')
   await aba.esperar(() => !document.querySelector('dialog'))
   // The focus goes back to the number in the list, and not to its row, 300 rows down.
-  assert.ok(await aba.rodar(() => document.activeElement.closest('.caidos') !== null))
-  assert.equal(await aba.rodar(() => document.querySelector('.painel-tabela').scrollTop), 0)
+  const naLista = () => ({
+    foco: document.activeElement.closest('.caidos') !== null,
+    rolado: document.querySelector('.painel-tabela').scrollTop,
+  })
+  assert.deepEqual(await aba.rodar(naLista), { foco: true, rolado: 0 })
+  // Also in a browser that does not focus a link that was tapped, which is Safari: there
+  // the `dialog` has nobody to give the focus back to.
+  await aba.rodar(() => {
+    document.activeElement.blur()
+    document.querySelector('.caidos a').click()
+  })
+  await aba.esperar(reciboNaTela)
+  await aba.tecla('Escape')
+  await aba.esperar(() => !document.querySelector('dialog'))
+  assert.deepEqual(await aba.rodar(naLista), { foco: true, rolado: 0 })
 })
 
 for (const pagina of PAGINAS) {

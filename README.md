@@ -86,9 +86,9 @@ profit above the operating result, or a return above 20% in a company that owes 
 five times its equity.
 
 The naive table is not this site's claim, and no picture of it can look like one: the notice
-is in the frame and on every row. No link opens it and no browser remembers it. The headline
-is written by the data, and on the day the data stops supporting it the page opens with
-another.
+is in the frame and on every row. No link opens it, and a reload is back to the assayed one.
+The headline is written by the data, and on the day the data stops supporting it the page
+opens with another.
 
 ## A receipt for every number
 

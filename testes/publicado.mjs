@@ -235,6 +235,15 @@ function verificar() {
   console.log('publicado · ✓ cada língua cita a outra')
 
   const lerDados = (nome) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', nome), 'utf8'))
+  // A new set of numbers under the date of the old one is a page no search engine reads again.
+  const datas = [...readFileSync(join(SAIDA, 'sitemap.xml'), 'utf8').matchAll(/<lastmod>([^<]+)/g)]
+  const { coletadoEm } = lerDados('empresas.json')
+  if (!datas.length || datas.some(([, data]) => data.slice(0, 10) < coletadoEm)) {
+    console.error(`publicado · ✗ o sitemap diz uma data anterior à dos dados, ${coletadoEm}`)
+    return 1
+  }
+  console.log('publicado · ✓ o sitemap não é mais velho que os dados')
+
   const baixados = scripts(join(SAIDA, '_next', 'static'))
   // The same search has to find who IS in the table: one that finds nobody proves nothing.
   const [{ cnpj: daTabela }] = lerDados('empresas.json').empresas

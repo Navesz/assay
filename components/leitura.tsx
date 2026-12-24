@@ -11,7 +11,9 @@ type Textos = Glossario['leitura']
  * always in sight, the arrow keys go from one to the other, and the browser does all of it.
  *
  * Which one is on is not kept anywhere, neither in the address nor in the browser. A link
- * that opened the naive one would be this site saying those numbers.
+ * that opened the naive one would be this site saying those numbers. `autoComplete` is for
+ * the browser that fills a form back in on a reload: it would move the switch, and the
+ * table, that starts checked, would be under a switch saying it is not.
  */
 export function ChaveDeLeitura({
   textos: l,
@@ -33,6 +35,7 @@ export function ChaveDeLeitura({
           <input
             type="radio"
             name="leitura"
+            autoComplete="off"
             className="sr-only"
             checked={leitura === qual}
             onChange={() => ler(qual)}
