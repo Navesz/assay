@@ -1,4 +1,4 @@
-// THE COUNTS OF THE README, WRITTEN BY WHOEVER COUNTED THEM.
+// THE NUMBERS OF THE README, WRITTEN BY WHOEVER COUNTED THEM.
 //
 // The README said 425 companies filed, 272 in the table and 13 left out, typed by
 // hand in five places, and the three numbers were from the day somebody typed them.
@@ -6,14 +6,38 @@
 //
 //   <!-- n:entregues -->675<!-- /n -->
 //
-// `coletar.mjs` rewrites them together with the data, and `testes/dados.test.mjs`
-// fails when the two disagree.
+// `coletar.mjs` rewrites them together with the data, and `testes/leiame.test.mjs`
+// fails when the two disagree. The first sentence is one of them, whole: it has two
+// numbers in it, and on the day it stops being true another one has to be there.
+//
+// NEVER AT THE START OF A LINE. There, Markdown takes the comment for a block of HTML, cuts
+// the paragraph in two and leaves the rest of the line without its bold and its links.
 
-import { quantosRiscados } from '../lib/tabela.ts'
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { formatosDe } from '../lib/formatos.ts'
+import { abertura, quantosRiscados } from '../lib/tabela.ts'
+
+const CONTEUDO = join(dirname(fileURLToPath(import.meta.url)), '..', 'conteudo')
+const lerIngles = (nome) => JSON.parse(readFileSync(join(CONTEUDO, 'en', nome), 'utf8'))
+
+/** What the page in English opens with, which is what the README opens with. */
+function aberturaEmIngles(empresas) {
+  const [glossario, { meta, home }] = [lerIngles('indicadores.json'), lerIngles('site.json')]
+  const f = formatosDe(meta.idioma, glossario.grandezas)
+  const { titulo, subtitulo } = abertura(empresas, glossario, home, f)
+  // The spaces of `Intl` do not break and do not show. In a file people edit they are a trap.
+  return [titulo, subtitulo].map((frase) => frase.replace(/\s/g, ' '))
+}
 
 /** Every number the README can ask for, from `empresas.json` and `fora.json` together. */
 export function contagens({ entregues, exercicio, empresas, foraDoConjunto }) {
+  const [manchete, explicacao] = aberturaEmIngles(empresas)
   const n = {
+    manchete,
+    explicacao,
     exercicio,
     entregues,
     publicadas: empresas.length,

@@ -1,8 +1,8 @@
 // THE DATA THAT IS IN THE REPOSITORY, looked at without the CVM.
 //
 // `testes/derivar.test.mjs` proves the rules on a sample. This one looks at the
-// artifact the page publishes: that no row breaks a rule the page writes down, that
-// the filers add up, and that the README and its image say the same numbers.
+// artifact the page publishes: that no row breaks a rule the page writes down, and that
+// the filers add up. The README and the pictures have files of their own.
 //
 // What it cannot see is whether the numbers are the CVM's. That is
 // `node ferramental/coletar.mjs --conferir`, which needs the network.
@@ -11,11 +11,10 @@ import { strict as assert } from 'node:assert'
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const ler = (...caminho) => readFileSync(join(RAIZ, ...caminho), 'utf8')
-const modulo = (nome) => import(pathToFileURL(join(RAIZ, 'ferramental', nome)).href)
 
 // Whoever is out is in a file of its own, because the first one goes whole to the browser.
 const dados = {
@@ -23,7 +22,6 @@ const dados = {
   foraDoConjunto: JSON.parse(ler('conteudo', 'fora.json')).foraDoConjunto,
 }
 const glossario = JSON.parse(ler('conteudo', 'indicadores.json'))
-const { comContagens, contagens } = await modulo('leiame.mjs')
 
 test('everybody who filed is on one side, once', () => {
   const cnpjs = [...dados.empresas, ...dados.foraDoConjunto].map((e) => e.cnpj)
@@ -101,39 +99,4 @@ test('the ratios are the ones of the amounts next to them', () => {
       assert.ok(Math.abs(retornoSobrePatrimonio.valor - lucro / patrimonio) < 1e-9, nome)
     }
   }
-})
-
-test('the README says the numbers of the data', () => {
-  const leiame = ler('README.md')
-  assert.equal(
-    comContagens(leiame, dados),
-    leiame,
-    'the README is behind the data: node ferramental/coletar.mjs rewrites both',
-  )
-  // Every reason somebody is out for has its line. A new one would leave the table
-  // of the README not adding up, with nobody told.
-  for (const motivo of new Set(dados.foraDoConjunto.map((f) => f.motivo))) {
-    assert.ok(leiame.includes(`<!-- n:${motivo} -->`), `the README does not count "${motivo}"`)
-  }
-})
-
-test('the counter of the README rewrites the number, the badge and a reason that is gone', () => {
-  const texto =
-    'badge/companies-1-x img.shields.io/badge/companies-1-6fd3b8 ' +
-    '<!-- n:entregues -->1<!-- /n --> <!-- n:motivo-extinto -->9<!-- /n -->'
-  const { entregues, publicadas } = contagens(dados)
-  assert.equal(
-    comContagens(texto, dados),
-    `badge/companies-1-x img.shields.io/badge/companies-${publicadas}-6fd3b8 ` +
-      `<!-- n:entregues -->${entregues}<!-- /n --> <!-- n:motivo-extinto -->0<!-- /n -->`,
-  )
-})
-
-test('the sample in the README is drawn from the data of today', async () => {
-  const { amostraDoLeiame } = await modulo('imagens.mjs')
-  assert.equal(
-    ler('docs', 'assets', 'assay-sample.svg'),
-    amostraDoLeiame(),
-    'the sample is behind the data: node ferramental/imagens.mjs',
-  )
 })

@@ -162,7 +162,8 @@ async function principal() {
   process.stderr.write(
     `coletar: ${entregues} entregaram · ${empresas.length} na tabela · ` +
       `${foraDoConjunto.length} de fora, com o motivo · exercício ${artefato.exercicio}\n` +
-      '  A amostra do README ainda é a anterior: node ferramental/imagens.mjs\n',
+      '  As imagens do README e o cartão podem ter ficado para trás:\n' +
+      '  npm run build && node ferramental/vitrine.mjs\n',
   )
   return 0
 }
