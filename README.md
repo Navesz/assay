@@ -85,10 +85,10 @@ leaves the ranking. A `*` stays in the ranking and says on its receipt what to l
 profit above the operating result, or a return above 20% in a company that owes more than
 five times its equity.
 
-The naive table is not this site's claim, and no picture of it can look like one: the notice
-is in the frame and on every row. No link opens it, and a reload is back to the assayed one.
-The headline is written by the data, and on the day the data stops supporting it the page
-opens with another.
+The naive table is not this site's claim, and a picture of it says so: the notice is in the
+frame and on every row. No link opens it, and a reload is back to the assayed one. The
+headline is written by the data, and on the day the data stops supporting it the page opens
+with another.
 
 ## A receipt for every number
 
@@ -223,7 +223,8 @@ FROM 'https://navesz.github.io/assay/data/empresas.csv';
 
 A number that was struck out is not in the CSV, because nobody reads a note before taking an
 average. It is in the JSON, inside the cell that explains it. The `esquema` field there is
-the version of the shape: it goes up when a field changes its name, its meaning, or goes.
+the version of the shape: it goes up when a field changes its name or its meaning, or goes
+away.
 
 ## What's in the table
 
@@ -296,8 +297,9 @@ The last two look at what was built, and not at what was written.
 error — they are 404s on the published site with everything green. So `testes/publicado.mjs`
 reads the built `out/` and fails any absolute path that does not start with the site's
 folder, with one document that fails and one that passes for each format. It also fails if a
-company that is not in the table is in the JavaScript. A site at the root
-of a domain reports `n/a` and leaves the denominator instead of collecting a free pass.
+company that is not in the table is in the JavaScript, or if the sitemap is older than the
+data. A site at the root of a domain reports `n/a` and leaves the denominator instead of
+collecting a free pass.
 
 **The browser.** `testes/navegador.mjs` opens `out/` in the Chrome that is already on the
 machine, headless, and uses it: the switch goes to the naive ranking and back with the
@@ -305,7 +307,7 @@ mouse, a finger and the keyboard, Tab and Enter sort every column and open a rec
 the focus back, a link with a receipt opens it again, the first screen of a phone has five
 companies with their numbers, and the English page has no Portuguese but names and filed
 labels. [axe](https://github.com/dequelabs/axe-core) looks at both languages, on a phone and on
-a desktop, with a receipt open and without. It is the one test dependency, because a list of
+a desktop, in both readings and with a receipt open. It is the one test dependency, because a list of
 accessibility rules is not something to write by hand; it is never sent to the visitor.
 
 Hooks are versioned, not local config:
