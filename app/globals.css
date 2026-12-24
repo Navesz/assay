@@ -572,8 +572,9 @@ body {
 }
 @media (max-width: 39.99rem) {
   html {
-    /* The bar and the head of the table, for the row the focus goes to. */
-    scroll-padding-top: calc(var(--altura-cabecalho) + 3.5rem);
+    /* The bar and the head of the table, three lines tall in Portuguese, for the row the
+       focus goes to. */
+    scroll-padding-top: calc(var(--altura-cabecalho) + 4.75rem);
   }
   .quadro,
   .moldura {

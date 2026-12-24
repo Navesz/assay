@@ -944,6 +944,11 @@ naAba('a receipt of a row the phone was not showing leaves one at it', CELULAR, 
     return top >= cabeca && bottom <= innerHeight
   }
   assert.ok(await aba.rodar(livre))
+  // Nor with the arrows, up a whole screen: this layout is also a computer zoomed in.
+  for (let n = 0; n < 16; n++) {
+    await aba.tecla('ArrowUp')
+    assert.ok(await aba.rodar(livre), `ArrowUp ${n + 1}`)
+  }
 })
 
 naAba('on a phone a tap sorts, opens, closes, and picks the indicator', CELULAR, async (aba) => {
