@@ -70,6 +70,9 @@ test('no line starts with a comment, which would cut the paragraph in two', () =
 
 test('the companies it names are still what it says of them', () => {
   const de = (codigo) => dados.empresas.find((e) => e.tickers.includes(codigo))
+  const noBalcao = dados.foraDoConjunto
+    .filter((e) => e.motivo === 'so-no-balcao')
+    .flatMap((e) => e.codigos)
   const citada = (nome) => assert.ok(LEIAME.includes(nome), `the README no longer names ${nome}`)
   for (const [nome, vale] of [
     ['TIM files it full of zeros', de('TIMS3')?.base === 'individual'],
@@ -78,6 +81,7 @@ test('the companies it names are still what it says of them', () => {
     ['Raízen closes in March', de('RAIZ4')?.exercicio.slice(5) === '03-31'],
     ['CSN typed `4030`', dados.empresas.some((e) => e.codigoDeclarado === '4030')],
     ['return on equity of Petrobras', /PETROBRAS/.test(de('PETR4')?.nome)],
+    ['MRS and Rumo Malha Norte', ['MRSA3', 'FRRN3B'].every((c) => noBalcao.includes(c))],
   ]) {
     citada(nome)
     assert.ok(vale, `"${nome}" is in the README and not in the data`)

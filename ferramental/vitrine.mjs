@@ -100,6 +100,10 @@ const naTabela = (coluna, quantas) =>
  * THE SWITCH, THERE AND BACK, starting and ending in the reading the page opens in: the first
  * frame is all there is in a place that does not play it, and it has to be one this site stands
  * by. Every frame of the naive one has the notice in it, on the frame and on each row.
+ *
+ * THE STILL IS THE LAST FRAME, for whoever turned movement off. It was the moment of the
+ * strokes, and stopped there it contradicts itself: Assayed on the switch, "not checked" on
+ * every row, and the company that would be in the top 10 still in first place.
  */
 async function gravarTroca(aba, { tela, diz }) {
   const dedo = tela === 'estreita'
@@ -186,7 +190,6 @@ async function gravarTroca(aba, { tela, diz }) {
   await trocar('conferida')
   // On the page the strokes stay for a blink before the rows go. Here they are read.
   await andar(640, { 640: 1500 })
-  const riscada = quadros.length - 1
   await andar(720)
   await conferir('conferida')
   await foto(3000)
@@ -197,7 +200,7 @@ async function gravarTroca(aba, { tela, diz }) {
   const prontos = quadros.map(({ cores, ms }) => ({ indices: indices(cores), ms }))
   return (texto) => [
     escreverGif({ largura, altura, paleta, quadros: prontos, texto }),
-    escreverPng(largura, altura, prontos[riscada].indices, { paleta, texto }),
+    escreverPng(largura, altura, prontos.at(-1).indices, { paleta, texto }),
   ]
 }
 

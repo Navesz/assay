@@ -508,7 +508,9 @@ export function Companhias({
         {cabeAoLado && (
           <div
             key={semCompanhia ?? chaveDe(naTela)}
-            className={chaveAberta || leitura === 'ingenua' ? 'impressora' : undefined}
+            className={
+              chaveAberta || semCompanhia || leitura === 'ingenua' ? 'impressora' : undefined
+            }
           >
             {vazio ? <SemRecibo {...vazio} /> : <Recibo {...papel} />}
           </div>

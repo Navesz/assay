@@ -7,9 +7,9 @@
 # one, and a person decides. It never merges, and it never writes on main.
 #
 # WHAT IT NEEDS FROM THE REPOSITORY, once and outside this file: Settings › Actions ›
-# General › "Allow GitHub Actions to create and approve pull requests". Without it the
-# branch goes up and `gh pr create` fails saying exactly that. No secret besides the token
-# every run already has.
+# General › "Allow GitHub Actions to create and approve pull requests". Without it
+# `gh pr create` fails saying exactly that, the branch that had gone up is taken back, and the
+# run ends red. No secret besides the token every run already has.
 #
 # GITHUB TURNS OFF THE SCHEDULE of a public repository after 60 days with no activity in
 # it, with an e-mail to whoever wrote the file. The `Run workflow` button turns it back on,
@@ -116,8 +116,13 @@ jobs:
           git add conteudo README.md docs/assets public/og.png public/og-en.png
           git commit --quiet --message "$TITULO"
           git push --quiet origin "$RAMO"
-          gh pr create --base main --head "$RAMO" --title "$TITULO" \
-            --body-file "$RUNNER_TEMP/corpo.md"
+          # A branch with no pull request is one nobody sees, and the search above does not
+          # either: the next Monday would leave another one beside it.
+          if ! gh pr create --base main --head "$RAMO" --title "$TITULO" \
+            --body-file "$RUNNER_TEMP/corpo.md"; then
+            git push --quiet origin --delete "$RAMO"
+            exit 1
+          fi
           # What this token opens does not start other workflows, and the two required
           # checks would wait forever. Starting one by hand is allowed.
           gh workflow run verificar.yml --ref "$RAMO"

@@ -1,6 +1,6 @@
 # assay
 
-**<!-- n:manchete -->Rank 334 companies listed in Brazil by return on equity, and the winner lost R$ 465 million.<!-- /n -->** <!-- n:explicacao -->By the formula it returned 62,343.8%: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt.<!-- /n -->
+**<!-- n:manchete -->Rank 334 companies from Brazil's stock exchange by return on equity, and the winner lost R$ 465 million.<!-- /n -->** <!-- n:explicacao -->By the formula, B100 S.A. returned 62,343.8%: a loss divided by negative equity comes out positive. Here that is struck out, and every number opens its receipt.<!-- /n -->
 
 **[Open the table](https://navesz.github.io/assay/en/)** ·
 [Take the data](#take-the-data) ·
@@ -11,7 +11,7 @@
     <source media="(prefers-reduced-motion: reduce) and (max-width: 640px)" srcset="docs/assets/assay-switch-phone.png">
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/assay-switch.png">
     <source media="(max-width: 640px)" srcset="docs/assets/assay-switch-phone.gif">
-    <img src="docs/assets/assay-switch.gif" alt="The table ranked by return on equity. The switch goes from Assayed to Naive, and other companies take the first places. It goes back: their numbers are struck out where they stand, each with its reason, and the rows fall out of the ranking.">
+    <img src="docs/assets/assay-switch.gif" alt="The table ranked by return on equity. By the plain formula, companies that lost money and owe more than they have would be in the top 10. In the Assayed reading their numbers are struck out and listed above the table, and the ranking is of the others.">
   </picture>
 </a>
 
@@ -25,9 +25,9 @@ owners after paying everything it owes. When it owes more than it has, that is a
 zero, and a loss divided by it comes out positive.
 
 assay does the plain sum, and then checks it. It covers
-six ratios for <!-- n:publicadas -->334<!-- /n --> companies on Brazil's stock exchange, worked
-out from the statements they filed with the securities regulator. There is no price in it and
-no advice.
+six ratios for <!-- n:publicadas -->334<!-- /n --> companies from Brazil's stock exchange,
+worked out from the statements they filed with the securities regulator. There is no price in
+it and no advice.
 
 ## What gets struck out
 
@@ -47,9 +47,9 @@ with its reason. Then the ranking is done again without them.
 In the last two the right number is known, and it stands next to the one struck out.
 
 Two marks go on numbers that are right. A `†` is a margin above 100%: it stays on screen and
-leaves the ranking. A `*` stays in the ranking and says on its receipt what to look at: a
-profit above the operating result, or a return above 20% in a company that owes more than
-five times its equity.
+leaves the ranking. A `*` stays in the ranking and says on its receipt what to look at. It is
+on the net margin and on the return on equity when the profit is above the operating result,
+and on a return above 20% in a company that owes more than five times its equity.
 
 The naive table is not this site's claim, and a picture of it says so: the notice is in the
 frame and on every row. No link opens it, and a reload is back to the assayed one.
@@ -118,6 +118,7 @@ FROM 'https://navesz.github.io/assay/data/empresas.csv';
 | columns | |
 |---|---|
 | `cnpj` `nome` `codigos` | who it is, by its tax number, its name and its trading codes |
+| `codigo_declarado` `codigos_encerrados` `encerrados_em` `mercado_declarado` `registro_cancelado_em` | why there is no code, and what else its registration says: what was typed instead of one, the codes that stopped trading and when, a market that is not the exchange, a registration the CVM cancelled |
 | `exercicio` `base` `escala` | the last day of the fiscal year, which statement, and whether the declared scale held |
 | `receita` `lucro` `patrimonio` `ativo_total` | revenue, profit, equity and total assets, in reais |
 | `margem_liquida` `margem_operacional` `retorno_sobre_patrimonio` `liquidez_corrente` `alavancagem` `crescimento_de_receita` | the six ratios. A percentage is a fraction: 0.22 is 22% |
@@ -177,7 +178,9 @@ a test, with rows copied from the filing that caused it:
   `VERSAO` is read.
 - **Which statement.** The consolidated one, when there is one. TIM files it full of zeros and
   Assaí files none, and both have the real numbers in the individual statement. That one is
-  then used for the whole series, and the row says so.
+  then used for the whole series, and the row says so. When only one year came in the kind of
+  statement a row uses, there is no growth rate, because it would compare a group with a
+  single company.
 - **Which account.** An account is its label, not its code. In a bank, `2.03` is not equity, so
   banks are left out. In an insurer, `3.05` is not the operating result, so that one cell is
   blank. A label the collector has never seen stops it.
@@ -186,10 +189,16 @@ a test, with rows copied from the filing that caused it:
   file twice, in its own filing and as the comparison column of the next one, and that is how
   the wrong declaration shows up.
 - **Which fiscal year.** Raízen closes in March. Each company is shown by its newest statement,
-  and the row gives the date when it is not the one most companies share.
-- **Which code.** It is typed by the company in its registration form. CSN typed `4030`. The
-  table shows what was typed instead of a code from somewhere else, and gives the date when
-  the form says that trading ended.
+  and the row gives the date when it is not the one most companies share. One that has not
+  filed this year's yet stays by the year before, and the row says that too: in December 2026
+  Ambipar had filed 2024 and not 2025.
+- **Who is in it.** The companies with a share on the exchange, by what they declare in their
+  registration form: the market, or a listing segment that only exists there. A share over the
+  counter does not count, whatever its code looks like: MRS and Rumo Malha Norte are from the
+  same market, and both are left out.
+- **Which code.** It is typed by the company in the same form. CSN typed `4030`. The table shows
+  what was typed instead of a code from somewhere else, and gives the date when the form says
+  that trading ended.
 - **No number where the formula breaks.** A loss divided by negative equity comes out as a
   positive return, and it used to put the worst losses at the top of the ranking. With equity
   at or below zero there is no return and no leverage; with revenue at or below zero there is
@@ -200,15 +209,21 @@ a test, with rows copied from the filing that caused it:
 |---|---|
 | source | Comissão de Valores Mobiliários — `dados.cvm.gov.br` |
 | statement | DFP, fiscal year ending <!-- n:exercicio -->2025-12-31<!-- /n --> unless the row says otherwise |
-| companies that filed | <!-- n:entregues -->687<!-- /n --> |
+| companies that filed | <!-- n:entregues -->687<!-- /n -->, <!-- n:atrasadas -->12<!-- /n --> of them only up to the year before |
 | companies in the table | **<!-- n:publicadas -->334<!-- /n -->**, <!-- n:individuais -->44<!-- /n --> of them by the individual statement |
+| — no share trading today, by their own form | <!-- n:sem-negociar -->6<!-- /n --> |
+| — registration cancelled by the CVM since | <!-- n:com-registro-cancelado -->7<!-- /n --> |
 | left out | <!-- n:fora -->353<!-- /n -->, each one named on the page with the reason |
 | — no share on the exchange, by its own form | <!-- n:sem-acao-em-bolsa -->293<!-- /n --> |
+| — shares over the counter, and none on the exchange | <!-- n:so-no-balcao -->19<!-- /n --> |
 | — a bank's chart of accounts | <!-- n:plano-de-banco -->20<!-- /n --> |
 | — no registration form this year | <!-- n:sem-ficha-cadastral -->16<!-- /n --> |
 | — stopped trading before the fiscal year | <!-- n:negociacao-encerrada -->5<!-- /n --> |
 | — statement filed with nothing but zeros | <!-- n:demonstracao-zerada -->0<!-- /n --> |
 | data licence | **ODbL-1.0**, share-alike |
+
+Every company in the table had a share on the exchange in the fiscal year it is shown by, or
+has had one since. Some have left, and the row gives the date.
 
 The counts in this file are written by the collector, and a test fails when they are not the
 ones in the data.
@@ -222,6 +237,11 @@ new it writes nothing, and the run is the record that somebody looked. When it d
 a pull request that lists, by name, who came in, who left, who changed its name, and every
 number that changed for the same fiscal year, with the old value and the new one. A person
 accepts it or not. The date on the page is the one of the last change.
+
+The tests do not have last week's numbers written in them, so a proposal that only brings new
+filings passes the gate. It fails, and says where, when the data stops agreeing with a sentence
+of this file, like the ones above about CSN or Raízen, or brings something the collector has
+never seen.
 
 ## What it deliberately does not have
 
@@ -255,8 +275,8 @@ What the gate checks, and how the pictures are made, is in [CONTRIBUTING.md](CON
 |---|---|---|
 | framework | Next 16, App Router, `output: "export"` | publishes to GitHub Pages with no server |
 | rendering | fully static | `og:image` has to exist for scrapers that run no JavaScript |
-| UI | shadcn, `base-nova` style, over `@base-ui/react` | no Radix |
-| styling | Tailwind 4 | comes with the preset |
+| UI | plain HTML elements: a table, links, radio buttons, `<details>` | the browser already does the focus, the keyboard and the names a screen reader says. A component that needs more has a base declared for it, shadcn in the `base-nova` style over `@base-ui/react`; the page uses none today |
+| styling | Tailwind 4 and one stylesheet | the table and the receipt are drawn in `app/globals.css` |
 | content | `conteudo/*.json` in Portuguese, `conteudo/en/*.json` in English, validated at build time | one contract for both: a text missing in one language kills the build, not the page |
 | data | `conteudo/empresas.json`, `conteudo/fora.json` and `conteudo/recibos.json`, derived from the CVM | regenerable from the source; the receipts are only downloaded when somebody heads for a number, and who was left out never is |
 | receipt | the browser's own `<dialog>` | keeps the focus, closes with Esc, and is not a dependency |

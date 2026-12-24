@@ -22,12 +22,53 @@ const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (...caminho) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', ...caminho), 'utf8'))
 const PASTA = new URL(lerJson('site.json').meta.urlBase).pathname
 const { empresas } = lerJson('empresas.json')
-const { celulaDe, manchete, ordenar, quantosRiscados, riscadosDoTopo } = await import(
+const { foraDoConjunto } = lerJson('fora.json')
+const { recibos } = lerJson('recibos.json')
+const { celulaDe, lugares, manchete, ordenar, quantosRiscados, riscadosDoTopo } = await import(
   pathToFileURL(join(RAIZ, 'lib', 'tabela.ts')).href
 )
-const { enderecoDoRecibo } = await import(pathToFileURL(join(RAIZ, 'lib', 'recibo.ts')).href)
+const { contaIngenua, enderecoDoRecibo } = await import(
+  pathToFileURL(join(RAIZ, 'lib', 'recibo.ts')).href
+)
+const { formatosDe } = await import(pathToFileURL(join(RAIZ, 'lib', 'formatos.ts')).href)
 const TEXTOS = { '/': lerJson('indicadores.json'), '/en/': lerJson('en', 'indicadores.json') }
 const PAGINAS = Object.keys(TEXTOS)
+
+/**
+ * THE COMPANIES AND THE NUMBERS COME FROM WHAT IS PUBLISHED, and none is written here. With
+ * Petrobras, Vale and their digits typed in, the week they file again the page would be
+ * right and this suite would be the one stopping it.
+ */
+const FORMATOS = {
+  '/': formatosDe('pt-BR', TEXTOS['/'].grandezas),
+  '/en/': formatosDe('en', TEXTOS['/en/'].grandezas),
+}
+const POR_RECEITA = ordenar(empresas, 'receita', true)
+const TODAS_AS_COLUNAS = ['receita', ...TEXTOS['/'].lista.map((i) => i.chave)]
+/** The biggest one where a condition holds: near the top of the table, so quick to get to. */
+const aMaior = (vale) => {
+  const achada = POR_RECEITA.find(vale)
+  assert.ok(achada, `nobody in the data is an example of ${vale}`)
+  return achada
+}
+const temNumero = (coluna) => (c) => {
+  const { valor, ingenuo } = celulaDe(c, coluna)
+  return valor !== null && ingenuo === undefined
+}
+/** With every number there and none of them corrected, and a code to be linked by. */
+const COMPLETAS = POR_RECEITA.filter(
+  (c) => c.tickers.length && TODAS_AS_COLUNAS.every((coluna) => temNumero(coluna)(c)),
+)
+const [COMPLETA, OUTRA_COMPLETA] = COMPLETAS
+const RECUSADA = aMaior(
+  (c) => c.tickers.length && celulaDe(c, 'retornoSobrePatrimonio').motivo === 'patrimonio-negativo',
+)
+/** A cell the way a page writes it. */
+const escrito = (pagina, c, coluna) => {
+  const { unidade } = TEXTOS[pagina].lista.find((i) => i.chave === coluna) ?? {}
+  const { valor } = celulaDe(c, coluna)
+  return unidade ? FORMATOS[pagina].indicador(valor, unidade) : FORMATOS[pagina].reais(valor)
+}
 
 const CELULAR = { largura: 390, altura: 844 }
 const NOTEBOOK = { largura: 1440, altura: 900 }
@@ -137,8 +178,9 @@ for (const pagina of PAGINAS) {
     async (aba) => {
       await aba.abrir(pagina)
       const colunas = ['receita', ...TEXTOS[pagina].lista.map((i) => i.chave)]
+      const { documento } = recibos[COMPLETA.cnpj].entregas.at(-1)
       for (const coluna of colunas) {
-        const chave = `#PETR3/${coluna}`
+        const chave = enderecoDoRecibo(COMPLETA, coluna)
         await aba.tocar(`a[href="${chave}"]`)
         await aba.esperar((c) => location.hash === c, chave)
         const recibo = await aba.esperar(reciboNaTela)
@@ -150,7 +192,10 @@ for (const pagina of PAGINAS) {
         assert.equal(recibo.parcelas, { receita: 1, alavancagem: 3 }[coluna] ?? 2, coluna)
         // A growth rate has two ends, and each came in a filing of its own.
         assert.equal(recibo.documentos.length, coluna === 'crescimentoDeReceita' ? 2 : 1, coluna)
-        assert.match(recibo.documentos[0], /^https:.*NumeroSequencialDocumento=155122$/)
+        assert.match(
+          recibo.documentos[0],
+          new RegExp(`^https:.*NumeroSequencialDocumento=${documento}$`),
+        )
         assert.equal(recibo.naCaixa, false)
       }
       // Seven numbers looked at are not seven steps back.
@@ -161,17 +206,17 @@ for (const pagina of PAGINAS) {
 
 naAba('a number that was refused opens a receipt that says why', NOTEBOOK, async (aba) => {
   await aba.abrir('/')
-  await abrirRecibo(aba, '#AALR3/retornoSobrePatrimonio')
+  await abrirRecibo(aba, enderecoDoRecibo(RECUSADA, RETORNO))
   const total = await aba.rodar(() => document.querySelector('.papel-total').innerText)
-  assert.match(total, /543,9%/)
   assert.match(total, /PL negativo/)
-  assert.ok(
-    await aba.rodar(() => document.querySelector('.papel-total s').textContent === '543,9%'),
-  )
+  const daria = FORMATOS['/'].indicador(contaIngenua(RETORNO, recibos[RECUSADA.cnpj]), 'porcento')
+  assert.equal(await aba.rodar(() => document.querySelector('.papel-total s').textContent), daria)
 })
 
 naAba('the address with a receipt opens it again, with the row in sight', NOTEBOOK, async (aba) => {
-  await aba.abrir('/#CSMG3/alavancagem')
+  // Out of the first screen of the panel, so that it has to be brought.
+  const longe = COMPLETAS.at(30)
+  await aba.abrir(`/${enderecoDoRecibo(longe, 'alavancagem')}`)
   const antes = await aba.esperar(reciboNaTela)
   const aVista = () => {
     const [linha, painel] = ['a[aria-current]', '.painel-tabela'].map((s) =>
@@ -184,14 +229,58 @@ naAba('the address with a receipt opens it again, with the row in sight', NOTEBO
   await aba.esperar(() => document.readyState === 'complete')
   const depois = await aba.esperar(reciboNaTela)
   assert.deepEqual(depois, antes)
-  assert.match(depois.empresa, /SANEAMENTO DE MINAS GERAIS/)
+  assert.equal(depois.empresa, longe.nome)
 })
 
 naAba('an address of nothing opens nothing', CELULAR, async (aba) => {
-  await aba.abrir('/#NADA3/receita')
+  await aba.abrir('/#data')
   assert.equal(await aba.rodar(reciboNaTela), null)
   assert.equal(await aba.rodar(() => document.querySelector('dialog')), null)
 })
+
+const BANCO = foraDoConjunto.find((e) => e.motivo === 'plano-de-banco' && e.codigos.length)
+
+for (const tela of [CELULAR, NOTEBOOK]) {
+  naAba(
+    `at ${tela.largura} the receipt of a company that is not in the table says why`,
+    tela,
+    async (aba) => {
+      // Printed to the end: a tap on paper that is still coming out lands somewhere else.
+      const papel = () => {
+        const p = [...document.querySelectorAll('.papel')].find((e) => e.checkVisibility())
+        return p?.closest('.impressora')?.getAnimations().length === 0 && p.innerText
+      }
+      const { foraDoConjunto: textos, recibo } = TEXTOS['/en/']
+      const { titulo } = textos.motivos.find((m) => m.chave === BANCO.motivo)
+      await aba.abrir(`/en/#${BANCO.codigos[0]}/margemLiquida`)
+      const dito = await aba.esperar(papel)
+      for (const parte of [BANCO.codigos[0], textos.naoEsta, BANCO.nome, titulo]) {
+        assert.ok(dito.includes(parte), `${parte} is not in: ${dito}`)
+      }
+      // The way out is the list, open and in sight, and nothing over it.
+      await aba.tocar('.papel .de-fora-link')
+      await aba.esperar((motivo) => {
+        const lista = document.getElementById(`fora-${motivo}`)
+        const { top } = lista.getBoundingClientRect()
+        return (
+          lista.checkVisibility() &&
+          top > 0 &&
+          top < innerHeight &&
+          !document.querySelector('dialog')
+        )
+      }, BANCO.motivo)
+
+      // A code nobody has is said too. Before, the example stayed there under that address.
+      await aba.rodar(() => {
+        location.hash = '#XXXX9/receita'
+      })
+      const deNinguem = await aba.esperar(
+        `(() => { const p = (${papel})(); return p && p.includes('XXXX9') && p })()`,
+      )
+      assert.ok(deNinguem.includes(recibo.semRecibo) && deNinguem.includes(recibo.desconhecido))
+    },
+  )
+}
 
 naAba('the lines that do not arrive are said, and asked for again', NOTEBOOK, async (aba) => {
   await aba.abrir('/')
@@ -201,13 +290,20 @@ naAba('the lines that do not arrive are said, and asked for again', NOTEBOOK, as
     downloadThroughput: -1,
     uploadThroughput: -1,
   })
-  await aba.rodar(() => {
-    location.hash = '#VALE3/margemLiquida'
-  })
+  await aba.rodar(
+    (c) => {
+      location.hash = c
+    },
+    enderecoDoRecibo(OUTRA_COMPLETA, 'margemLiquida'),
+  )
   const { falhou, denovo } = TEXTOS['/'].recibo
   await aba.esperar((t) => document.querySelector('.papel').innerText.includes(t), falhou)
   // What is known without the lines is already there.
-  assert.equal(await aba.rodar(() => document.querySelector('.papel-valor').textContent), '5,5%')
+  assert.ok(
+    (await aba.rodar(() => document.querySelector('.papel-valor').textContent)).startsWith(
+      escrito('/', OUTRA_COMPLETA, 'margemLiquida'),
+    ),
+  )
   await aba.pedir('Network.emulateNetworkConditions', {
     offline: false,
     latency: 0,
@@ -239,9 +335,10 @@ naAba(
     await aba.rodar(apertar, copiar)
     await aba.esperar((t) => document.querySelector('.papel').innerText.includes(t), copiado)
     const link = await aba.rodar(() => window.copiado)
-    // The one on display: the biggest company with this ratio struck out.
+    // The one on display: the winner of the headline, that has its proof beside it.
     const exemplo = enderecoDoRecibo(
-      empresas.find((c) => celulaDe(c, RETORNO).ingenuo !== undefined),
+      manchete(empresas)?.campea ??
+        empresas.find((c) => celulaDe(c, RETORNO).ingenuo !== undefined),
       RETORNO,
     )
     assert.equal(link, `${site.endereco}/en/${exemplo}`)
@@ -270,6 +367,7 @@ const naTabela = (coluna) => {
     marcada: document.querySelector('.chave :checked').parentElement.dataset.qual,
     // The words on the row that no crop of the naive table goes without.
     avisadas: [...document.querySelectorAll('.linha-ingenua')].filter(visivel).length,
+    linhas: [...document.querySelectorAll('.tabela tbody tr')].filter(visivel).length,
     motivos: [...document.querySelectorAll('.riscado + .so-conferida')].filter(visivel).length,
     riscado: riscado ? new DOMMatrix(getComputedStyle(riscado, '::after').transform).a === 1 : null,
     faixa: document.querySelector('.faixa').innerText.replace(/\s+/g, ' ').trim(),
@@ -312,11 +410,12 @@ for (const [como, tela, trocar] of [
     assert.equal(aoAbrir.marcada, 'conferida')
     assert.equal(aoAbrir.avisadas, 0)
     assert.equal(aoAbrir.motivos > 0, true)
-    assert.equal(aoAbrir.faixa, dizendo(leitura.riscados))
+    assert.equal(aoAbrir.faixa, `${dizendo(leitura.riscados)} ${leitura.convite}`)
 
     await trocar(aba, 'ingenua')
     const ingenua = await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
-    assert.equal(ingenua.avisadas, empresas.length, 'a row of the naive table with no notice')
+    assert.equal(ingenua.avisadas, ingenua.linhas, 'a row of the naive table with no notice')
+    assert.equal(ingenua.linhas, tela === CELULAR ? 20 : empresas.length)
     assert.equal(ingenua.motivos, 0)
     assert.equal(ingenua.riscado, false)
     assert.equal(ingenua.faixa, dizendo(leitura.avisoIngenua))
@@ -419,6 +518,97 @@ naAba('nobody gets to the naive reading by a link or by coming back', NOTEBOOK, 
   assert.equal(await aba.rodar(lembrados), 0)
 })
 
+naAba('who does not know what the switch is for is invited to it', CELULAR, async (aba) => {
+  await aba.abrir('/en/')
+  const convite = () => {
+    const { top, bottom } = document.querySelector('.convite').getBoundingClientRect()
+    return top > 0 && bottom < innerHeight
+  }
+  assert.ok(await aba.rodar(convite), 'the invitation is not on the first screen')
+  await aba.tocar('.convite')
+  await emLeitura(aba, 'ingenua', linhaDe(CAMPEA))
+  // The button is gone, and the focus is on the switch it moved: one arrow goes back.
+  assert.equal(await aba.rodar(() => document.querySelector('.convite')), null)
+  await aba.tecla('ArrowRight')
+  await emLeitura(aba, 'conferida', linhaDe(PRIMEIRA))
+  // From here on the list of who fell says what it said.
+  assert.equal(await aba.rodar(() => document.querySelector('.convite')), null)
+})
+
+const pesquisar = async (aba, texto) => {
+  await aba.rodar(() => {
+    const campo = document.querySelector('input[type=search]')
+    campo.focus()
+    campo.select()
+  })
+  await aba.pedir('Input.insertText', { text: texto })
+}
+
+naAba('a search does not promote anybody to the top 10', NOTEBOOK, async (aba) => {
+  await aba.abrir('/en/')
+  // Struck out in the revenue, by which the table is sorted when it opens, and far from the
+  // first places: alone on the screen, the page said it would be in the top 10.
+  const dez = ordenar(empresas, 'receita', true, 'ingenua').slice(0, 10)
+  const alguem = empresas.find((c) => c.receitaRiscada && !dez.includes(c))
+  const naLinha = () => ({
+    linhas: document.querySelectorAll('.tabela tbody tr').length,
+    caidos: [...document.querySelectorAll('.caidos a')].map((a) => a.hash),
+    lugar: getComputedStyle(document.querySelector('.tabela tbody th'), '::before').content,
+  })
+  const buscar = async (c, coluna) => {
+    await pesquisar(aba, c.tickers[0] ?? c.nome)
+    await aba.esperar(
+      (nome) => document.querySelector('.tabela .linha-nome')?.textContent === nome,
+      c.nome,
+    )
+    const visto = await aba.rodar(naLinha)
+    const lugar = lugares(empresas, coluna, true, 'conferida').get(c.cnpj)
+    // Its place in the whole ranking, and not the first one of a list of one.
+    if (lugar) assert.match(visto.lugar, new RegExp(`"${lugar}"`), c.nome)
+    return visto
+  }
+  if (alguem) assert.deepEqual((await buscar(alguem, 'receita')).caidos, [])
+  await buscar(COMPLETAS.at(25), 'receita')
+
+  // By return on equity: who would be there is still said, and who would not is not.
+  await aba.tocar('.tabela thead th:nth-child(5) button')
+  const doTopo = riscadosDoTopo(empresas, RETORNO, true, 10)
+  const foraDoTopo = empresas.find(
+    (c) => celulaDe(c, RETORNO).ingenuo !== undefined && !doTopo.includes(c),
+  )
+  assert.deepEqual((await buscar(foraDoTopo, RETORNO)).caidos, [])
+  const { caidos } = await buscar(doTopo[0], RETORNO)
+  assert.ok(caidos.includes(enderecoDoRecibo(doTopo[0], RETORNO)))
+})
+
+for (const pagina of PAGINAS) {
+  naAba(`${pagina} a search for a bank finds out why it is not there`, CELULAR, async (aba) => {
+    await aba.abrir(pagina)
+    const { foraDoConjunto: textos, rotulos } = TEXTOS[pagina]
+    for (const [busca, empresa] of [
+      [BANCO.codigos[0].toLowerCase(), BANCO],
+      // The way people write it. In the register of the CVM it is "BCO BRASIL S.A.".
+      ['banco do brasil', foraDoConjunto.find((e) => e.nome === 'BCO BRASIL S.A.')],
+    ]) {
+      if (!empresa) continue
+      await pesquisar(aba, busca)
+      const nota = await aba.esperar(
+        `(() => { const n = document.querySelector('.de-fora')?.innerText;
+          return n?.includes(${JSON.stringify(empresa.nome)}) && n })()`,
+      )
+      const { titulo } = textos.motivos.find((m) => m.chave === empresa.motivo)
+      assert.ok(nota.includes(textos.naoEsta) && nota.includes(titulo), nota)
+    }
+    // Nobody at all, on either side: that and nothing else.
+    await pesquisar(aba, 'nenhuma tem este nome')
+    await aba.esperar(
+      (t) => document.querySelector('.painel-tabela').innerText.includes(t),
+      rotulos.vazio,
+    )
+    assert.equal(await aba.rodar(() => document.querySelector('.de-fora')), null)
+  })
+}
+
 naAba('a number struck out at the top opens its receipt', CELULAR, async (aba) => {
   await aba.abrir('/en/')
   await aba.tocar('.chave [data-qual=ingenua]')
@@ -466,6 +656,13 @@ for (const pagina of PAGINAS) {
       minimumFractionDigits: 1,
     }).format(achado.retorno)
     assert.ok(subtitulo.includes(porcento), `${subtitulo} without ${porcento}`)
+    // Whose it is, and the number opens the receipt that proves it.
+    assert.ok(subtitulo.includes(achado.campea.nome), subtitulo)
+    const link = await aba.rodar(() => {
+      const a = document.querySelector('h1 + p a')
+      return [a.textContent, a.hash]
+    })
+    assert.deepEqual(link, [porcento, enderecoDoRecibo(achado.campea, RETORNO)])
     assert.ok(!/[{}]/.test(titulo + subtitulo))
   })
 }
@@ -510,6 +707,8 @@ for (const pagina of PAGINAS) {
 naAba('Tab and Enter sort every column, both ways', NOTEBOOK, async (aba) => {
   await aba.abrir('/en/')
   await aba.rodar(() => document.querySelector('input[type=search]').focus())
+  await aba.tecla('Tab') // the invitation to the other reading
+  assert.equal(await aba.rodar(() => document.activeElement.className), 'convite')
   await aba.tecla('Tab') // the panel, that scrolls with the arrows
   const colunas = await aba.rodar(() => document.querySelectorAll('.tabela thead th').length)
   assert.equal(colunas, 8)
@@ -548,23 +747,24 @@ naAba(
     await aba.abrir('/')
     await aba.rodar(() => [...document.querySelectorAll('.tabela thead button')].at(-1).focus())
     await aba.tecla('Tab')
-    assert.equal(await aba.rodar(focoEm), '#PETR3/receita')
+    const em = (linha, coluna) => enderecoDoRecibo(POR_RECEITA.at(linha), coluna)
+    assert.equal(await aba.rodar(focoEm), em(0, 'receita'))
     for (const [tecla, chega, modificador] of [
-      ['ArrowRight', '#PETR3/margemLiquida'],
-      ['ArrowDown', '#49115815000105/margemLiquida'], // JBS N.V. declared no code
-      ['End', '#49115815000105/crescimentoDeReceita'],
-      ['ArrowRight', '#49115815000105/crescimentoDeReceita'],
-      ['ArrowUp', '#PETR3/crescimentoDeReceita'],
-      ['ArrowUp', '#PETR3/crescimentoDeReceita'],
-      ['Home', '#PETR3/receita'],
-      ['PageDown', '#GGBR3/receita'],
-      ['PageUp', '#PETR3/receita'],
-      ['ArrowLeft', '#PETR3/receita'],
-      ['End', null, 2],
-      ['Home', '#PETR3/receita', 2],
+      ['ArrowRight', em(0, 'margemLiquida')],
+      ['ArrowDown', em(1, 'margemLiquida')],
+      ['End', em(1, 'crescimentoDeReceita')],
+      ['ArrowRight', em(1, 'crescimentoDeReceita')],
+      ['ArrowUp', em(0, 'crescimentoDeReceita')],
+      ['ArrowUp', em(0, 'crescimentoDeReceita')],
+      ['Home', em(0, 'receita')],
+      ['PageDown', em(10, 'receita')],
+      ['PageUp', em(0, 'receita')],
+      ['ArrowLeft', em(0, 'receita')],
+      ['End', em(-1, 'crescimentoDeReceita'), 2],
+      ['Home', em(0, 'receita'), 2],
     ]) {
       await aba.tecla(tecla, modificador)
-      if (chega) assert.equal(await aba.rodar(focoEm), chega, tecla)
+      assert.equal(await aba.rodar(focoEm), chega, tecla)
     }
     // Row by row, up and down a whole screen, the focused number comes out from under the
     // head and from over the hint: its corners are its own, and not of something on top.
@@ -596,7 +796,7 @@ naAba(
     const recibo = await aba.esperar(reciboNaTela)
     assert.equal(recibo.titulo, 'Margem líquida')
     // Beside the table the focus stays on the number, to go on to the next one.
-    assert.equal(await aba.rodar(focoEm), '#PETR3/margemLiquida')
+    assert.equal(await aba.rodar(focoEm), em(0, 'margemLiquida'))
     // One stop for two thousand links: the next Tab leaves the table, and then gets to the paper.
     await aba.tecla('Tab')
     assert.ok(await aba.rodar(() => !document.activeElement.closest('.tabela')))
@@ -616,14 +816,14 @@ naAba(
   CELULAR,
   async (aba) => {
     await aba.abrir('/en/')
-    await aba.rodar(() => document.querySelector('a[href="#VALE3/receita"]').focus())
-    await aba.tecla('ArrowRight')
-    const chave = '#VALE3/retornoSobrePatrimonio' // the others are not on the screen
+    const [daReceita, chave] = ['receita', RETORNO].map((c) => enderecoDoRecibo(COMPLETA, c))
+    await aba.rodar((c) => document.querySelector(`a[href="${c}"]`).focus(), daReceita)
+    await aba.tecla('ArrowRight') // to the only other one on the screen
     assert.equal(await aba.rodar(focoEm), chave)
     await aba.tecla('Enter')
     const recibo = await aba.esperar(reciboNaTela)
     assert.equal(recibo.naCaixa, true)
-    assert.equal(recibo.valor, '6.3%')
+    assert.ok(recibo.valor.startsWith(escrito('/en/', COMPLETA, RETORNO)), recibo.valor)
     // The focus is inside and stays inside, all the way around.
     for (let n = 0; n < 8; n++) {
       await aba.tecla('Tab')
@@ -649,7 +849,7 @@ for (const pagina of PAGINAS) {
       await aba.abrir(pagina)
       const linhas = await aba.rodar(() =>
         [...document.querySelectorAll('.tabela tbody tr')]
-          .filter((tr) => tr.getBoundingClientRect().bottom <= innerHeight)
+          .filter((tr) => tr.checkVisibility() && tr.getBoundingClientRect().bottom <= innerHeight)
           .map((tr) =>
             [...tr.querySelectorAll('a')]
               .filter((a) => {
@@ -665,12 +865,93 @@ for (const pagina of PAGINAS) {
   )
 }
 
+/** A swipe up, from one height of the screen to another, by one finger. */
+const deslizar = async (aba, de, ate) => {
+  const toque = (type, y) =>
+    aba.pedir('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 195, y }] : [] })
+  await toque('touchStart', de)
+  for (let y = de - 40; y >= ate; y -= 40) await toque('touchMove', y)
+  await toque('touchEnd')
+}
+
+for (const pagina of PAGINAS) {
+  naAba(
+    `${pagina} a thumb on the table goes past it, to the rest of the page`,
+    CELULAR,
+    async (aba) => {
+      await aba.abrir(pagina)
+      // In the lower half, where a thumb is, and where the table is on the first screen. As a
+      // box of its own it kept every one of these swipes to itself.
+      const parada = () => scrollY
+      for (let n = 0; n < 5; n++) {
+        const antes = await aba.rodar(parada)
+        await deslizar(aba, 750, 250)
+        await aba.esperar((y) => scrollY > y + 200, antes)
+      }
+      const altura = await aba.rodar(
+        () => document.querySelector('#data').getBoundingClientRect().top + scrollY,
+      )
+      assert.ok(altura < 844 * 12, `the files are ${altura}px down`)
+    },
+  )
+}
+
+naAba(
+  'on a phone the first rows come alone, and the others when asked for',
+  CELULAR,
+  async (aba) => {
+    await aba.abrir('/en/')
+    const naTela = () => {
+      const linhas = [...document.querySelectorAll('.tabela tbody tr')]
+      return {
+        quantas: linhas.filter((l) => l.checkVisibility()).length,
+        botao: document.querySelector('.mostrar')?.checkVisibility() ?? false,
+      }
+    }
+    assert.deepEqual(await aba.rodar(naTela), { quantas: 20, botao: true })
+    // The head follows the page, under the bar of the site.
+    await aba.rodar(() => scrollTo(0, 1000))
+    const cabeca = () => [
+      Math.round(document.querySelector('.tabela thead th').getBoundingClientRect().top),
+      Math.round(document.querySelector('.cabecalho-fixo').getBoundingClientRect().bottom),
+    ]
+    const [topo, barra] = await aba.rodar(cabeca)
+    assert.equal(topo, barra)
+
+    const antes = await aba.rodar(() => {
+      document.querySelector('.mostrar').scrollIntoView({ block: 'center' })
+      return scrollY
+    })
+    await aba.tocar('.mostrar')
+    assert.deepEqual(await aba.rodar(naTela), { quantas: empresas.length, botao: false })
+    // Where the button was there is the first of the new ones, with the focus.
+    assert.equal(await aba.rodar(focoEm), enderecoDoRecibo(POR_RECEITA[20], 'receita'))
+    assert.equal(await aba.rodar(() => scrollY), antes)
+  },
+)
+
+naAba('a receipt of a row the phone was not showing leaves one at it', CELULAR, async (aba) => {
+  const longe = enderecoDoRecibo(COMPLETAS.at(60), 'receita')
+  await aba.abrir(`/${longe}`)
+  await aba.esperar(reciboNaTela)
+  await aba.tocar('.papel-fechar')
+  await aba.esperar(() => !document.querySelector('dialog'))
+  assert.equal(await aba.rodar(focoEm), longe)
+  // Whole, and not under the head that is stuck to the top.
+  const livre = () => {
+    const { top, bottom } = document.activeElement.getBoundingClientRect()
+    const cabeca = document.querySelector('.tabela thead th').getBoundingClientRect().bottom
+    return top >= cabeca && bottom <= innerHeight
+  }
+  assert.ok(await aba.rodar(livre))
+})
+
 naAba('on a phone a tap sorts, opens, closes, and picks the indicator', CELULAR, async (aba) => {
   await aba.abrir('/')
   const primeira = () => document.querySelector('.tabela tbody a').hash
   await aba.tocar('.tabela thead th:nth-child(5) button')
   await aba.esperar(() => document.querySelector('th:nth-child(5)').ariaSort === 'descending')
-  assert.notEqual(await aba.rodar(primeira), '#PETR3/receita')
+  assert.equal(await aba.rodar(primeira), enderecoDoRecibo(PRIMEIRA, 'receita'))
 
   // Another indicator: it takes the column and the order with it, and only two are shown.
   await aba.tocar('.escolha label:nth-of-type(1)')
@@ -702,11 +983,12 @@ naAba(
   'a receipt that came with the address closes without leaving the site',
   CELULAR,
   async (aba) => {
-    await aba.abrir('/#VALE3/receita')
+    const chave = enderecoDoRecibo(COMPLETA, 'receita')
+    await aba.abrir(`/${chave}`)
     await aba.esperar(reciboNaTela)
     await aba.tocar('.papel-fechar')
     await aba.esperar(() => !document.querySelector('dialog') && location.hash === '')
-    assert.equal(await aba.rodar(focoEm), '#VALE3/receita')
+    assert.equal(await aba.rodar(focoEm), chave)
     assert.equal(await aba.rodar(() => location.pathname), `${PASTA}/`)
   },
 )
@@ -716,7 +998,7 @@ naAba(
   NOTEBOOK,
   async (aba) => {
     await aba.abrir('/')
-    await aba.tocar('a[href="#VALE3/receita"]')
+    await aba.tocar(`a[href="${enderecoDoRecibo(COMPLETA, 'receita')}"]`)
     assert.equal((await aba.esperar(reciboNaTela)).naCaixa, false)
     await aba.pedir('Emulation.setDeviceMetricsOverride', {
       width: 1024,
@@ -738,7 +1020,17 @@ naAba('a click does not move the table under the finger of who clicked', NOTEBOO
   await aba.rodar(() => {
     document.querySelector('.painel-tabela').scrollTop = 400
   })
-  await aba.tocar('a[href="#ASAI3/margemLiquida"]')
+  // Whichever is in the middle of the panel now.
+  const chave = await aba.rodar(() => {
+    const { left, right, top, bottom } = document
+      .querySelector('.painel-tabela')
+      .getBoundingClientRect()
+    return document
+      .elementFromPoint((left + right) / 2, (top + bottom) / 2)
+      .closest('tr')
+      .querySelector('a').hash
+  })
+  await aba.tocar(`a[href="${chave}"]`)
   await aba.esperar(reciboNaTela)
   assert.equal(await aba.rodar(rolado), 400)
 })
@@ -769,15 +1061,28 @@ naAba('the English page has no Portuguese but names and filed labels', NOTEBOOK,
   assert.deepEqual(await suspeitos(), [])
   // The receipts bring texts the table does not have: one of each kind of column, one
   // refused, one with another scale, one with another chart of accounts.
-  for (const [chave, traz = ''] of [
-    ...TEXTOS['/'].lista.map((i) => [`#PETR3/${i.chave}`]),
-    ['#PETR3/receita'],
-    ['#AALR3/retornoSobrePatrimonio', 'Negative equity'],
-    ['#PDTC3/receita', 'declared in R$, read in R$ thousand'],
-    ['#IRBR3/margemOperacional', 'Another account'],
-    ['#IRBR3/crescimentoDeReceita', '2022 another account'],
-    ['#NEXP3/margemLiquida', '16,320.2%†'],
-  ]) {
+  const en = TEXTOS['/en/']
+  const com = (campo, valor) => (c) =>
+    TODAS_AS_COLUNAS.some((coluna) => celulaDe(c, coluna)[campo] === valor)
+  const casos = [
+    ...TODAS_AS_COLUNAS.map((coluna) => [COMPLETA, coluna, '']),
+    // One of each thing a receipt can say, in whoever has it today.
+    ...[
+      ...en.semNumero.motivos.map((m) => ['motivo', m.chave, m.texto]),
+      ...en.foraDaOrdem.alertas.map((a) => ['alerta', a.chave, a.texto]),
+      ...en.correcoes.map((c) => ['correcao', c.chave, c.texto]),
+      ...en.ressalvas.lista.map((r) => ['ressalva', r.chave, r.texto]),
+    ].flatMap(([campo, valor, texto]) => {
+      const c = POR_RECEITA.find(com(campo, valor))
+      if (!c) return []
+      return [[c, TODAS_AS_COLUNAS.find((coluna) => celulaDe(c, coluna)[campo] === valor), texto]]
+    }),
+  ]
+  assert.ok(casos.length > TODAS_AS_COLUNAS.length + 5)
+  const fimIgnorado = empresas.find((c) => c.fimIgnorado.length)
+  if (fimIgnorado) casos.push([fimIgnorado, 'receita', 'gives no end of listing'])
+  for (const [companhia, coluna, traz] of casos) {
+    const chave = enderecoDoRecibo(companhia, coluna)
     await abrirRecibo(aba, chave)
     const papel = await aba.rodar(() => document.querySelector('.papel').innerText)
     assert.ok(papel.replace(/\s+/g, ' ').toLowerCase().includes(traz.toLowerCase()), chave)
@@ -786,7 +1091,7 @@ naAba('the English page has no Portuguese but names and filed labels', NOTEBOOK,
 })
 
 naAba('each page links to the other, and an open receipt goes along', NOTEBOOK, async (aba) => {
-  await aba.abrir('/#VALE3/liquidezCorrente')
+  await aba.abrir(`/${enderecoDoRecibo(COMPLETA, 'liquidezCorrente')}`)
   const emPortugues = await aba.esperar(reciboNaTela)
   await aba.tocar('header nav a')
   await aba.esperar(() => document.documentElement?.lang === 'en')
@@ -881,15 +1186,29 @@ for (const pagina of PAGINAS) {
         assert.deepEqual(await examinar(aba), [], 'in the naive reading')
         await aba.tocar('.chave [data-qual=conferida]')
         await emLeitura(aba, 'conferida', linhaDe(PRIMEIRA))
-        await abrirRecibo(aba, '#BRKM3/retornoSobrePatrimonio')
+        await abrirRecibo(aba, enderecoDoRecibo(RECUSADA, RETORNO))
         assert.deepEqual(await examinar(aba), [], 'with a receipt open')
+        await aba.rodar((codigo) => {
+          location.hash = `#${codigo}/receita`
+        }, BANCO.codigos[0])
+        await aba.esperar(() => document.querySelector('.papel .de-fora-link') !== null)
+        assert.deepEqual(await examinar(aba), [], 'with the receipt of nobody')
+        await aba.rodar(() => {
+          location.hash = ''
+        })
+        await aba.esperar(() => !document.querySelector('dialog'))
+        await pesquisar(aba, BANCO.nome)
+        await aba.esperar(() => document.querySelector('.de-fora') !== null)
+        assert.deepEqual(await examinar(aba), [], 'with a search for who is not there')
       },
     )
   }
 }
 
 naAba('nothing sticks out of the side of the page, at any width', NOTEBOOK, async (aba) => {
-  await aba.abrir('/#IRBR3/crescimentoDeReceita')
+  // The longest one there is: a rate with two filings, and what was left out of it.
+  const longo = POR_RECEITA.find((c) => c.indicadores.crescimentoDeReceita.correcao) ?? COMPLETA
+  await aba.abrir(`/${enderecoDoRecibo(longo, 'crescimentoDeReceita')}`)
   for (const width of [1920, 1440, 1360, 1024, 820, 640, 390, 320]) {
     await aba.pedir('Emulation.setDeviceMetricsOverride', {
       width,
@@ -973,7 +1292,7 @@ naAba(
   { ...NOTEBOOK, movimento: false },
   async (aba) => {
     await aba.abrir('/')
-    await abrirRecibo(aba, '#VALE3/receita')
+    await abrirRecibo(aba, enderecoDoRecibo(COMPLETA, 'receita'))
     const animacao = () => getComputedStyle(document.querySelector('.impressora')).animationName
     assert.equal(await aba.rodar(animacao), 'none')
     await aba.pedir('Emulation.setEmulatedMedia', {

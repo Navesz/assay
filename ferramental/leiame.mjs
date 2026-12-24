@@ -44,6 +44,13 @@ export function contagens({ entregues, exercicio, empresas, foraDoConjunto }) {
     fora: foraDoConjunto.length,
     individuais: empresas.filter((e) => e.base === 'individual').length,
     riscados: quantosRiscados(empresas),
+    // Whoever is shown by the statement of the year before, on either side.
+    atrasadas: [...empresas, ...foraDoConjunto].filter(
+      (e) => e.exercicio.slice(0, 4) < exercicio.slice(0, 4),
+    ).length,
+    // In the table by the year shown, and gone since.
+    'sem-negociar': empresas.filter((e) => !e.tickers.length && e.encerrados.length).length,
+    'com-registro-cancelado': empresas.filter((e) => e.registroCanceladoEm).length,
     'com-crescimento': empresas.filter((e) => e.indicadores.crescimentoDeReceita.valor !== null)
       .length,
   }
