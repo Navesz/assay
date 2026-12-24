@@ -23,4 +23,5 @@ package-lock.json
 # passaria a medir a saida do formatador em vez do que ele foi escrito para
 # medir. Mesmo argumento do `mcp/rules.generated.json` no rebar.
 conteudo/empresas.json
+conteudo/fora.json
 conteudo/recibos.json

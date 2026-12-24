@@ -9,7 +9,7 @@
 // `coletar.mjs` rewrites them together with the data, and `testes/dados.test.mjs`
 // fails when the two disagree.
 
-/** Every number the README can ask for, from the artifact. */
+/** Every number the README can ask for, from `empresas.json` and `fora.json` together. */
 export function contagens({ entregues, exercicio, empresas, foraDoConjunto }) {
   const n = {
     exercicio,

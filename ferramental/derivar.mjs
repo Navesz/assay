@@ -24,6 +24,10 @@
 //      its newest statement is in the file of the following year.
 //   7. THE TRADING CODE IS TYPED BY THE COMPANY. CSN typed "4030".
 //
+// THE NUMBER A RULE THROWS AWAY IS KEPT, under `ingenuo`: what the plain formula gives
+// over the same filed lines when nobody checks anything. The page shows it struck out,
+// next to what stands in its place. It is never a value: `valor` is the only one.
+//
 // Next to the dataset comes the RECEIPT of each row: the lines as they were filed and
 // the number of the filing they came in. The page shows it when somebody opens a
 // number, and redoes the arithmetic from there. `testes/recibo.test.mjs` holds the two
@@ -385,6 +389,29 @@ function divisao(a, b, impedimento) {
   return motivo ? vazio(motivo) : cheio(a.valor / b.valor)
 }
 
+// ── the same formula with nothing checked ─────────────────────────────────
+
+/** The digits of a line in the scale the company declared, whatever its label says. */
+function semConferir(demonstracao, nome) {
+  const linha = linhaDe(demonstracao, nome)
+  // Two values for one account: there is no single sum to do, checked or not.
+  if (!linha || linha.outroValor !== undefined) return null
+  return linha.valor * ESCALAS[demonstracao.escala]
+}
+
+/**
+ * A result with the number the plain formula gives, when that is another number.
+ * `Infinity` and `NaN` are not: with no revenue the formula gives nothing at all, and
+ * a cell that would be blank anyway has nothing to strike out.
+ */
+const comIngenuo = (resultado, ingenuo) =>
+  ingenuo === null || !Number.isFinite(ingenuo) || ingenuo === resultado.valor
+    ? resultado
+    : { ...resultado, ingenuo }
+
+const razaoIngenua = (parcelas, divisor) =>
+  [...parcelas, divisor].includes(null) ? null : parcelas.reduce((a, b) => a + b) / divisor
+
 /**
  * A profit bigger than the whole revenue did not come from the revenue, and a loss
  * bigger than it does not measure the operation either. The number is right, so it
@@ -394,6 +421,29 @@ function margem(resultado, receita) {
   const m = divisao(resultado, receita, semReceita)
   return m.valor !== null && Math.abs(m.valor) > 1 ? { ...m, alerta: 'maior-que-a-receita' } : m
 }
+
+/**
+ * TWO NUMBERS THAT ARE RIGHT AND ASK FOR A SECOND LOOK. They stay in the ranking; the
+ * mark takes the warning of the glossary to the company it is about.
+ *
+ * A profit above the operating result: 3.11 is 3.05 plus the financial result, the tax
+ * and what was discontinued, so the difference came from one of those three.
+ *
+ * A high return over a small equity. The two limits are a choice, and the text of the
+ * page says them: more than 20% a year, owing more than five times the equity.
+ */
+function comRessalva(margemLiquida, lucro, operacional) {
+  const alem = lucro.valor > 0 && operacional.valor !== null && lucro.valor > operacional.valor
+  return alem && margemLiquida.valor !== null && !margemLiquida.alerta
+    ? { ...margemLiquida, ressalva: 'alem-da-operacao' }
+    : margemLiquida
+}
+const RETORNO_ALTO = 0.2
+const DIVIDA_ALTA = 5
+const comBasePequena = (retorno, alavancagem) =>
+  retorno.valor > RETORNO_ALTO && alavancagem.valor > DIVIDA_ALTA
+    ? { ...retorno, ressalva: 'patrimonio-pequeno' }
+    : retorno
 
 const ANOS_DE_CRESCIMENTO = 5
 
@@ -409,8 +459,27 @@ const anosEntre = (de, ate) =>
  * ONLY THE YEARS WITH THE LABEL OF THE NEWEST ONE. IRB's 3.01 was "Receitas das
  * Operações" until 2022 and insurance revenue under IFRS 17 from 2023 on. They are
  * two measures under one code, and a rate across the two is a rate of nothing.
+ *
+ * `declarada` is the same revenue before the label and the scale were looked at, and
+ * what the plain formula would use.
  */
 export function crescimentoDe(receitas) {
+  const conferido = crescimentoConferido(receitas)
+  const [primeira, ultima] = [receitas.slice(-ANOS_DE_CRESCIMENTO)[0], receitas.at(-1)]
+  // A revenue that ended in zero fell 100%, and that is what happened: the cell has no
+  // rate because there is no base, but the formula is not telling a lie to strike out.
+  if (!primeira.declarada || !ultima.declarada || primeira === ultima) return conferido
+  const anos = anosEntre(primeira.refer, ultima.refer)
+  const resultado = comIngenuo(
+    conferido,
+    (ultima.declarada / primeira.declarada) ** (1 / anos) - 1,
+  )
+  if (resultado.valor === null || resultado.ingenuo === undefined) return resultado
+  const outraEscala = receitas.some((r) => r.valor !== null && r.valor !== r.declarada)
+  return { ...resultado, correcao: outraEscala ? 'escala' : 'outra-medida' }
+}
+
+function crescimentoConferido(receitas) {
   const ultima = receitas.at(-1)
   if (ultima.valor === null) return vazio(ultima.motivo)
   const serie = receitas
@@ -587,6 +656,17 @@ function leituraDe(entregas) {
   return { ultima, base, serie, fatores: fatoresDeEscala(serie.map((e) => e[base])) }
 }
 
+/** The revenue as declared, for the company whose declaration was not the one used. */
+const receitaRiscada = (emReais, declarada) =>
+  declarada === null || declarada === emReais
+    ? {}
+    : {
+        receitaRiscada:
+          emReais === null
+            ? { ingenuo: declarada, motivo: 'escala-indefinida' }
+            : { ingenuo: declarada, correcao: 'escala' },
+      }
+
 function companhia({ ultima, base, serie, fatores }, papeis, canceladoEm) {
   const { cnpj, nome, refer } = ultima
 
@@ -605,6 +685,22 @@ function companhia({ ultima, base, serie, fatores }, papeis, canceladoEm) {
   const emReais = (parcela) =>
     fatores && parcela.valor !== null ? parcela.valor * fatores.at(-1) : null
 
+  // The same lines, with nobody asking what they are.
+  const cru = (qual) => semConferir(ultima[base], qual)
+  const exigivelCru = [cru('passivoCirculante'), cru('passivoNaoCirculante')]
+  const margemLiquida = comIngenuo(
+    margem(lucro, receita),
+    razaoIngenua([cru('lucro')], cru('receita')),
+  )
+  const retorno = comIngenuo(
+    divisao(lucro, patrimonio, semPatrimonio),
+    razaoIngenua([cru('lucro')], cru('patrimonio')),
+  )
+  const alavancagem = comIngenuo(
+    divisao(exigivel, patrimonio, semPatrimonio),
+    razaoIngenua(exigivelCru, cru('patrimonio')),
+  )
+
   return {
     cnpj,
     nome,
@@ -618,23 +714,33 @@ function companhia({ ultima, base, serie, fatores }, papeis, canceladoEm) {
     base,
     escala: !fatores ? 'indefinida' : fatores.at(-1) === 1 ? 'declarada' : 'corrigida',
     receita: emReais(receita),
+    ...receitaRiscada(emReais(receita), cru('receita')),
     lucro: emReais(lucro),
     patrimonio: emReais(patrimonio),
     ativoTotal: emReais(atual('ativoTotal')),
     indicadores: {
-      margemLiquida: margem(lucro, receita),
-      margemOperacional: margem(operacional, receita),
-      retornoSobrePatrimonio: divisao(lucro, patrimonio, semPatrimonio),
-      liquidezCorrente: divisao(ativoCirculante, passivoCirculante, semPassivoCirculante),
-      alavancagem: divisao(exigivel, patrimonio, semPatrimonio),
-      crescimentoDeReceita: fatores
-        ? crescimentoDe(
-            serie.map((e, i) => {
-              const r = quantia(e[base], 'receita', nome)
-              return { ...r, refer: e.refer, valor: r.valor === null ? null : r.valor * fatores[i] }
-            }),
-          )
-        : vazio('escala-indefinida'),
+      margemLiquida: comRessalva(margemLiquida, lucro, operacional),
+      margemOperacional: comIngenuo(
+        margem(operacional, receita),
+        razaoIngenua([cru('operacional')], cru('receita')),
+      ),
+      retornoSobrePatrimonio: comBasePequena(retorno, alavancagem),
+      liquidezCorrente: comIngenuo(
+        divisao(ativoCirculante, passivoCirculante, semPassivoCirculante),
+        razaoIngenua([cru('ativoCirculante')], cru('passivoCirculante')),
+      ),
+      alavancagem,
+      crescimentoDeReceita: crescimentoDe(
+        serie.map((e, i) => {
+          const r = quantia(e[base], 'receita', nome)
+          return {
+            ...(fatores ? r : vazio('escala-indefinida')),
+            refer: e.refer,
+            valor: fatores && r.valor !== null ? r.valor * fatores[i] : null,
+            declarada: semConferir(e[base], 'receita'),
+          }
+        }),
+      ),
     },
   }
 }

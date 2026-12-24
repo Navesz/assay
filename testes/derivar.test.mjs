@@ -144,7 +144,9 @@ test('an insurer has no operating margin, and keeps what its chart does have', (
   const irb = cia('IRB')
   // 3.05 of an insurer is "Outras Receitas e Despesas Operacionais": 10,788, which
   // over the revenue gave the 0.2% the table used to show.
-  assert.deepEqual(irb.indicadores.margemOperacional, { valor: null, motivo: 'conta-diferente' })
+  const { ingenuo, ...margem } = irb.indicadores.margemOperacional
+  assert.deepEqual(margem, { valor: null, motivo: 'conta-diferente' })
+  quase(ingenuo, Number((10_788 / 5_211_349).toFixed(4)))
   assert.equal(irb.lucro, 390_945_000)
   quase(irb.indicadores.margemLiquida.valor, 0.075)
   quase(irb.indicadores.retornoSobrePatrimonio.valor, 0.074)
@@ -294,10 +296,11 @@ test('when nobody can tell which scale is wrong, the money is blank and the rati
   for (const quanto of ['receita', 'lucro', 'patrimonio', 'ativoTotal']) {
     assert.equal(padtec[quanto], null, quanto)
   }
-  assert.deepEqual(padtec.indicadores.crescimentoDeReceita, {
-    valor: null,
-    motivo: 'escala-indefinida',
-  })
+  // What was declared is on the row, struck out for the same reason.
+  assert.deepEqual(padtec.receitaRiscada, { ingenuo: 291_854, motivo: 'escala-indefinida' })
+  const { ingenuo, ...crescimento } = padtec.indicadores.crescimentoDeReceita
+  assert.deepEqual(crescimento, { valor: null, motivo: 'escala-indefinida' })
+  quase(ingenuo, Number(((291_854 / 368_687_000) ** (1 / 2) - 1).toFixed(4)))
   quase(padtec.indicadores.retornoSobrePatrimonio.valor, 0.0516)
 })
 
@@ -317,9 +320,14 @@ test('a currency or a scale nobody has seen stops the collection', () => {
 test('negative equity has no return and no leverage, whatever the sign of the profit', () => {
   const braskem = cia('BRASKEM')
   assert.ok(braskem.patrimonio < 0 && braskem.lucro < 0)
-  const semNumero = { valor: null, motivo: 'patrimonio-negativo' }
-  assert.deepEqual(braskem.indicadores.retornoSobrePatrimonio, semNumero) // it was 66.4%
-  assert.deepEqual(braskem.indicadores.alavancagem, semNumero) // it was -5.96
+  for (const [nome, daFormula] of [
+    ['retornoSobrePatrimonio', 0.6642],
+    ['alavancagem', -5.9618],
+  ]) {
+    const { ingenuo, ...celula } = braskem.indicadores[nome]
+    assert.deepEqual(celula, { valor: null, motivo: 'patrimonio-negativo' })
+    quase(ingenuo, daFormula)
+  }
   assert.ok(braskem.indicadores.margemLiquida.valor < 0) // the loss is still there
 })
 
@@ -339,8 +347,13 @@ test('negative revenue has no margin', () => {
   const fica = cia('FICA')
   assert.equal(fica.receita, -29_000)
   // A loss over a negative revenue: the margins were 28,534% and 19,059%.
-  for (const nome of ['margemLiquida', 'margemOperacional']) {
-    assert.deepEqual(fica.indicadores[nome], { valor: null, motivo: 'receita-negativa' })
+  for (const [nome, daFormula] of [
+    ['margemLiquida', 285.34],
+    ['margemOperacional', 190.59],
+  ]) {
+    const { ingenuo, ...celula } = fica.indicadores[nome]
+    assert.deepEqual(celula, { valor: null, motivo: 'receita-negativa' })
+    quase(ingenuo, daFormula, 2)
   }
 })
 
@@ -354,6 +367,92 @@ test('a margin above 100% stays, with a mark', () => {
   )
   assert.equal(na(prejuizo, 'TIM').indicadores.margemLiquida.alerta, 'maior-que-a-receita')
   assert.ok(!('alerta' in cia('TIM').indicadores.margemLiquida))
+})
+
+// ── the number that was thrown away, and the two marks ────────────────────
+
+/** Every cell of a company with a number the plain formula gives and the table does not. */
+const riscados = (e) =>
+  Object.entries({ receita: { valor: e.receita, ...e.receitaRiscada }, ...e.indicadores })
+    .filter(([, celula]) => 'ingenuo' in celula)
+    .map(([nome]) => nome)
+
+test('a company with nothing wrong has nothing struck out', () => {
+  for (const nome of ['PETROLEO BRASILEIRO', 'VIBRA', 'TIM', 'JBS N.V.', 'CIA SIDERURGICA']) {
+    assert.deepEqual(riscados(cia(nome)), [], nome)
+  }
+})
+
+test('the wrong scale is struck out next to the right one', () => {
+  const padtec = cia('PADTEC')
+  assert.deepEqual(padtec.receitaRiscada, { ingenuo: 291_854, correcao: 'escala' })
+  assert.equal(padtec.receita, 291_854_000)
+  const { valor, ingenuo, correcao } = padtec.indicadores.crescimentoDeReceita
+  assert.equal(correcao, 'escala')
+  quase(ingenuo, Number(((291_854 / 343_740_000) ** (1 / 4) - 1).toFixed(4))) // -82.9%
+  assert.ok(valor > -0.05)
+  assert.deepEqual(riscados(padtec), ['receita', 'crescimentoDeReceita'])
+})
+
+test('a rate across two different measures is struck out next to the one that is not', () => {
+  const { valor, ingenuo, correcao } = cia('IRB').indicadores.crescimentoDeReceita
+  assert.equal(correcao, 'outra-medida')
+  quase(ingenuo, -0.1013)
+  quase(valor, -0.0517)
+})
+
+test('with no number from the formula there is nothing to strike out', () => {
+  // BB Seguridade: a profit over a revenue of zero. The formula gives no number at all.
+  const { margemLiquida } = cia('BB SEGURIDADE').indicadores
+  assert.deepEqual(margemLiquida, { valor: null, motivo: 'receita-zero' })
+  // A revenue that ended in zero did fall 100%: no base for a rate, and no lie either.
+  const acabou = deUmTexto(
+    AMOSTRA.replace(/(PADTEC HOLDING S\.A\.;REAL;UNIDADE;2025-12-31;3\.01;[^;]+);291854/, '$1;0'),
+  )
+  assert.deepEqual(na(acabou, 'PADTEC').indicadores.crescimentoDeReceita, {
+    valor: null,
+    motivo: 'receita-sem-base',
+  })
+  // The same account with two values: there is no single sum to do.
+  const linha = /^.*BRASKEM S\.A\.;REAL;MIL;2025-12-31;2\.03;.*$/m.exec(AMOSTRA)[0]
+  const emConflito = deUmTexto(comTroca([linha, `${linha}\n${linha.replace(/-\d+$/, '1')}`]))
+  assert.deepEqual(na(emConflito, 'BRASKEM').indicadores.retornoSobrePatrimonio, {
+    valor: null,
+    motivo: 'linhas-em-conflito',
+  })
+})
+
+test('a profit above the operating result is marked, and stays', () => {
+  const { margemLiquida, margemOperacional } = cia('GRUPO MULTILASER').indicadores
+  assert.ok(margemLiquida.valor > margemOperacional.valor)
+  assert.equal(margemLiquida.ressalva, 'alem-da-operacao')
+  assert.ok(!('ressalva' in cia('PETROLEO BRASILEIRO').indicadores.margemLiquida))
+  // A loss smaller than the operating loss is not a profit from somewhere else.
+  const prejuizos = deUmTexto(
+    AMOSTRA.replace(/(TIM S\.A\.;REAL;MIL;2025-12-31;3\.05;[^;]+);6344032/, '$1;-9')
+      .replace(/(TIM S\.A\.;REAL;MIL;2025-12-31;3\.11;[^;]+);4311984/, '$1;-5'),
+  )
+  assert.equal(na(prejuizos, 'TIM').lucro, -5000)
+  assert.ok(!('ressalva' in na(prejuizos, 'TIM').indicadores.margemLiquida))
+  // One mark on a number, and the one that takes it out of the ranking is the stronger.
+  const nexpe = deUmTexto(
+    AMOSTRA.replace(/(NEXPE[^;]+;REAL;MIL;2025-12-31;3\.05;[^;]+);\d+/, '$1;1'),
+  )
+  const { alerta, ressalva } = na(nexpe, 'NEXPE').indicadores.margemLiquida
+  assert.deepEqual([alerta, ressalva], ['maior-que-a-receita', undefined])
+})
+
+test('a high return over a small equity is marked, and stays', () => {
+  const comgas = cia('CIA GAS DE SAO PAULO').indicadores
+  quase(comgas.retornoSobrePatrimonio.valor, 1.0728)
+  quase(comgas.alavancagem.valor, 9.369)
+  assert.equal(comgas.retornoSobrePatrimonio.ressalva, 'patrimonio-pequeno')
+  // Vibra: 9.5% with little debt. Assaí: 7.6 times the equity, and a return of 8.9%.
+  for (const nome of ['VIBRA', 'SENDAS']) {
+    assert.ok(!('ressalva' in cia(nome).indicadores.retornoSobrePatrimonio), nome)
+  }
+  // Petrobras: 26.5% owing 1.9 times the equity.
+  assert.ok(!('ressalva' in cia('PETROLEO BRASILEIRO').indicadores.retornoSobrePatrimonio))
 })
 
 // ── 6. the fiscal year ────────────────────────────────────────────────────

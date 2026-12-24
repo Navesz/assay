@@ -9,9 +9,13 @@
 // is the company by the numbers it declared itself.
 //
 //   node ferramental/coletar.mjs           collects, writes conteudo/empresas.json,
-//                                          conteudo/recibos.json and the counts of the
-//                                          README
+//                                          conteudo/fora.json, conteudo/recibos.json and
+//                                          the counts of the README
 //   node ferramental/coletar.mjs --conferir  does not write; exits 1 if a file diverges
+//
+// NOTHING CHANGED, NOTHING WRITTEN: `coletadoEm` is the day of the collection that
+// brought the numbers that are there, and not of the last time somebody looked. The
+// second one is in the runs of `.github/workflows/atualizar.yml`.
 //
 // This file has the network, the disk and the clock. What the rows MEAN — which
 // year, which account, which scale, which code — is in `derivar.mjs`, that has
@@ -32,6 +36,9 @@ const DESTINO = join(RAIZ, 'conteudo', 'empresas.json')
 // A FILE OF ITS OWN, because the page only asks for it when somebody opens a receipt:
 // the lines of 336 companies are not in the way of who came to see the table.
 const DOS_RECIBOS = join(RAIZ, 'conteudo', 'recibos.json')
+// AND ANOTHER, because the browser loads `empresas.json` whole: with the two lists in
+// one file, whoever opened the table also downloaded the 339 companies that are not in it.
+const DE_FORA = join(RAIZ, 'conteudo', 'fora.json')
 const LEIAME = join(RAIZ, 'README.md')
 
 // A five-year window: four years before the base one. It is what a growth rate
@@ -118,21 +125,22 @@ async function principal() {
       'Nenhum indicador aqui depende de cotação. Ver a nota "por que não há preço" no site.',
     entregues,
     empresas,
-    foraDoConjunto,
   }
   const { licenca, fonte, fonteUrl } = artefato
   const arquivos = [
     [DESTINO, escrever(artefato)],
+    [DE_FORA, escrever({ licenca, fonte, fonteUrl, foraDoConjunto })],
     [DOS_RECIBOS, escrever({ licenca, fonte, fonteUrl, recibos })],
   ]
 
+  // The collection date changes every day and is not a divergence of CONTENT.
+  const semData = (s) => s.replace(/"coletadoEm": "[^"]*"/, '"coletadoEm": ""')
+  const divergiram = arquivos.filter(([destino, texto]) => {
+    const atual = existsSync(destino) ? readFileSync(destino, 'utf8') : ''
+    return semData(atual) !== semData(texto)
+  })
+
   if (conferir) {
-    // The collection date changes every day and is not a divergence of CONTENT.
-    const semData = (s) => s.replace(/"coletadoEm": "[^"]*"/, '"coletadoEm": ""')
-    const divergiram = arquivos.filter(([destino, texto]) => {
-      const atual = existsSync(destino) ? readFileSync(destino, 'utf8') : ''
-      return semData(atual) !== semData(texto)
-    })
     for (const [destino] of divergiram) {
       process.stderr.write(`coletar --conferir: conteudo/${basename(destino)} divergiu da CVM.\n`)
     }
@@ -144,8 +152,13 @@ async function principal() {
     return 0
   }
 
+  if (!divergiram.length) {
+    process.stderr.write(`coletar: nada mudou na CVM · ${empresas.length} na tabela\n`)
+    return 0
+  }
   for (const [destino, texto] of arquivos) writeFileSync(destino, texto, 'utf8')
-  writeFileSync(LEIAME, comContagens(readFileSync(LEIAME, 'utf8'), artefato), 'utf8')
+  const contado = comContagens(readFileSync(LEIAME, 'utf8'), { ...artefato, foraDoConjunto })
+  writeFileSync(LEIAME, contado, 'utf8')
   process.stderr.write(
     `coletar: ${entregues} entregaram · ${empresas.length} na tabela · ` +
       `${foraDoConjunto.length} de fora, com o motivo · exercício ${artefato.exercicio}\n` +

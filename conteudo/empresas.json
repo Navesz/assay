@@ -78,9 +78,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.12014692254124605 },
         "margemOperacional": { "valor": -0.037996833349268 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 3.2791721943698757 },
         "liquidezCorrente": { "valor": 0.43449720728883817 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -13.738327049737606 },
         "crescimentoDeReceita": { "valor": 0.042420796044523534, "de": "2022-03-31", "ate": "2026-03-31" }
       }
     },
@@ -253,9 +253,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.15499809098236633 },
         "margemOperacional": { "valor": -0.025552554548411273 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.6642225184826082 },
         "liquidezCorrente": { "valor": 0.7570739469889104 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -5.961762210641134 },
         "crescimentoDeReceita": { "valor": -0.09543647822410584, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -405,7 +405,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.015470707388456467 },
         "margemOperacional": { "valor": 0.07018686752773186 },
-        "retornoSobrePatrimonio": { "valor": 0.4480514678695556 },
+        "retornoSobrePatrimonio": { "valor": 0.4480514678695556, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.3423087565685141 },
         "alavancagem": { "valor": 23.232027445304826 },
         "crescimentoDeReceita": { "valor": 0.1941342320527677, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -478,7 +478,7 @@
       "patrimonio": 42648767000,
       "ativoTotal": 167979969000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.26825172255485324 },
+        "margemLiquida": { "valor": 0.26825172255485324, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.21244404210881196 },
         "retornoSobrePatrimonio": { "valor": 0.3152206487001136 },
         "liquidezCorrente": { "valor": 3.1868350262686853 },
@@ -503,7 +503,7 @@
       "patrimonio": 43952173000,
       "ativoTotal": 167935519000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.2681333919470591 },
+        "margemLiquida": { "valor": 0.2681333919470591, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.21248857069261698 },
         "retornoSobrePatrimonio": { "valor": 0.3057343035121381 },
         "liquidezCorrente": { "valor": 3.1850344782870614 },
@@ -703,7 +703,7 @@
       "patrimonio": 118501657000,
       "ativoTotal": 279685593000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.15890032449326813 },
+        "margemLiquida": { "valor": 0.15890032449326813, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.09560148788821052 },
         "retornoSobrePatrimonio": { "valor": 0.05535499811618668 },
         "liquidezCorrente": { "valor": 1.6815131188182735 },
@@ -728,7 +728,7 @@
       "patrimonio": 15871223000,
       "ativoTotal": 55864993000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.08375281145839553 },
+        "margemLiquida": { "valor": 0.08375281145839553, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.07518120978033464 },
         "retornoSobrePatrimonio": { "valor": 0.21574128219356503 },
         "liquidezCorrente": { "valor": 1.2533267202031304 },
@@ -1058,9 +1058,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.0057696734065781526 },
         "margemOperacional": { "valor": 0.19969461737594138 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.004299804856122974 },
         "liquidezCorrente": { "valor": 0.21387350134364663 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.8140320796890645 },
         "crescimentoDeReceita": { "valor": 0.21361273546557924, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -1309,7 +1309,7 @@
       "patrimonio": 4699914000,
       "ativoTotal": 13104355000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.04923977516872879 },
+        "margemLiquida": { "valor": 0.04923977516872879, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.03281770836694838 },
         "retornoSobrePatrimonio": { "valor": 0.17206676547698532 },
         "liquidezCorrente": { "valor": 1.3555124199407638 },
@@ -1359,7 +1359,7 @@
       "patrimonio": 25779881000,
       "ativoTotal": 64179605000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.14447412596028225 },
+        "margemLiquida": { "valor": 0.14447412596028225, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.11610155570214503 },
         "retornoSobrePatrimonio": { "valor": 0.08733473207265774 },
         "liquidezCorrente": { "valor": 1.8191494718759829 },
@@ -1786,7 +1786,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.13343651765511472 },
         "margemOperacional": { "valor": 0.2579316691769598 },
-        "retornoSobrePatrimonio": { "valor": 1.072838925494734 },
+        "retornoSobrePatrimonio": { "valor": 1.072838925494734, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.5287344904997544 },
         "alavancagem": { "valor": 9.369036866225176 },
         "crescimentoDeReceita": { "valor": -0.002573967537655819, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -2036,7 +2036,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.09602084795028566 },
         "margemOperacional": { "valor": 0.22762353412849554 },
-        "retornoSobrePatrimonio": { "valor": 0.4693777560019598 },
+        "retornoSobrePatrimonio": { "valor": 0.4693777560019598, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.1198979591836735 },
         "alavancagem": { "valor": 5.408623223909848 },
         "crescimentoDeReceita": { "valor": 0.04071404003188528, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -2159,7 +2159,7 @@
       "patrimonio": 11466784000,
       "ativoTotal": 26109817000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.25423998784315033 },
+        "margemLiquida": { "valor": 0.25423998784315033, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2436655660840873 },
         "retornoSobrePatrimonio": { "valor": 0.20893643762714986 },
         "liquidezCorrente": { "valor": 3.843173027370332 },
@@ -2638,9 +2638,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.11296575180928074 },
         "margemOperacional": { "valor": 0.057777538352070265 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.16506424673143816 },
         "liquidezCorrente": { "valor": 1.5312632859210944 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.342141957538683 },
         "crescimentoDeReceita": { "valor": 0.06282630892530205, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -2736,7 +2736,7 @@
       "patrimonio": 1273981000,
       "ativoTotal": 7510788000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.06613131146025256 },
+        "margemLiquida": { "valor": 0.06613131146025256, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.06568070478851067 },
         "retornoSobrePatrimonio": { "valor": 0.293064810228724 },
         "liquidezCorrente": { "valor": 0.9495910332491736 },
@@ -2912,11 +2912,11 @@
       "ativoTotal": 15644036000,
       "indicadores": {
         "margemLiquida": { "valor": 0.07501800397555412 },
-        "margemOperacional": { "valor": null, "motivo": "conta-diferente" },
+        "margemOperacional": { "valor": null, "motivo": "conta-diferente", "ingenuo": 0.002070097397046331 },
         "retornoSobrePatrimonio": { "valor": 0.07400491037709954 },
         "liquidezCorrente": { "valor": 1.458889663855567 },
         "alavancagem": { "valor": 1.9613768742818527 },
-        "crescimentoDeReceita": { "valor": -0.05167057513163087, "de": "2023-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.05167057513163087, "de": "2023-12-31", "ate": "2025-12-31", "ingenuo": -0.10125642118565925, "correcao": "outra-medida" }
       }
     },
     {
@@ -3061,7 +3061,7 @@
       "patrimonio": 3014171000,
       "ativoTotal": 5325682000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.10845109798965515 },
+        "margemLiquida": { "valor": 0.10845109798965515, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.09531746069112064 },
         "retornoSobrePatrimonio": { "valor": 0.1604862497847667 },
         "liquidezCorrente": { "valor": 2.4183463227291493 },
@@ -3163,9 +3163,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.042063901024965995 },
         "margemOperacional": { "valor": -0.06530940687755356 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.13053937053227674 },
         "liquidezCorrente": { "valor": 0.7279782594169365 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.628447612060655 },
         "crescimentoDeReceita": { "valor": -0.011655297971421175, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -3211,7 +3211,7 @@
       "patrimonio": 2968098000,
       "ativoTotal": 5253490000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.03106686898950548 },
+        "margemLiquida": { "valor": 0.03106686898950548, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.027139260740075468 },
         "retornoSobrePatrimonio": { "valor": 0.04106973556803044 },
         "liquidezCorrente": { "valor": 1.9228692556893172 },
@@ -3238,9 +3238,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.19419908220188783 },
         "margemOperacional": { "valor": 0.5356122796683439 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.21385721566420707 },
         "liquidezCorrente": { "valor": 1.1245635104871314 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -5.705192742384173 },
         "crescimentoDeReceita": { "valor": 0.23621594368603427, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -3338,7 +3338,7 @@
       "patrimonio": 2427345000,
       "ativoTotal": 3878996000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.3273090062683149 },
+        "margemLiquida": { "valor": 0.3273090062683149, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2115155323152319 },
         "retornoSobrePatrimonio": { "valor": 0.4800776156664998 },
         "liquidezCorrente": { "valor": 3.2670958013107514 },
@@ -3763,7 +3763,7 @@
       "patrimonio": 1967730000,
       "ativoTotal": 3608313000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.038563675633461664 },
+        "margemLiquida": { "valor": 0.038563675633461664, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.03518930634956468 },
         "retornoSobrePatrimonio": { "valor": 0.051394246161820985 },
         "liquidezCorrente": { "valor": 6.772528983364478 },
@@ -3815,9 +3815,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -13.998095940431071, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -1.7640340198134583, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.6902437390349129 },
         "liquidezCorrente": { "valor": 1.1232066043422608 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.2734760853870453 },
         "crescimentoDeReceita": { "valor": -0.29443181869054846, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -3838,7 +3838,7 @@
       "patrimonio": 3153958000,
       "ativoTotal": 4501382000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.24950577342541097 },
+        "margemLiquida": { "valor": 0.24950577342541097, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.12571676880102123 },
         "retornoSobrePatrimonio": { "valor": 0.20444406678846072 },
         "liquidezCorrente": { "valor": 2.0464508419583805 },
@@ -3938,7 +3938,7 @@
       "patrimonio": 3286040000,
       "ativoTotal": 4459480000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.08082232504902645 },
+        "margemLiquida": { "valor": 0.08082232504902645, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.020171312007004637 },
         "retornoSobrePatrimonio": { "valor": 0.05741743861912819 },
         "liquidezCorrente": { "valor": 3.0642679964637924 },
@@ -4113,7 +4113,7 @@
       "patrimonio": 2010249000,
       "ativoTotal": 7420477000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.004418974226528271 },
+        "margemLiquida": { "valor": 0.004418974226528271, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.059859975848276924 },
         "retornoSobrePatrimonio": { "valor": 0.00472379292316524 },
         "liquidezCorrente": { "valor": 4.853143293923202 },
@@ -4213,7 +4213,7 @@
       "patrimonio": 1500007000,
       "ativoTotal": 3093604000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.1489923996732107 },
+        "margemLiquida": { "valor": 0.1489923996732107, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.12289619075912493 },
         "retornoSobrePatrimonio": { "valor": 0.1925831012788607 },
         "liquidezCorrente": { "valor": 2.601724859270304 },
@@ -4263,7 +4263,7 @@
       "patrimonio": 2194756000,
       "ativoTotal": 5215835000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.1557354041672547 },
+        "margemLiquida": { "valor": 0.1557354041672547, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.1311834822109749 },
         "retornoSobrePatrimonio": { "valor": 0.1362575156418299 },
         "liquidezCorrente": { "valor": 4.785665834277527 },
@@ -4440,9 +4440,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.03933342317264243 },
         "margemOperacional": { "valor": 0.11061917984422326 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.04416927050690616 },
         "liquidezCorrente": { "valor": 0.740762146560295 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.5907120352948894 },
         "crescimentoDeReceita": { "valor": 0.10997330250294457, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -4488,7 +4488,7 @@
       "patrimonio": 973357000,
       "ativoTotal": 1865280000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.09506091403772797 },
+        "margemLiquida": { "valor": 0.09506091403772797, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.08467956097799643 },
         "retornoSobrePatrimonio": { "valor": 0.16567610856037404 },
         "liquidezCorrente": { "valor": 1.858798465257731 },
@@ -4613,7 +4613,7 @@
       "patrimonio": 5119897000,
       "ativoTotal": 7196637000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.36535025506697927 },
+        "margemLiquida": { "valor": 0.36535025506697927, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2948028518396447 },
         "retornoSobrePatrimonio": { "valor": 0.10695430005720818 },
         "liquidezCorrente": { "valor": 8.329160457780837 },
@@ -4863,7 +4863,7 @@
       "patrimonio": 1478205000,
       "ativoTotal": 3433244000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.15457392883774507 },
+        "margemLiquida": { "valor": 0.15457392883774507, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.15102321492300863 },
         "retornoSobrePatrimonio": { "valor": 0.14415794832245865 },
         "liquidezCorrente": { "valor": 2.96723702505027 },
@@ -4890,9 +4890,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.1879485388114279 },
         "margemOperacional": { "valor": -0.015364776882599518 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.391503321603349 },
         "liquidezCorrente": { "valor": 0.20306510092537475 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.532055678463222 },
         "crescimentoDeReceita": { "valor": -0.0019818104156333893, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5167,9 +5167,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -1.18894199726995, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -0.9034376963577666 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 5.438766690982905 },
         "liquidezCorrente": { "valor": 0.2839235135407454 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -8.04653652193219 },
         "crescimentoDeReceita": { "valor": 0.0037735508415703833, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5192,9 +5192,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.1770206309678909 },
         "margemOperacional": { "valor": -0.021062352931986116 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.28199639944581334 },
         "liquidezCorrente": { "valor": 0.2748117354826803 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.8408732035253352 },
         "crescimentoDeReceita": { "valor": 0.17101832718638543, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5265,7 +5265,7 @@
       "patrimonio": 1216258000,
       "ativoTotal": 2740776000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.13430437946339469 },
+        "margemLiquida": { "valor": 0.13430437946339469, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.09013025348098914 },
         "retornoSobrePatrimonio": { "valor": 0.12337513915633032 },
         "liquidezCorrente": { "valor": 2.5953496321161103 },
@@ -5317,7 +5317,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.04515009289136599 },
         "margemOperacional": { "valor": 0.06965348135779348 },
-        "retornoSobrePatrimonio": { "valor": 1.02241904234708 },
+        "retornoSobrePatrimonio": { "valor": 1.02241904234708, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 0.4566385794352396 },
         "alavancagem": { "valor": 14.36074857884988 },
         "crescimentoDeReceita": { "valor": 0.05364902831221241, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5467,9 +5467,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.2912182835782661 },
         "margemOperacional": { "valor": -0.024641515543377797 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.12523304607691632 },
         "liquidezCorrente": { "valor": 0.6489460266444464 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.2512270859138601 },
         "crescimentoDeReceita": { "valor": 0.06993825309910662, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5667,7 +5667,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.0929321061659627 },
         "margemOperacional": { "valor": 0.12215198712053942 },
-        "retornoSobrePatrimonio": { "valor": 0.9280226286014998 },
+        "retornoSobrePatrimonio": { "valor": 0.9280226286014998, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.9811218226095357 },
         "alavancagem": { "valor": 8.695447967372715 },
         "crescimentoDeReceita": { "valor": 0.08402422684732902, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5692,9 +5692,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -1.2080506054911087, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -0.6772787350235789 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 1.2943051109378119 },
         "liquidezCorrente": { "valor": 0.810738221837517 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.3172639025924506 },
         "crescimentoDeReceita": { "valor": -0.2598772597008583, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5715,7 +5715,7 @@
       "patrimonio": 878113000,
       "ativoTotal": 1263495000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.11258500432993428 },
+        "margemLiquida": { "valor": 0.11258500432993428, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.07493672925491565 },
         "retornoSobrePatrimonio": { "valor": 0.0954945434129776 },
         "liquidezCorrente": { "valor": 2.2599502435557044 },
@@ -5790,7 +5790,7 @@
       "patrimonio": 698331000,
       "ativoTotal": 1047091000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.016438197865056552 },
+        "margemLiquida": { "valor": 0.016438197865056552, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.002015853985404318 },
         "retornoSobrePatrimonio": { "valor": 0.014666397453356647 },
         "liquidezCorrente": { "valor": 5.09300506402075 },
@@ -5867,9 +5867,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.32958807814776836 },
         "margemOperacional": { "valor": -0.04670381564034756 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 1.0665102191175266 },
         "liquidezCorrente": { "valor": 0.3869555673856386 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -5.107419434060087 },
         "crescimentoDeReceita": { "valor": -0.20975074442274788, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5892,9 +5892,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.18035278349528505 },
         "margemOperacional": { "valor": 0.22639277337472732 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.6206180472624377 },
         "liquidezCorrente": { "valor": 0.9169085066915114 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -8.845676434080254 },
         "crescimentoDeReceita": { "valor": 0.26573490690383017, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5915,7 +5915,7 @@
       "patrimonio": 284013000,
       "ativoTotal": 574847000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.06878110129044593 },
+        "margemLiquida": { "valor": 0.06878110129044593, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.05458216178196253 },
         "retornoSobrePatrimonio": { "valor": 0.1380676236651139 },
         "liquidezCorrente": { "valor": 2.6126717784731057 },
@@ -5942,9 +5942,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -2.3673668957301732, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -1.0656395850187133, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.1764945415521509 },
         "liquidezCorrente": { "valor": 0.027077634292074 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.1600143476625266 },
         "crescimentoDeReceita": { "valor": -0.41230968262301715, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -5967,7 +5967,7 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.1353137903664529 },
         "margemOperacional": { "valor": 0.13692800256847024 },
-        "retornoSobrePatrimonio": { "valor": 0.3095728748821703 },
+        "retornoSobrePatrimonio": { "valor": 0.3095728748821703, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 2.0597234054472784 },
         "alavancagem": { "valor": 5.459815471502548 },
         "crescimentoDeReceita": { "valor": 0.06261262272066426, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -5990,7 +5990,7 @@
       "patrimonio": 355837000,
       "ativoTotal": 641114000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.16372870260802008 },
+        "margemLiquida": { "valor": 0.16372870260802008, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.1018714009790416 },
         "retornoSobrePatrimonio": { "valor": 0.25585310127951844 },
         "liquidezCorrente": { "valor": 1.4344190948763345 },
@@ -6040,7 +6040,7 @@
       "patrimonio": 456006957,
       "ativoTotal": 615028682,
       "indicadores": {
-        "margemLiquida": { "valor": 0.07638763610429095 },
+        "margemLiquida": { "valor": 0.07638763610429095, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.06286714557974729 },
         "retornoSobrePatrimonio": { "valor": 0.08921846339287319 },
         "liquidezCorrente": { "valor": 4.905860537211657 },
@@ -6090,7 +6090,7 @@
       "patrimonio": 1166103000,
       "ativoTotal": 1356384000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.46109018799452905 },
+        "margemLiquida": { "valor": 0.46109018799452905, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.44753435985060763 },
         "retornoSobrePatrimonio": { "valor": 0.20179177997140904 },
         "liquidezCorrente": { "valor": 6.68165906050109 },
@@ -6190,7 +6190,7 @@
       "patrimonio": 1287093000,
       "ativoTotal": 1719526000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.46001530026775467 },
+        "margemLiquida": { "valor": 0.46001530026775467, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.36234434102596796 },
         "retornoSobrePatrimonio": { "valor": 0.16818831273264637 },
         "liquidezCorrente": { "valor": 4.329710080364939 },
@@ -6395,9 +6395,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.06063759132167368 },
         "margemOperacional": { "valor": 0.4331608368386097 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.009592662086307692 },
         "liquidezCorrente": { "valor": 0.05032363780286662 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.5211518374115574 },
         "crescimentoDeReceita": { "valor": 0.12194433794212434, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -6493,9 +6493,9 @@
       "patrimonio": 783298000,
       "ativoTotal": 17482583000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.5474384310390114 },
+        "margemLiquida": { "valor": 0.5474384310390114, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.0658997385898863 },
-        "retornoSobrePatrimonio": { "valor": 0.22350752842468638 },
+        "retornoSobrePatrimonio": { "valor": 0.22350752842468638, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.037985159244842 },
         "alavancagem": { "valor": 21.319197802113628 },
         "crescimentoDeReceita": { "valor": 0.08995696396996333, "de": "2021-12-31", "ate": "2025-12-31" }
@@ -6589,6 +6589,7 @@
       "base": "consolidado",
       "escala": "corrigida",
       "receita": 291854000,
+      "receitaRiscada": { "ingenuo": 291854, "correcao": "escala" },
       "lucro": 6961000,
       "patrimonio": 134974000,
       "ativoTotal": 653086000,
@@ -6598,7 +6599,7 @@
         "retornoSobrePatrimonio": { "valor": 0.051572895520618785 },
         "liquidezCorrente": { "valor": 2.961338220530899 },
         "alavancagem": { "valor": 3.8386059537392385 },
-        "crescimentoDeReceita": { "valor": -0.040082533013858224, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.040082533013858224, "de": "2021-12-31", "ate": "2025-12-31", "ingenuo": -0.8292998533121827, "correcao": "escala" }
       }
     },
     {
@@ -6770,9 +6771,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.002032273719970881 },
         "margemOperacional": { "valor": 0.146449370818456 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.0018996314148001135 },
         "liquidezCorrente": { "valor": 0.35210833640196293 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.8358742759933573 },
         "crescimentoDeReceita": { "valor": 0.16920717327352697, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -6893,7 +6894,7 @@
       "patrimonio": 229161000,
       "ativoTotal": 396987000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.2564266656164775 },
+        "margemLiquida": { "valor": 0.2564266656164775, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.2468322027390247 },
         "retornoSobrePatrimonio": { "valor": 0.2273074388748522 },
         "liquidezCorrente": { "valor": 1.4976170013282288 },
@@ -6945,9 +6946,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.1584562479284057 },
         "margemOperacional": { "valor": 0.3978030742459397 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.48663952156762946 },
         "liquidezCorrente": { "valor": 0.8530300804774532 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -9.412791067565848 },
         "crescimentoDeReceita": { "valor": 0.4304063655806549, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -6968,11 +6969,11 @@
       "patrimonio": -1511746000,
       "ativoTotal": 1058223000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.11656825578766385 },
+        "margemLiquida": { "valor": 0.11656825578766385, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.06100247648391863 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.014665162004728307 },
         "liquidezCorrente": { "valor": 0.5907679684208192 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.7000005291894273 },
         "crescimentoDeReceita": { "valor": 0.09856018993534366, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7045,9 +7046,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -1.2779311330190026, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -1.0972538934133447, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.8027009660153571 },
         "liquidezCorrente": { "valor": 1.0191747156197013 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.66544852764326 },
         "crescimentoDeReceita": { "valor": 1.5338130985566831, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7120,9 +7121,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.9424971818844904 },
         "margemOperacional": { "valor": 1.647516742921557, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.6271144563960928 },
         "liquidezCorrente": { "valor": 0.24771170399520018 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.557664987161047 },
         "crescimentoDeReceita": { "valor": -0.04202215670777465, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7145,9 +7146,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -3.8412923054930133, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -0.37439691219041493 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.41429786158052934 },
         "liquidezCorrente": { "valor": 0.014321372921727102 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.9679418242593703 },
         "crescimentoDeReceita": { "valor": 1.7205272836648722, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7170,9 +7171,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -2.6641148860080466, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -1.009188006896992, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.10087219924963722 },
         "liquidezCorrente": { "valor": 0.2654200996491317 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.129181724951814 },
         "crescimentoDeReceita": { "valor": -0.26658073869922483, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7218,7 +7219,7 @@
       "patrimonio": 912423000,
       "ativoTotal": 1293696000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.28747228381374723 },
+        "margemLiquida": { "valor": 0.28747228381374723, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": 0.26408835067371655 },
         "retornoSobrePatrimonio": { "valor": 0.03694448737044112 },
         "liquidezCorrente": { "valor": 3.342274970480487 },
@@ -7245,9 +7246,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.4926778332945004 },
         "margemOperacional": { "valor": -0.08118673466746058 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.14335034863371238 },
         "liquidezCorrente": { "valor": 0.3783886194353023 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.4345404739008056 },
         "crescimentoDeReceita": { "valor": -0.08046267622668657, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7295,7 +7296,7 @@
       "patrimonio": 658747000,
       "ativoTotal": 913959000,
       "indicadores": {
-        "margemLiquida": { "valor": 0.0491333071012902 },
+        "margemLiquida": { "valor": 0.0491333071012902, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.010220142067223062 },
         "retornoSobrePatrimonio": { "valor": 0.007203068856480561 },
         "liquidezCorrente": { "valor": 0.8202217006475695 },
@@ -7322,9 +7323,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -13.390836720867208, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -2.944202477739063, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.11159390627520568 },
         "liquidezCorrente": { "valor": 0.03968654452017276 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.0696627480238747 },
         "crescimentoDeReceita": { "valor": 0.3301264859956592, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7497,9 +7498,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.4316858046263937 },
         "margemOperacional": { "valor": -0.5858503910800466 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.08480935060689035 },
         "liquidezCorrente": { "valor": 0.44152480627243684 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.608516898933344 },
         "crescimentoDeReceita": { "valor": 0.22721262726437064, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7547,9 +7548,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -0.6097849126098892 },
         "margemOperacional": { "valor": -0.3240904826435943 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.4332123725591844 },
         "liquidezCorrente": { "valor": 0.8963229638492437 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -6.201461403638698 },
         "crescimentoDeReceita": { "valor": -0.1933743323078555, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7570,11 +7571,11 @@
       "patrimonio": -49168061,
       "ativoTotal": 70200033,
       "indicadores": {
-        "margemLiquida": { "valor": 0.07530902938441722 },
+        "margemLiquida": { "valor": 0.07530902938441722, "ressalva": "alem-da-operacao" },
         "margemOperacional": { "valor": -0.0342390492187013 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.04361176658969732 },
         "liquidezCorrente": { "valor": 2.599133596525416 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.4277567911413063 },
         "crescimentoDeReceita": { "valor": -0.0906147764145313, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7622,9 +7623,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -6.0174454587652795, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -3.067576976636237, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.17044955257307462 },
         "liquidezCorrente": { "valor": 0.47788901764851155 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.4778587496151372 },
         "crescimentoDeReceita": { "valor": -0.18782861493577585, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7722,9 +7723,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -78.92126710748884, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -60.79009687836383, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.3022029949142632 },
         "liquidezCorrente": { "valor": 0.14894770429287185 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.218215617104139 },
         "crescimentoDeReceita": { "valor": -0.2813825671030168, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7747,9 +7748,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 0.19970351545955103 },
         "margemOperacional": { "valor": 0.8763235916984329 },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.002695163567562006 },
         "liquidezCorrente": { "valor": 0.6120328167730174 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.0359860068708093 },
         "crescimentoDeReceita": { "valor": 0.1589923383645102, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7797,9 +7798,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -4.460080204156034, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -1.8479766678818812, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.06646998418933676 },
         "liquidezCorrente": { "valor": 0.004054949110894263 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.1027693110136754 },
         "crescimentoDeReceita": { "valor": 0.08421727861021844, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7847,9 +7848,9 @@
       "indicadores": {
         "margemLiquida": { "valor": -10.771428571428572, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": -6.583492063492064, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.739602406487052 },
         "liquidezCorrente": { "valor": 0.6256663264148803 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.424317726044119 },
         "crescimentoDeReceita": { "valor": -0.5967451082738011, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -7897,9 +7898,9 @@
       "indicadores": {
         "margemLiquida": { "valor": 163.20182094081943, "alerta": "maior-que-a-receita" },
         "margemOperacional": { "valor": 177.62518968133534, "alerta": "maior-que-a-receita" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.0446615898671225 },
         "liquidezCorrente": { "valor": 0.031673500046946884 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.1058454425363275 },
         "crescimentoDeReceita": { "valor": -0.7396055185320862, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
@@ -8275,9 +8276,9 @@
       "indicadores": {
         "margemLiquida": { "valor": null, "motivo": "receita-zero" },
         "margemOperacional": { "valor": null, "motivo": "receita-zero" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 623.4383378016086 },
         "liquidezCorrente": { "valor": 0.028645833333333332 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.029490616621984 },
         "crescimentoDeReceita": { "valor": null, "motivo": "serie-curta" }
       }
     },
@@ -8375,9 +8376,9 @@
       "indicadores": {
         "margemLiquida": { "valor": null, "motivo": "receita-zero" },
         "margemOperacional": { "valor": null, "motivo": "receita-zero" },
-        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo" },
+        "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.01582910711541417 },
         "liquidezCorrente": { "valor": 0 },
-        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo" },
+        "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.1187951436914092 },
         "crescimentoDeReceita": { "valor": null, "motivo": "receita-sem-base" }
       }
     },
@@ -8398,8 +8399,8 @@
       "patrimonio": 71146000,
       "ativoTotal": 110251000,
       "indicadores": {
-        "margemLiquida": { "valor": null, "motivo": "receita-negativa" },
-        "margemOperacional": { "valor": null, "motivo": "receita-negativa" },
+        "margemLiquida": { "valor": null, "motivo": "receita-negativa", "ingenuo": 285.3448275862069 },
+        "margemOperacional": { "valor": null, "motivo": "receita-negativa", "ingenuo": 190.58620689655172 },
         "retornoSobrePatrimonio": { "valor": -0.11631012284597869 },
         "liquidezCorrente": { "valor": 0.397754359553381 },
         "alavancagem": { "valor": 0.5496443932195767 },
@@ -8423,354 +8424,13 @@
       "patrimonio": 633387000,
       "ativoTotal": 695498000,
       "indicadores": {
-        "margemLiquida": { "valor": null, "motivo": "receita-negativa" },
-        "margemOperacional": { "valor": null, "motivo": "receita-negativa" },
+        "margemLiquida": { "valor": null, "motivo": "receita-negativa", "ingenuo": 1.2480674992604406 },
+        "margemOperacional": { "valor": null, "motivo": "receita-negativa", "ingenuo": 1.1730054405844448 },
         "retornoSobrePatrimonio": { "valor": -0.1532017550091808 },
         "liquidezCorrente": { "valor": 0.2816444815560686 },
         "alavancagem": { "valor": 0.09806169056201028 },
         "crescimentoDeReceita": { "valor": null, "motivo": "receita-sem-base" }
       }
     }
-  ],
-  "foraDoConjunto": [
-    { "cnpj": "00.000.000/0001-91", "nome": "BCO BRASIL S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "00.080.671/0001-00", "nome": "CARAMURU ALIMENTOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.350.763/0001-62", "nome": "J&F S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.357.038/0001-16", "nome": "AXIA ENERGIA NORTE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.383.281/0001-09", "nome": "BNDES PARTICIPACOES S.A. - BNDESPAR", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.389.481/0001-79", "nome": "LM TRANSPORTES INTERESTADUAIS SERVIÇOS E COMÉRCIO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.644.907/0001-93", "nome": "INVESTCO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.743.065/0001-27", "nome": "LITEL PARTICIPACOES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.873.894/0001-24", "nome": "LETS RENT A CAR S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.897.864/0001-58", "nome": "SANTA CATARINA PART INVEST SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.974.211/0001-25", "nome": "LINHA AMARELA S.A. - LAMSA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "00.979.969/0001-56", "nome": "CAIXA ADM DIV PUB ESTADUAL SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.027.058/0001-91", "nome": "CIELO S.A. -  INSTITUIÇÃO DE PAGAMENTO", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.258.944/0001-26", "nome": "RUMO MALHA SUL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.319.044/0001-41", "nome": "WTC AMAZONAS SUITE HOTEL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.543.032/0001-04", "nome": "EQUATORIAL GOIÁS DISTRIBUIDORA DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.548.981/0001-79", "nome": "INVESTIMENTOS BEMGE S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "01.616.929/0001-02", "nome": "SANEAMENTO DE GOIAS SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.637.895/0001-32", "nome": "VOTORANTIM CIMENTOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.917.818/0001-36", "nome": "LIGHT ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "01.968.293/0001-68", "nome": "ELETRORIVER S.A.", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "01.989.044/0001-59", "nome": "WTC RIO EMPREEND. E PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.016.440/0001-62", "nome": "RGE SUL DISTRIBUIDORA DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.016.507/0001-69", "nome": "AXIA ENERGIA SUL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.041.460/0001-93", "nome": "V. TAL - REDE NEUTRA DE TELECOMUNICAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.171.304/0001-47", "nome": "FGR INCORPORAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.201.787/0001-85", "nome": "CEL PARTICIPAÇÕES S.A. - CELPAR", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.258.422/0001-97", "nome": "INEPAR EQUIPAMENTOS E MONTAGENS S/A - EM RECUPERACAO JUDICIA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.281.836/0001-37", "nome": "TRANSNORDESTINA LOGISTICA SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.286.479/0001-08", "nome": "LOCALIZA FLEET S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.291.077/0001-93", "nome": "PRODUTORES ENERGET.DE MANSO S.A.- PROMAN", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.302.100/0001-06", "nome": "EDP SÃO PAULO DISTRIBUIÇÃO DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.338.534/0001-58", "nome": "LONGDIS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.382.073/0001-10", "nome": "PROLAGOS S/A - CONC.DE SERVICOS PÚBLICOS DE ÁGUA E ESGOTO", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.397.080/0001-96", "nome": "ITAPEBI GERACAO DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "02.451.848/0001-62", "nome": "CONC SIST ANHANG-BANDEIRANT S.A. AUTOBAN", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.502.844/0001-66", "nome": "RUMO MALHA PAULISTA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.509.491/0001-26", "nome": "CONC ECOVIAS IMIGRANTES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.536.066/0001-26", "nome": "VITAL ENGENHARIA AMBIENTAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.560.878/0001-07", "nome": "HOSPITAL ANCHIETA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.591.787/0001-39", "nome": "CAPITALPART PARTICIPACOES S.A.", "exercicio": "2025-12-31", "motivo": "negociacao-encerrada", "detalhe": "2020-07-20" },
-    { "cnpj": "02.600.854/0001-34", "nome": "TIM BRASIL SERVIÇOS E PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.762.121/0001-04", "nome": "SANTOS BRASIL PARTICIPACOES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.916.265/0001-60", "nome": "JBS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "02.919.555/0001-67", "nome": "ARTERIS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "03.025.305/0001-46", "nome": "RODOVIAS DAS COLINAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "03.207.703/0001-83", "nome": "CONCESSIONARIA DE RODOVIAS DO INTERIOR PAULISTA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "03.279.285/0001-30", "nome": "ORIZON MEIO AMBIENTE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "03.538.833/0001-07", "nome": "XX DE NOVEMBRO INVESTIMENTOS E PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "03.820.456/0001-96", "nome": "BSB ENERGÉTICA S.A.", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "03.983.431/0001-03", "nome": "EDP - ENERGIAS DO BRASIL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.030.182/0001-02", "nome": "CABINDA PARTICIPACOES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.031.213/0001-31", "nome": "CACONDE PARTICIPACOES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.038.763/0001-82", "nome": "CAIANDA PARTICIPACOES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.065.053/0001-41", "nome": "BRZ EMPREENDIMENTOS E CONSTRUÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.069.709/0001-02", "nome": "BIONEXO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.089.570/0001-50", "nome": "ÁGUAS GUARIROBA S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.172.213/0001-51", "nome": "CIA PIRATININGA DE FORCA E LUZ", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.212.396/0001-91", "nome": "VOKE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.368.865/0001-66", "nome": "LIGGA TELECOMUNICAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.368.898/0001-06", "nome": "COPEL DISTRIBUIÇÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.370.282/0001-70", "nome": "COPEL GERAÇÃO E TRANSMISSÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.626.426/0001-06", "nome": "BTG PACTUAL COMMODITIES SERTRADING S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.739.720/0001-24", "nome": "USINA TERMELÉTRICA PAMPA SUL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.902.979/0001-44", "nome": "BCO AMAZONIA S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "04.912.242/0001-02", "nome": "PORTUENSE FERRAGENS S/A", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "04.913.711/0001-08", "nome": "BCO ESTADO DO PARA S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "04.972.092/0001-22", "nome": "GRUPO FARTURA DE HORTIFRUT S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "04.992.714/0001-84", "nome": "NOVA TRANSPORTADORA DO SUDESTE S.A. - NTS", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "05.336.882/0001-84", "nome": "CACHOEIRA PAULISTA TRANSMISSORA ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "05.707.616/0001-10", "nome": "BANCO SANTANDER S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "06.164.253/0001-87", "nome": "GOL LINHAS AEREAS INTELIGENTES S.A.", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "06.267.630/0001-03", "nome": "COMPANHIA BRASILEIRA DE EDUCAÇÃO E SISTEMA DE ENSINO S.A.", "exercicio": "2025-09-30", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "06.272.793/0001-84", "nome": "EQUATORIAL MARANHÃO DISTRIBUIDORA DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "06.347.409/0001-65", "nome": "SBF COMÉRCIO DE PRODUTOS ESPORTIVOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "06.981.176/0001-58", "nome": "CEMIG GERACAO E TRANSMISSAO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "06.981.180/0001-16", "nome": "CEMIG DISTRIBUICAO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.040.108/0001-57", "nome": "CAGECE - CIA DE AGUA E ESGOTO DO CEARA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.043.628/0001-13", "nome": "CLARO TELECOM PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.119.838/0001-48", "nome": "SECME - COMPANHIA SECURITIZADORA DE CRÉDITOS IMOBILIÁRIOS", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.237.373/0001-20", "nome": "BCO NORDESTE DO BRASIL S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "07.253.321/0001-47", "nome": "CARBOMIL SA MINER. E INDUSTRIA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.275.159/0001-68", "nome": "PETROLEO LUB DO NORDESTE SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.282.377/0001-20", "nome": "ENERGISA SUL-SUDESTE - DISTRIBUIDORA DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.334.600/0001-35", "nome": "MARINA DE IRACEMA PARK SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.401.436/0001-31", "nome": "ELDORADO BRASIL CELULOSE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.636.657/0001-99", "nome": "AÇO VERDE DO BRASIL S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.659.538/0001-51", "nome": "DINAMICA ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.682.638/0001-07", "nome": "CONCESSIONÁRIA DA LINHA 4 DO METRÔ DE SÃO PAULO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.714.104/0001-07", "nome": "GIGA MAIS FIBRA TELECOMUNICAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.802.794/0001-56", "nome": "ESSENTIA PCHS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "07.823.262/0001-03", "nome": "FOZ DO RIO CLARO ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.070.508/0001-78", "nome": "RAIZEN ENERGIA S.A.", "exercicio": "2026-03-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.100.057/0001-74", "nome": "TECNOGERA-LOCAÇÃO E TRANSFORMAÇÃO DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.213.823/0001-07", "nome": "AURA ALMAS MINERAÇÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.262.121/0001-13", "nome": "ALUBAR METAIS E CABOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.322.396/0001-03", "nome": "CERRADINHO BIOENERGIA S.A.", "exercicio": "2026-03-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.324.196/0001-81", "nome": "CIA ENERGETICA DO RIO GDE NORTE - COSERN", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.397.078/0001-01", "nome": "GSH CORP PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.424.178/0001-71", "nome": "TECBLU TECELAGEM BLUMENAU S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.439.659/0001-50", "nome": "CPFL ENERGIAS RENOVÁVEIS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.773.135/0001-00", "nome": "2W ECOBANK S.A. - EM RECUPERAÇÃO JUDICIAL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.822.767/0001-08", "nome": "CONCESSIONÁRIA DA RODOVIA MG-050 S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.827.501/0001-58", "nome": "AEGEA SANEAMENTO E PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.845.676/0001-98", "nome": "CORPÓREOS - SERVIÇOS TERAPÊUTICOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.873.873/0001-10", "nome": "ECORODOVIAS CONCESSÕES E SERVIÇOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.926.302/0001-05", "nome": "PRIO FORTE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "08.935.054/0001-50", "nome": "MULTINER S/A", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "09.053.134/0001-45", "nome": "ELFA MEDICAMENTOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.054.385/0001-44", "nome": "INBRANDS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.074.183/0001-64", "nome": "TRANSBRASILIANA CONCESSIONÁRIA DE RODOVIA S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.095.183/0001-40", "nome": "ENERGISA PARAÍBA - DISTRIBUIDORA DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.149.503/0001-06", "nome": "SERENA GERAÇÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.257.877/0001-37", "nome": "FERROVIA NORTE SUL S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.304.427/0001-58", "nome": "HABITASEC SECURITIZADORA SA", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "09.313.969/0001-97", "nome": "AUTOPISTA LITORAL SUL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.324.949/0001-11", "nome": "AUTOPISTA FLUMINENSE SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.325.109/0001-73", "nome": "AUTOPISTA PLANALTO SUL SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.326.342/0001-70", "nome": "AUTOPISTA FERNÃO DIAS SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.336.431/0001-06", "nome": "AUTOPISTA REGIS BITTENCOURT SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.359.927/0001-97", "nome": "ASA BRANCA HOLDING S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.391.823/0001-60", "nome": "AXIA ENERGIA UHE SANTO ANTÔNIO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.538.973/0001-53", "nome": "PDG COMPANHIA SECURITIZADORA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.584.854/0001-37", "nome": "MANAUS TRANSMISSORA DE ENERGIA S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.625.321/0001-56", "nome": "NORTE BRASIL TRANSMISSORA DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "09.813.204/0001-16", "nome": "W2W E-COMMERCE DE VINHOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.158.356/0001-01", "nome": "CPX DISTRIBUIDORA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.234.027/0001-00", "nome": "LINHAS DE MACAPÁ TRANSMISSORA DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.240.186/0001-00", "nome": "LINHAS DE XINGU TRANSMISSORA DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.319.900/0001-50", "nome": "REGENERA RIO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.324.624/0001-18", "nome": "CONCESSÃO METROVIÁRIA DO RIO DE JANEIRO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.488.244/0001-19", "nome": "INFRASEC SECURITIZADORA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.502.676/0001-37", "nome": "TERMELÉTRICA PERNAMBUCO III S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.531.501/0001-58", "nome": "CONC AUTO RAPOSO TAVARES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.571.175/0001-02", "nome": "URBA DESENVOLVIMENTO URBANO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.635.691/0001-53", "nome": "VIARONDON CONCESSIONÁRIA DE RODOVIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.647.979/0001-48", "nome": "CONC ROTA DAS BANDEIRAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.678.505/0001-63", "nome": "CONC RODOVIAS DO TIETÊ S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.835.932/0001-08", "nome": "CIA ENERGETICA DE PERNAMBUCO - CELPE", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "10.841.050/0001-55", "nome": "CONC ROD AYRTON SENNA E CARV PINTO S.A.-ECOPISTAS", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "11.284.204/0001-18", "nome": "YOU INC INCORPORADORA E PARTICIPAÇÕES S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "11.721.921/0001-60", "nome": "ALPER CONSULTORIA E CORRETORA DE SEGUROS S.A.", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "12.300.288/0001-07", "nome": "NORTE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "12.489.315/0001-23", "nome": "FERREIRA GOMES ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "12.592.831/0001-89", "nome": "MNLT S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "13.009.717/0001-46", "nome": "BCO ESTADO DE SERGIPE S.A. - BANESE", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "13.017.462/0001-63", "nome": "ENERGISA SERGIPE - DISTRIBUIDORA DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "13.270.520/0001-66", "nome": "KORA SAÚDE PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "13.444.994/0001-87", "nome": "MLOG S.A.", "exercicio": "2025-12-31", "motivo": "negociacao-encerrada", "detalhe": "2017-01-05" },
-    { "cnpj": "13.574.594/0001-96", "nome": "ZAMP SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "13.783.221/0004-78", "nome": "MADERO INDÚSTRIA E COMÉRCIO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "14.292.540/0001-09", "nome": "BRAZIL TOWER, CESSÃO DE INFRA-ESTRUTURAS S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "14.388.334/0001-99", "nome": "PARANA BCO S.A.", "exercicio": "2025-12-31", "motivo": "negociacao-encerrada", "detalhe": "2017-10-17" },
-    { "cnpj": "14.876.090/0001-93", "nome": "GAIA IMPACTO SECURITIZADORA S.A.", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "14.882.295/0001-81", "nome": "CBO HOLDING S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "14.998.371/0001-19", "nome": "J. MACEDO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "15.090.690/0001-94", "nome": "CONCESSIONARIA ECOVIAS DO ARAGUAIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "15.114.494/0001-02", "nome": "CORREDOR LOGÍSTICA E INFRAESTRUTURA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "15.385.166/0001-40", "nome": "EQUIPAV SANEAMENTO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "15.413.826/0001-50", "nome": "ENERGISA MATO GROSSO DO SUL - DIST DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "15.440.708/0001-30", "nome": "CONCESSIONÁRIA VIARIO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "15.484.093/0001-44", "nome": "ECO101 CONCESSIONÁRIA DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "15.578.569/0001-06", "nome": "CONC DO AEROPORTO INTERNACIONAL DE GUARULHOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "16.233.389/0001-55", "nome": "CVLB BRASIL S.A EM RECUPERAÇÃO JUDICAL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "16.234.171/0001-15", "nome": "METANOR SA METANOL DO NE", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "17.159.005/0001-64", "nome": "FIACAO E TECELAGEM SAO JOSE SA EM RECUPERACAO JUDICIAL", "exercicio": "2025-12-31", "motivo": "negociacao-encerrada", "detalhe": "2017-03-06" },
-    { "cnpj": "17.159.229/0001-76", "nome": "LABORATÓRIO TEUTO BRASILEIRO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "17.162.082/0001-73", "nome": "MENDES JUNIOR ENGENHARIA S.A.", "exercicio": "2025-12-31", "motivo": "negociacao-encerrada", "detalhe": "2020-01-11" },
-    { "cnpj": "17.184.037/0001-10", "nome": "BCO MERCANTIL DO BRASIL S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "17.234.244/0001-31", "nome": "FTL - FERROVIA TRANSNORDESTINA LOGÍSTICA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "17.359.233/0001-88", "nome": "TECIDOS E ARMARINHOS MIGUEL BARTOLOMEU S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "18.080.368/0001-72", "nome": "OZN HEALTH SPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "18.494.485/0001-82", "nome": "PORTO SUDESTE V.M. S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "18.572.225/0001-88", "nome": "CONCEBRA - CONCESSIONARIA DAS RODOVIAS CENTRAIS DO BRASIL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "18.903.785/0001-78", "nome": "HOLDING DO ARAGUAIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "19.014.221/0001-47", "nome": "CHINA THREE GORGES BRASIL ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "19.208.022/0001-70", "nome": "ECO050 CONCESSIONÁRIA DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "19.403.252/0001-90", "nome": "EMCCAMP RESIDENCIAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "19.521.322/0001-04", "nome": "CONCESSIONÁRIA ROTA DO OESTE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "19.527.586/0001-75", "nome": "COMPANHIA ENERGÉTICA SINOP S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "19.527.639/0001-58", "nome": "ENERGISA MINAS RIO - DISTRIBUIDORA DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "19.642.306/0001-70", "nome": "CONCESSIONÁRIA DE RODOVIA SUL-MATOGROSSENSE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "20.514.555/0001-69", "nome": "ARGO VI TRANSMISSÃO DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "20.514.590/0001-88", "nome": "ARGO V TRANSMISSÃO DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "20.961.867/0001-10", "nome": "BRASIL TERRENOS HOLDING S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "21.110.778/0001-23", "nome": "OLIVEIRA TRUST S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "21.254.073/0001-80", "nome": "COMPANHIA ITAUNENSE ENERGIA E PARTICIPAÇÕES", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "21.414.457/0001-12", "nome": "LEADS CIA. SECURITIZADORA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "21.728.083/0001-00", "nome": "TRANSMISSORA JOSÉ MARIA DE MACEDO DE ELETRICIDADE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "21.748.188/0001-20", "nome": "TERP GLBL BRASIL I PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "22.163.297/0001-49", "nome": "CONCESSIONÁRIA PONTE RIO-NITERÓI S.A. - ECOPONTE", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "22.261.473/0001-85", "nome": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "23.096.269/0001-19", "nome": "RIO PARANA ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "23.236.821/0001-27", "nome": "PATRIMAR ENGENHARIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "23.438.929/0001-00", "nome": "ALARES INTERNET PARTICIPAÇÕES S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "24.396.489/0001-20", "nome": "BRK AMBIENTAL PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "24.624.490/0001-65", "nome": "ARGO TRANSMISSÃO DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "24.624.551/0001-94", "nome": "ARGO ENERGIA EMPREENDIMENTOS E PARTICIPAÇÕES S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "24.921.465/0001-43", "nome": "BLUEFIT ACADEMIAS DE GINÁSTICA E PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "24.962.466/0001-36", "nome": "RUMO MALHA NORTE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "25.249.439/0001-83", "nome": "HOSPITAL CARE CALEDONIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "25.369.840/0001-57", "nome": "COMERC ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "26.609.050/0001-64", "nome": "TRAVESSIA SECURITIZADORA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "26.664.057/0001-89", "nome": "ENTREVIAS CONCESSIONÁRIA DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "26.845.702/0001-60", "nome": "BELÉM TRANSMISSORA DE ENERGIA S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "26.982.634/0001-80", "nome": "TURBI COMPARTILHAMENTO DE VEÍCULOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "27.137.879/0001-74", "nome": "CIA SEC DE CRÉDITOS FINANCEIROS CARTÕES CONSIGNADOS I", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "27.157.474/0001-06", "nome": "ÁGUAS DE TERESINA SANEAMENTO SPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "27.743.642/0001-37", "nome": "CONSTRUTORA METROCASA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "27.902.165/0002-96", "nome": "HIGHLINE BRASIL II INFRAESTRUTURA DE TELECOMUNICAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "27.967.244/0001-02", "nome": "TAPAJÓS TRANSMISSORA DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "28.019.100/0001-89", "nome": "VIAPAULISTA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "28.127.603/0001-78", "nome": "BANESTES S.A. - BCO EST ESPIRITO SANTO", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "28.152.650/0001-71", "nome": "EDP ESPIRITO SANTO DISTRIBUIÇÃO DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "28.195.667/0001-06", "nome": "BCO ABC BRASIL S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "28.201.130/0001-01", "nome": "ENERGISA TRANSMISSÃO DE ENERGIA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "28.367.479/0001-18", "nome": "QUANTUM PARTICIPAÇÕES S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "28.925.264/0001-75", "nome": "COMPANHIA ENERGÉTICA JAGUARA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "28.942.127/0001-49", "nome": "COMPANHIA ENERGÉTICA MIRANDA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "29.884.545/0001-90", "nome": "ECORIOMINAS CONCESSIONÁRIA DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "29.980.141/0001-08", "nome": "OCEÂNICA ENGENHARIA E CONSULTORIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "30.306.294/0001-45", "nome": "BCO BTG PACTUAL S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas da Intermediação Financeira" },
-    { "cnpj": "31.001.230/0001-07", "nome": "CELEO REDES TRANSMISSÃO DE ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "31.468.139/0001-98", "nome": "CASA DE PEDRA SECURITIZADORA DE CREDITO S/A", "exercicio": "2025-12-31", "motivo": "sem-ficha-cadastral", "detalhe": null },
-    { "cnpj": "31.748.174/0001-60", "nome": "VERO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "32.021.201/0001-61", "nome": "ORIGEM ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "32.161.500/0001-00", "nome": "CONCESSIONÁRIA DAS RODOVIAS INTEGRADAS DO SUL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "32.431.519/0001-10", "nome": "HÉLIO VALGAS SOLAR PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "32.681.371/0001-72", "nome": "VIX LOGÍSTICA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "33.040.601/0001-87", "nome": "MERCANTIL FINANCEIRA S.A. - SOC. CRÉDITO, FINANC E INVESTIME", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "33.050.196/0001-88", "nome": "CIA PAULISTA DE FORCA E LUZ", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "33.352.394/0001-04", "nome": "CIA ESTADUAL DE ÁGUAS E ESGOTOS - CEDAE", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "33.541.368/0001-16", "nome": "AXIA ENERGIA NORDESTE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "33.572.408/0001-97", "nome": "RUMO MALHA CENTRAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "34.169.557/0001-72", "nome": "BCO MERCANTIL DE INVESTIMENTOS S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "35.522.178/0001-87", "nome": "CIA SECURITIZADORA DE CRED. FIN. CARTÕES CONSIGNADOS II", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "35.593.905/0001-05", "nome": "CONCESSIONÁRIA ECOVIAS DO CERRADO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "35.727.157/0001-06", "nome": "EZ INC INCORPORAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "35.764.708/0001-01", "nome": "BRASIL TECNOLOGIA E PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "35.822.503/0001-27", "nome": "INSPIRALI EDUCAÇÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "35.980.592/0001-30", "nome": "ELEA DIGITAL INFRAESTRUTURA E REDES DE TELECOMUNICAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "36.146.575/0001-64", "nome": "EIXO SP CONCESSIONÁRIA DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "36.763.716/0001-98", "nome": "CONCESSIONÁRIA CATARINENSE DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "37.663.076/0001-07", "nome": "AUREN PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "37.702.340/0001-74", "nome": "AUSTRAVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "38.042.694/0001-00", "nome": "TRAVESSIA SECURITIZADORA DE CRÉDITOS FINANCEIROS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "38.286.323/0001-66", "nome": "ASSURUÁ 4 E 5 HOLDING ENERGIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "39.115.514/0001-28", "nome": "RUMO MALHA OESTE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "39.580.673/0001-01", "nome": "BRK AMBIENTAL - REGIÃO METROPOLITANA DE MACEIÓ S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "39.881.421/0001-04", "nome": "COMPANHIA ESTADUAL DE GERAÇÃO DE ENERGIA ELÉTRICA - CEEE-G", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "40.263.170/0001-83", "nome": "SOLVI ESSENCIS AMBIENTAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "40.593.395/0001-06", "nome": "IFIN PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "40.997.635/0001-20", "nome": "TRV XLIII SECURITIZADORA DE CREDITOS MERCANTIS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "41.052.420/0001-07", "nome": "SOLAR BEBIDAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "41.096.674/0001-19", "nome": "CANTU STORE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "41.508.382/0001-46", "nome": "RODOVIAS DO BRASIL HOLDING S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "41.570.356/0001-48", "nome": "VRENTAL LOCAÇÃO DE MÁQUINAS E EQUIPAMENTOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "41.886.692/0001-02", "nome": "CONCESSIONARIA ROTA DE SANTA MARIA S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "42.233.757/0001-75", "nome": "ALVAREZ & MARSAL INVESTIMENTOS I S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "42.276.907/0001-28", "nome": "VLI MULTIMODAL S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "42.292.007/0001-74", "nome": "RIO+ SANEAMENTO BL 3 S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "42.310.775/0001-03", "nome": "ÁGUAS DO RIO 1 SPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "42.353.180/0001-35", "nome": "IGUÁ RIO DE JANEIRO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "42.644.220/0001-06", "nome": "ÁGUAS DO RIO 4 SPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "42.737.954/0001-21", "nome": "INTER & CO, INC.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas da Intermediação Financeira" },
-    { "cnpj": "43.283.811/0001-50", "nome": "KALUNGA S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "43.335.774/0001-86", "nome": "TRAVESSIA SECURITIZADORA DE CRÉDITOS MERCANTIS VI S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "43.514.079/0001-81", "nome": "CLI SUL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "43.948.405/0001-69", "nome": "LUPO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "44.067.725/0001-72", "nome": "VIA BRASIL BR 163 CONCESSIONÁRIA DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "44.319.688/0001-42", "nome": "CONCESSIONÁRIA DO SISTEMA RODOVIÁRIO RIO-SÃO PAULO S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "44.854.238/0001-50", "nome": "PARSAN S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "45.456.117/0001-12", "nome": "ÁGUAS DO SERTÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "45.736.131/0001-70", "nome": "UNIDAS LOCADORA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "46.119.855/0001-37", "nome": "SOCIEDADE ABASTECIMENTO DE ÁGUA E SANEAMENTO S.A - SANASA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "46.568.486/0001-60", "nome": "MANTIQUEIRA HOLDING S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "46.573.272/0001-81", "nome": "PORTO SAÚDE PARTICIPAÇÕES S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "47.155.252/0001-53", "nome": "VIA ARAUCÁRIA CONCESSIONÁRIA DE RODOVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "47.509.120/0001-82", "nome": "BRADESCO LEASING S.A. ARREND MERCANTIL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "47.586.663/0001-01", "nome": "NOVA SOCIEDADE DE NAVEGAÇÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "47.815.827/0001-17", "nome": "CAMINHOS DA SERRA GAUCHA S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "48.127.008/0001-40", "nome": "EPR SUL DE MINAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "48.127.012/0001-08", "nome": "EPR TRIÂNGULO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "48.710.127/0001-20", "nome": "SPE NOVO NORTE AEROPORTOS S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "48.851.242/0001-15", "nome": "CONCESSIONARIA DAS RODOVIAS DO LESTE MS S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "49.314.049/0001-08", "nome": "CONCESSIONÁRIA DE RODOVIAS NOROESTE PAULISTA S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "49.703.913/0001-63", "nome": "PLATÃO CAPITAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "50.399.553/0001-37", "nome": "CONCESSIONÁRIA RODOANEL NORTE SPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "51.136.974/0001-38", "nome": "EPR INFRAESTRUTURA PR S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "51.137.031/0001-20", "nome": "EPR LITORAL PIONEIRO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "51.430.503/0001-38", "nome": "PORTO SERVIÇO S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "51.742.485/0001-20", "nome": "EPR VIAS DO CAFÉ S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "52.475.549/0001-36", "nome": "R/HOLDINGS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "52.810.883/0001-07", "nome": "REVEE MCO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "55.231.969/0001-65", "nome": "EPR VIA MINEIRA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "56.444.250/0001-75", "nome": "HAUSCENTER SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "58.056.046/0001-02", "nome": "EPR IGUAÇU S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "58.070.452/0001-20", "nome": "IGUÁ SERGIPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "58.239.603/0001-20", "nome": "CONCESSIONÁRIA DE RODOVIA NOVA 381 S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "59.115.685/0001-64", "nome": "TUPI ENERGIAS RENOVÁVEIS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "59.196.897/0001-13", "nome": "CONCESSIONÁRIA DE RODOVIAS PRVIAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "59.546.515/0001-34", "nome": "FISIA COMÉRCIO DE PRODUTOS ESPORTIVOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "59.588.111/0001-03", "nome": "BANCO VOTORANTIM S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "60.444.437/0001-46", "nome": "LIGHT SERVICOS DE ELETRICIDADE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "60.665.981/0001-18", "nome": "UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "60.746.948/0001-12", "nome": "BCO BRADESCO S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "60.872.504/0001-23", "nome": "ITAU UNIBANCO HOLDING S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas da Intermediação Financeira" },
-    { "cnpj": "60.933.603/0001-78", "nome": "CESP - CIA ENERGETICA DE SAO PAULO", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "61.067.901/0001-95", "nome": "ÁGUAS DO PARÁ A SPE S.A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "61.067.902/0001-30", "nome": "ÁGUAS DO PARÁ B SPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "61.067.904/0001-29", "nome": "ÁGUAS DO PARÁ D SPE S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "61.080.313/0001-91", "nome": "COBRASMA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "61.186.680/0001-74", "nome": "BANCO BMG S/A", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas da Intermediação Financeira" },
-    { "cnpj": "61.695.227/0001-93", "nome": "ELETROPAULO METROP. ELET. SAO PAULO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "62.070.362/0001-06", "nome": "COMPANHIA DO METROPOLITANO DE SÃO PAULO - METRÔ", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "62.144.175/0001-20", "nome": "BCO PINE S.A", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "62.232.889/0001-90", "nome": "BCO DAYCOVAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "62.258.884/0001-36", "nome": "INTERCEMENT BRASIL S.A. - EM RECUPERAÇÃO JUDICIAL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "62.307.848/0001-15", "nome": "BANCO RCI BRASIL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "65.654.303/0001-73", "nome": "DIBENS LEASING S.A. - ARREND.MERCANTIL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "67.010.660/0001-24", "nome": "RNI NEGÓCIOS IMOBILIÁRIOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "71.208.516/0001-74", "nome": "ALGAR TELECOM S/A", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "73.903.718/0001-61", "nome": "SNB PARTICIPACOES SA", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "75.609.123/0001-23", "nome": "UNIDAS LOCAÇÕES E SERVIÇOS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "79.430.682/0001-22", "nome": "FARMÁCIA E DROGARIA NISSEI S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "80.680.093/0001-81", "nome": "SENIOR SISTEMAS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "81.616.807/0001-55", "nome": "GRANJA FARIA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "82.120.676/0001-83", "nome": "ALMEIDA JUNIOR SHOPPING CENTERS S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "82.981.929/0001-03", "nome": "CIA INDUSTRIAL SCHLOSSER S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "84.684.455/0001-63", "nome": "TIGRE S.A. PARTICIPAÇÕES", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "87.043.832/0001-73", "nome": "SEIVA S.A. - FLORESTAS E INDÚSTRIAS", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "87.870.952/0001-44", "nome": "BORRACHAS VIPAL S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "88.613.658/0001-10", "nome": "PETTENATI S.A. INDUSTRIA TEXTIL", "exercicio": "2026-06-30", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "89.723.993/0001-33", "nome": "CONSTRUTORA SULTEPA S.A. - EM RECUPERAÇÃO JUDICIAL", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "90.400.888/0001-42", "nome": "BCO SANTANDER (BRASIL) S.A.", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "92.702.067/0001-96", "nome": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA", "exercicio": "2025-12-31", "motivo": "plano-de-banco", "detalhe": "Receitas de Intermediação Financeira" },
-    { "cnpj": "92.715.812/0001-31", "nome": "CPFL TRANSMISSÃO S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "92.802.784/0001-90", "nome": "CIA RIOGRANDENSE DE SANEAMENTO", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null },
-    { "cnpj": "96.298.013/0001-68", "nome": "PACAEMBU CONSTRUTORA S.A.", "exercicio": "2025-12-31", "motivo": "sem-acao-em-bolsa", "detalhe": null }
   ]
 }
