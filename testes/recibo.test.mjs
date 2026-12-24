@@ -38,6 +38,10 @@ const cia = (nome) => DA_AMOSTRA.empresas.find((e) => e.nome.startsWith(nome))
 const recibo = (nome, coluna) => reciboDe(coluna, DA_AMOSTRA.recibos[cia(nome).cnpj])
 const digitos = (parcelas) => parcelas.map((p) => [p.operacao, p.linha.conta, p.linha.valor])
 
+/** The same number, done twice. A growth rate is kept with ten decimals: see `taxaAnual`. */
+const mesmo = (coluna, conta, valor) =>
+  Math.abs(conta - valor) <= (coluna === 'crescimentoDeReceita' ? 0.6e-10 : Math.abs(valor) * 1e-12)
+
 test('every company has its receipt, and no receipt is left over', () => {
   assert.deepEqual(
     Object.keys(recibos),
@@ -55,8 +59,7 @@ test('the arithmetic of every receipt gives the number in the cell', () => {
       const valor = coluna === 'receita' ? receita : indicadores[coluna].valor
       if (valor === null) continue
       const { conta } = reciboDe(coluna, recibos[cnpj])
-      const erro = Math.abs(conta - valor)
-      assert.ok(erro <= Math.abs(valor) * 1e-12, `${nome}, ${coluna}: ${conta} and ${valor}`)
+      assert.ok(mesmo(coluna, conta, valor), `${nome}, ${coluna}: ${conta} and ${valor}`)
       // The receipt prints its own sum. A difference in the last bit must not become a
       // different last digit on the paper.
       const unidade = lista.find((i) => i.chave === coluna)?.unidade
@@ -114,10 +117,10 @@ test('every number struck out is the unchecked sum of the lines on its receipt',
       const onde = `${companhia.nome}, ${coluna}`
       if (ingenuo === undefined) {
         // Nothing struck out, and the formula with nothing checked gives the same number.
-        if (valor !== null) assert.ok(Math.abs(conta - valor) <= Math.abs(valor) * 1e-12, onde)
+        if (valor !== null) assert.ok(mesmo(coluna, conta, valor), onde)
         continue
       }
-      assert.ok(Math.abs(conta - ingenuo) <= Math.abs(ingenuo) * 1e-12, `${onde}: ${conta}`)
+      assert.ok(mesmo(coluna, conta, ingenuo), `${onde}: ${conta}`)
       // Refused with a reason, or put right with what was done to it. Never one with neither.
       assert.equal(valor === null, motivo !== undefined, onde)
       assert.equal(valor !== null, correcao !== undefined, onde)

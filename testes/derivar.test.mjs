@@ -493,6 +493,20 @@ test('between two closing months the rate counts months, and not only years', ()
   quase(valor, Number(((225_849_347 / 191_269_874) ** (1 / 3.25) - 1).toFixed(4)))
 })
 
+test('a rate has no digit that another machine would give differently', () => {
+  // The last bits of a power depend on who does it. Ten decimals are the same for all.
+  let vistas = 0
+  for (const { nome, indicadores } of CONJUNTO.empresas) {
+    const { valor, ingenuo } = indicadores.crescimentoDeReceita
+    for (const taxa of [valor, ingenuo]) {
+      if (taxa === null || taxa === undefined) continue
+      assert.equal(taxa, Number(taxa.toFixed(10)), nome)
+      vistas++
+    }
+  }
+  assert.ok(vistas > 5)
+})
+
 test('two statements in one calendar year are one year, the last to close', () => {
   // Tenda filed 2023 twice: up to March and up to December. Counting both leaves
   // 2021 out of the five.

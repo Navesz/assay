@@ -458,6 +458,14 @@ const anosEntre = (de, ate) =>
   (Number(ate.slice(5, 7)) - Number(de.slice(5, 7))) / 12
 
 /**
+ * TEN DECIMALS, BECAUSE A POWER IS NOT THE SAME EVERYWHERE. A division gives the same bits on
+ * any machine; `**` does not. On 2026-12-24 the same rows gave 19 rates with another last
+ * digit on a server of GitHub than on the computer that had written the file, and the Monday
+ * check would have proposed those 19 every week, for nothing that happened.
+ */
+const taxaAnual = (vezes, anos) => Math.round((vezes ** (1 / anos) - 1) * 1e10) / 1e10
+
+/**
  * The compound yearly rate of the revenue, with the two dates it was measured
  * between. `receitas` comes in date order, one per fiscal year.
  *
@@ -475,7 +483,7 @@ export function crescimentoDe(receitas) {
   // rate because there is no base, but the formula is not telling a lie to strike out.
   if (!primeira.declarada || !ultima.declarada || primeira === ultima) return conferido
   const anos = anosEntre(primeira.refer, ultima.refer)
-  const resultado = comIngenuo(conferido, (ultima.declarada / primeira.declarada) ** (1 / anos) - 1)
+  const resultado = comIngenuo(conferido, taxaAnual(ultima.declarada / primeira.declarada, anos))
   if (resultado.valor === null || resultado.ingenuo === undefined) return resultado
   const outraEscala = receitas.some((r) => r.valor !== null && r.valor !== r.declarada)
   return { ...resultado, correcao: outraEscala ? 'escala' : 'outra-medida' }
@@ -491,7 +499,7 @@ function crescimentoConferido(receitas) {
   if (primeira.valor <= 0 || ultima.valor <= 0) return vazio('receita-sem-base')
   const anos = anosEntre(primeira.refer, ultima.refer)
   return {
-    valor: (ultima.valor / primeira.valor) ** (1 / anos) - 1,
+    valor: taxaAnual(ultima.valor / primeira.valor, anos),
     de: primeira.refer,
     ate: ultima.refer,
   }

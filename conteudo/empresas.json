@@ -29,7 +29,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2648669618546554 },
         "liquidezCorrente": { "valor": 0.7058900629133731 },
         "alavancagem": { "valor": 1.9296625613345244 },
-        "crescimentoDeReceita": { "valor": 0.023915260539989935, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0239152605, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -81,7 +81,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 3.2791721943698757 },
         "liquidezCorrente": { "valor": 0.43449720728883817 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -13.738327049737606 },
-        "crescimentoDeReceita": { "valor": 0.042420796044523534, "de": "2022-03-31", "ate": "2026-03-31" }
+        "crescimentoDeReceita": { "valor": 0.042420796, "de": "2022-03-31", "ate": "2026-03-31" }
       }
     },
     {
@@ -106,7 +106,7 @@
         "retornoSobrePatrimonio": { "valor": 0.06251654086785302 },
         "liquidezCorrente": { "valor": 1.152599633531837 },
         "alavancagem": { "valor": 1.5200025406773021 },
-        "crescimentoDeReceita": { "valor": -0.07639374329676807, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0763937433, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -131,7 +131,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09541487874258715 },
         "liquidezCorrente": { "valor": 1.946563588480163 },
         "alavancagem": { "valor": 1.939250759365508 },
-        "crescimentoDeReceita": { "valor": 0.09792248465095099, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0979224847, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -156,7 +156,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05327027114807239 },
         "liquidezCorrente": { "valor": 1.0781186816277923 },
         "alavancagem": { "valor": 8.917411609975074 },
-        "crescimentoDeReceita": { "valor": 0.17716267821207055, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1771626782, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -181,7 +181,7 @@
         "retornoSobrePatrimonio": { "valor": 0.14336263650610692 },
         "liquidezCorrente": { "valor": 1.6186303022854742 },
         "alavancagem": { "valor": 1.7832643387424139 },
-        "crescimentoDeReceita": { "valor": 0.06725970731668585, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0672597073, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -206,7 +206,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1801010694692674 },
         "liquidezCorrente": { "valor": 0.9621987456958502 },
         "alavancagem": { "valor": 0.6343284586644038 },
-        "crescimentoDeReceita": { "valor": 0.049072607605617824, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0490726076, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -231,7 +231,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08948505581562838 },
         "liquidezCorrente": { "valor": 1.0584527561396206 },
         "alavancagem": { "valor": 7.610911055095427 },
-        "crescimentoDeReceita": { "valor": 0.1654841774836584, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1654841775, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -256,7 +256,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.6642225184826082 },
         "liquidezCorrente": { "valor": 0.7570739469889104 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -5.961762210641134 },
-        "crescimentoDeReceita": { "valor": -0.09543647822410584, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0954364782, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -281,7 +281,7 @@
         "retornoSobrePatrimonio": { "valor": 0.026365759082936327 },
         "liquidezCorrente": { "valor": 2.893078376361073 },
         "alavancagem": { "valor": 0.5184102103685477 },
-        "crescimentoDeReceita": { "valor": -0.02825586005821512, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0282558601, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -306,7 +306,7 @@
         "retornoSobrePatrimonio": { "valor": 0.026248735418965465 },
         "liquidezCorrente": { "valor": 2.8972344982975153 },
         "alavancagem": { "valor": 0.5180155416538005 },
-        "crescimentoDeReceita": { "valor": -0.02825586005821512, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0282558601, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -333,7 +333,7 @@
         "retornoSobrePatrimonio": { "valor": 0.218772895649464 },
         "liquidezCorrente": { "valor": 1.3641580421682213 },
         "alavancagem": { "valor": 3.5414972627016046 },
-        "crescimentoDeReceita": { "valor": 0.0770245992792522, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0770245993, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -358,7 +358,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08952607176707772 },
         "liquidezCorrente": { "valor": 0.998975922939845 },
         "alavancagem": { "valor": 0.8560383831792384 },
-        "crescimentoDeReceita": { "valor": 0.07859608963539344, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0785960896, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -383,7 +383,7 @@
         "retornoSobrePatrimonio": { "valor": 0.22402310300125058 },
         "liquidezCorrente": { "valor": 2.790430190328668 },
         "alavancagem": { "valor": 3.9279914557487325 },
-        "crescimentoDeReceita": { "valor": 0.28588788087221095, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2858878809, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -408,7 +408,7 @@
         "retornoSobrePatrimonio": { "valor": 0.4480514678695556, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.3423087565685141 },
         "alavancagem": { "valor": 23.232027445304826 },
-        "crescimentoDeReceita": { "valor": 0.1941342320527677, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1941342321, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -433,7 +433,7 @@
         "retornoSobrePatrimonio": { "valor": 0.13822982724688387 },
         "liquidezCorrente": { "valor": 1.320857142857143 },
         "alavancagem": { "valor": 2.2603870544500326 },
-        "crescimentoDeReceita": { "valor": 0.05082789975313107, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0508278998, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -458,7 +458,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08839083891254103 },
         "liquidezCorrente": { "valor": 1.4943353700220385 },
         "alavancagem": { "valor": 2.8691100346947134 },
-        "crescimentoDeReceita": { "valor": 0.21064748381638498, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2106474838, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -483,7 +483,7 @@
         "retornoSobrePatrimonio": { "valor": 0.3152206487001136, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.1868350262686853 },
         "alavancagem": { "valor": 2.9386828932240876 },
-        "crescimentoDeReceita": { "valor": 0.05165005113221133, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0516500511, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -508,7 +508,7 @@
         "retornoSobrePatrimonio": { "valor": 0.3057343035121381, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.1850344782870614 },
         "alavancagem": { "valor": 2.8208695392603227 },
-        "crescimentoDeReceita": { "valor": 0.051693095173684034, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0516930952, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -533,7 +533,7 @@
         "retornoSobrePatrimonio": { "valor": -0.09574812456509928 },
         "liquidezCorrente": { "valor": 1.0803661015147643 },
         "alavancagem": { "valor": 5.391276820863796 },
-        "crescimentoDeReceita": { "valor": -0.016660777842570806, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0166607778, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -558,7 +558,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2443170797569096 },
         "liquidezCorrente": { "valor": 0.9295338701733792 },
         "alavancagem": { "valor": 2.4503988149678007 },
-        "crescimentoDeReceita": { "valor": 0.03137667230334884, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0313766723, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -583,7 +583,7 @@
         "retornoSobrePatrimonio": { "valor": 0.17724218535304406 },
         "liquidezCorrente": { "valor": 1.462094782173653 },
         "alavancagem": { "valor": 2.4311047976218 },
-        "crescimentoDeReceita": { "valor": 0.16373361789616503, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1637336179, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -608,7 +608,7 @@
         "retornoSobrePatrimonio": { "valor": 0.02904465941915269 },
         "liquidezCorrente": { "valor": 1.1915824188330297 },
         "alavancagem": { "valor": 10.960883826624771 },
-        "crescimentoDeReceita": { "valor": 0.3310782891318451, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3310782891, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -633,7 +633,7 @@
         "retornoSobrePatrimonio": { "valor": 0.17142494973095201 },
         "liquidezCorrente": { "valor": 1.0011950211944611 },
         "alavancagem": { "valor": 1.345139336169017 },
-        "crescimentoDeReceita": { "valor": 0.06170422904739814, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.061704229, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -658,7 +658,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09497219302072234 },
         "liquidezCorrente": { "valor": 1.5015833636344935 },
         "alavancagem": { "valor": 2.389380570633065 },
-        "crescimentoDeReceita": { "valor": 0.16586585950274624, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1658658595, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -683,7 +683,7 @@
         "retornoSobrePatrimonio": { "valor": 0.07323971655598893 },
         "liquidezCorrente": { "valor": 1.1986153257240197 },
         "alavancagem": { "valor": 2.3504262420175066 },
-        "crescimentoDeReceita": { "valor": 0.39918874858907305, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3991887486, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -708,7 +708,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05535499811618668, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.6815131188182735 },
         "alavancagem": { "valor": 1.3601829719562486 },
-        "crescimentoDeReceita": { "valor": 0.02351749691133964, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0235174969, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -733,7 +733,7 @@
         "retornoSobrePatrimonio": { "valor": 0.21574128219356503, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.2533267202031304 },
         "alavancagem": { "valor": 2.5198921343364655 },
-        "crescimentoDeReceita": { "valor": 0.17806946917653121, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1780694692, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -758,7 +758,7 @@
         "retornoSobrePatrimonio": { "valor": 0.3652145238998168 },
         "liquidezCorrente": { "valor": 1.5478099809155443 },
         "alavancagem": { "valor": 1.298506621225132 },
-        "crescimentoDeReceita": { "valor": 0.14714092605991236, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1471409261, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -783,7 +783,7 @@
         "retornoSobrePatrimonio": { "valor": -0.3287494995103457 },
         "liquidezCorrente": { "valor": 2.5782520952670556 },
         "alavancagem": { "valor": 3.357275765155807 },
-        "crescimentoDeReceita": { "valor": 0.12866302251135853, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1286630225, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -808,7 +808,7 @@
         "retornoSobrePatrimonio": { "valor": 0.01814173219968381 },
         "liquidezCorrente": { "valor": 1.1545884976085377 },
         "alavancagem": { "valor": 2.361505333821598 },
-        "crescimentoDeReceita": { "valor": 0.02343624279425316, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0234362428, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -833,7 +833,7 @@
         "retornoSobrePatrimonio": { "valor": 0.16195699338043093 },
         "liquidezCorrente": { "valor": 1.7477461711701219 },
         "alavancagem": { "valor": 1.123509306392778 },
-        "crescimentoDeReceita": { "valor": 0.24727049472859264, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2472704947, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -858,7 +858,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1995715726781205 },
         "liquidezCorrente": { "valor": 1.1210418902677801 },
         "alavancagem": { "valor": 1.4575472810579266 },
-        "crescimentoDeReceita": { "valor": 0.22049034859479066, "de": "2023-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2204903486, "de": "2023-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -883,7 +883,7 @@
         "retornoSobrePatrimonio": { "valor": 0.14822466794659353 },
         "liquidezCorrente": { "valor": 1.5564111692723217 },
         "alavancagem": { "valor": 2.9402144790088474 },
-        "crescimentoDeReceita": { "valor": 0.07563893538785105, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0756389354, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -908,7 +908,7 @@
         "retornoSobrePatrimonio": { "valor": -0.002946491283882971 },
         "liquidezCorrente": { "valor": 1.898895040366595 },
         "alavancagem": { "valor": 0.4982263104434442 },
-        "crescimentoDeReceita": { "valor": 0.33695599705396484, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3369559971, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -933,7 +933,7 @@
         "retornoSobrePatrimonio": { "valor": -1.0771449170872387 },
         "liquidezCorrente": { "valor": 0.6600219961506736 },
         "alavancagem": { "valor": 11.12617159336698 },
-        "crescimentoDeReceita": { "valor": -0.014064620108506953, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0140646201, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -958,7 +958,7 @@
         "retornoSobrePatrimonio": { "valor": 0.17983541245167167 },
         "liquidezCorrente": { "valor": 0.8857348987919875 },
         "alavancagem": { "valor": 1.3747028607074057 },
-        "crescimentoDeReceita": { "valor": 0.10192920073379752, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1019292007, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -983,7 +983,7 @@
         "retornoSobrePatrimonio": { "valor": -0.12277909038296123 },
         "liquidezCorrente": { "valor": 4.1194604504141585 },
         "alavancagem": { "valor": 0.5055985978201017 },
-        "crescimentoDeReceita": { "valor": -0.0606845963300634, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0606845963, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1011,7 +1011,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1164014187091292 },
         "liquidezCorrente": { "valor": 0.9836686111960089 },
         "alavancagem": { "valor": 1.6162529688881568 },
-        "crescimentoDeReceita": { "valor": 0.021523872970777402, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.021523873, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1036,7 +1036,7 @@
         "retornoSobrePatrimonio": { "valor": -0.13757246636474113 },
         "liquidezCorrente": { "valor": 1.6541942477348166 },
         "alavancagem": { "valor": 1.2325628761065015 },
-        "crescimentoDeReceita": { "valor": 0.012868921399295408, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0128689214, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1061,7 +1061,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.004299804856122974 },
         "liquidezCorrente": { "valor": 0.21387350134364663 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.8140320796890645 },
-        "crescimentoDeReceita": { "valor": 0.21361273546557924, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2136127355, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1086,7 +1086,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11653352059679326 },
         "liquidezCorrente": { "valor": 2.0587276863671526 },
         "alavancagem": { "valor": 3.4299930262276472 },
-        "crescimentoDeReceita": { "valor": 0.05859798660641791, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0585979866, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1111,7 +1111,7 @@
         "retornoSobrePatrimonio": { "valor": 0.25268159043571226 },
         "liquidezCorrente": { "valor": 1.5646442420393203 },
         "alavancagem": { "valor": 3.954503883745015 },
-        "crescimentoDeReceita": { "valor": 0.05572408102779747, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.055724081, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1136,7 +1136,7 @@
         "retornoSobrePatrimonio": { "valor": -0.3837099811676083 },
         "liquidezCorrente": { "valor": 0.8272162619988707 },
         "alavancagem": { "valor": 7.675141242937853 },
-        "crescimentoDeReceita": { "valor": -0.2186926257567311, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2186926258, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1161,7 +1161,7 @@
         "retornoSobrePatrimonio": { "valor": 0.21517030896542083 },
         "liquidezCorrente": { "valor": 1.5426819954892448 },
         "alavancagem": { "valor": 3.3613784595021 },
-        "crescimentoDeReceita": { "valor": 0.1139059742274966, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1139059742, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1186,7 +1186,7 @@
         "retornoSobrePatrimonio": { "valor": 0.07902471146167804 },
         "liquidezCorrente": { "valor": 1.1307390313687367 },
         "alavancagem": { "valor": 1.6553102346958672 },
-        "crescimentoDeReceita": { "valor": 0.3768528643672435, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3768528644, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1211,7 +1211,7 @@
         "retornoSobrePatrimonio": { "valor": 0.24898063200815496 },
         "liquidezCorrente": { "valor": 1.194078947368421 },
         "alavancagem": { "valor": 3.5694444444444446 },
-        "crescimentoDeReceita": { "valor": 0.06541408208655808, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0654140821, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1236,7 +1236,7 @@
         "retornoSobrePatrimonio": { "valor": 0.24685023128938896 },
         "liquidezCorrente": { "valor": 1.203735936449436 },
         "alavancagem": { "valor": 4.022382621982251 },
-        "crescimentoDeReceita": { "valor": -0.013598889567854489, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0135988896, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1261,7 +1261,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1745858401822361 },
         "liquidezCorrente": { "valor": 2.977756551521809 },
         "alavancagem": { "valor": 2.9289426075487537 },
-        "crescimentoDeReceita": { "valor": 0.2713617287375705, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2713617287, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1289,7 +1289,7 @@
         "retornoSobrePatrimonio": { "valor": 0.19628946512755593 },
         "liquidezCorrente": { "valor": 1.5006779329254518 },
         "alavancagem": { "valor": 3.4843111721075313 },
-        "crescimentoDeReceita": { "valor": 0.07723618032447543, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0772361803, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1314,7 +1314,7 @@
         "retornoSobrePatrimonio": { "valor": 0.17206676547698532, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.3555124199407638 },
         "alavancagem": { "valor": 1.7882116566388235 },
-        "crescimentoDeReceita": { "valor": 0.33609701451603646, "de": "2022-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3360970145, "de": "2022-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1339,7 +1339,7 @@
         "retornoSobrePatrimonio": { "valor": 0.13939621553781884 },
         "liquidezCorrente": { "valor": 1.6942198430869755 },
         "alavancagem": { "valor": 0.8769605560523861 },
-        "crescimentoDeReceita": { "valor": 0.10619526780331712, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1061952678, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1364,7 +1364,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08733473207265774, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.8191494718759829 },
         "alavancagem": { "valor": 1.489522934570567 },
-        "crescimentoDeReceita": { "valor": 0.3721606513856055, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3721606514, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1389,7 +1389,7 @@
         "retornoSobrePatrimonio": { "valor": 0.04475375787164587 },
         "liquidezCorrente": { "valor": 1.7770737281092346 },
         "alavancagem": { "valor": 1.9664527163297194 },
-        "crescimentoDeReceita": { "valor": 0.029333462284853784, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0293334623, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1414,7 +1414,7 @@
         "retornoSobrePatrimonio": { "valor": 0.03910936471944199 },
         "liquidezCorrente": { "valor": 0.8166022014695729 },
         "alavancagem": { "valor": 3.7228584092154176 },
-        "crescimentoDeReceita": { "valor": 0.0016493003945965423, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0016493004, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1439,7 +1439,7 @@
         "retornoSobrePatrimonio": { "valor": 0.0843508800059999 },
         "liquidezCorrente": { "valor": 1.58996480605318 },
         "alavancagem": { "valor": 2.2071395505510463 },
-        "crescimentoDeReceita": { "valor": 0.1749893761663468, "de": "2022-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1749893762, "de": "2022-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1464,7 +1464,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10727258269077068 },
         "liquidezCorrente": { "valor": 0.5559507634353733 },
         "alavancagem": { "valor": 10.768048024734787 },
-        "crescimentoDeReceita": { "valor": 0.28791591181938525, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2879159118, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1489,7 +1489,7 @@
         "retornoSobrePatrimonio": { "valor": 0.061581579389822554 },
         "liquidezCorrente": { "valor": 1.5724038736706967 },
         "alavancagem": { "valor": 2.8284036986887795 },
-        "crescimentoDeReceita": { "valor": 0.16803846265188782, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1680384627, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1514,7 +1514,7 @@
         "retornoSobrePatrimonio": { "valor": -0.04049773136481873 },
         "liquidezCorrente": { "valor": 1.3216482463621155 },
         "alavancagem": { "valor": 2.5372595461945635 },
-        "crescimentoDeReceita": { "valor": 0.49695266030752006, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.4969526603, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1539,7 +1539,7 @@
         "retornoSobrePatrimonio": { "valor": -0.012593127877188833 },
         "liquidezCorrente": { "valor": 2.1552510884309566 },
         "alavancagem": { "valor": 3.0180494268316544 },
-        "crescimentoDeReceita": { "valor": 0.09754984848666504, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0975498485, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1564,7 +1564,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2053915295368649 },
         "liquidezCorrente": { "valor": 1.12227137488637 },
         "alavancagem": { "valor": 2.975201180524508 },
-        "crescimentoDeReceita": { "valor": 0.006307395571147012, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0063073956, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1589,7 +1589,7 @@
         "retornoSobrePatrimonio": { "valor": -0.14144630612531972 },
         "liquidezCorrente": { "valor": 1.4084833655091327 },
         "alavancagem": { "valor": 3.1744825564002133 },
-        "crescimentoDeReceita": { "valor": 1.2476354795436748, "de": "2023-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 1.2476354795, "de": "2023-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1614,7 +1614,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2458171966901841 },
         "liquidezCorrente": { "valor": 0.9222326672560486 },
         "alavancagem": { "valor": 4.671680613888619 },
-        "crescimentoDeReceita": { "valor": 0.025002518177871025, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0250025182, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1639,7 +1639,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11854373969684612 },
         "liquidezCorrente": { "valor": 1.8169207445686564 },
         "alavancagem": { "valor": 2.7174074818223106 },
-        "crescimentoDeReceita": { "valor": 0.15270511945041032, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1527051195, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1664,7 +1664,7 @@
         "retornoSobrePatrimonio": { "valor": -0.05694473628913637 },
         "liquidezCorrente": { "valor": 1.6661663807890223 },
         "alavancagem": { "valor": 2.4143727673881066 },
-        "crescimentoDeReceita": { "valor": -0.1419082258232992, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1419082258, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1689,7 +1689,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2997954256045275 },
         "liquidezCorrente": { "valor": 1.8900249724822167 },
         "alavancagem": { "valor": 2.6318585762433035 },
-        "crescimentoDeReceita": { "valor": 0.10769063988251237, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1076906399, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1714,7 +1714,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1838229642947588 },
         "liquidezCorrente": { "valor": 1.3033552864432068 },
         "alavancagem": { "valor": 2.4852344672310327 },
-        "crescimentoDeReceita": { "valor": 0.012094711541442482, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0120947115, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1739,7 +1739,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11423019606623992 },
         "liquidezCorrente": { "valor": 1.8389388253496224 },
         "alavancagem": { "valor": 0.936569171740227 },
-        "crescimentoDeReceita": { "valor": 0.4179528331417328, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.4179528331, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1764,7 +1764,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11985752223422966 },
         "liquidezCorrente": { "valor": 1.422166998149557 },
         "alavancagem": { "valor": 2.6272798599784544 },
-        "crescimentoDeReceita": { "valor": 0.9990636017306729, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.9990636017, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1789,7 +1789,7 @@
         "retornoSobrePatrimonio": { "valor": 1.072838925494734, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.5287344904997544 },
         "alavancagem": { "valor": 9.369036866225176 },
-        "crescimentoDeReceita": { "valor": -0.002573967537655819, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0025739675, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1814,7 +1814,7 @@
         "retornoSobrePatrimonio": { "valor": 0.009415674757329167 },
         "liquidezCorrente": { "valor": 1.329788945522004 },
         "alavancagem": { "valor": 3.6377621265723983 },
-        "crescimentoDeReceita": { "valor": 0.16782712309869963, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1678271231, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1839,7 +1839,7 @@
         "retornoSobrePatrimonio": { "valor": 0.19815718558630724 },
         "liquidezCorrente": { "valor": 1.5168306024297697 },
         "alavancagem": { "valor": 7.481280158449303 },
-        "crescimentoDeReceita": { "valor": 0.2544948529255644, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2544948529, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1864,7 +1864,7 @@
         "retornoSobrePatrimonio": { "valor": 0.07704559405807415 },
         "liquidezCorrente": { "valor": 1.2895714661618645 },
         "alavancagem": { "valor": 2.811697371671179 },
-        "crescimentoDeReceita": { "valor": 0.15594622983646667, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1559462298, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1889,7 +1889,7 @@
         "retornoSobrePatrimonio": { "valor": -0.1646631621477135 },
         "liquidezCorrente": { "valor": 1.2390933423795731 },
         "alavancagem": { "valor": 1.6929089707609382 },
-        "crescimentoDeReceita": { "valor": 0.017568605852409158, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0175686059, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1914,7 +1914,7 @@
         "retornoSobrePatrimonio": { "valor": 0.26264608628946307 },
         "liquidezCorrente": { "valor": 1.9061747131553057 },
         "alavancagem": { "valor": 1.7764216481155404 },
-        "crescimentoDeReceita": { "valor": 0.019664344816386903, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0196643448, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1939,7 +1939,7 @@
         "retornoSobrePatrimonio": { "valor": 0.04923284555110107 },
         "liquidezCorrente": { "valor": 1.9451516360663845 },
         "alavancagem": { "valor": 2.572829103787193 },
-        "crescimentoDeReceita": { "valor": 0.05372107545942506, "de": "2022-02-28", "ate": "2026-02-28" }
+        "crescimentoDeReceita": { "valor": 0.0537210755, "de": "2022-02-28", "ate": "2026-02-28" }
       }
     },
     {
@@ -1964,7 +1964,7 @@
         "retornoSobrePatrimonio": { "valor": -0.16940221409647815 },
         "liquidezCorrente": { "valor": 2.026286562863622 },
         "alavancagem": { "valor": 3.6349916988846984 },
-        "crescimentoDeReceita": { "valor": 0.11303635768662668, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1130363577, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -1989,7 +1989,7 @@
         "retornoSobrePatrimonio": { "valor": 0.27559263416376595 },
         "liquidezCorrente": { "valor": 1.5637087150683957 },
         "alavancagem": { "valor": 1.7785298368378497 },
-        "crescimentoDeReceita": { "valor": 0.0980312931615055, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0980312932, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2014,7 +2014,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08009274398828282 },
         "liquidezCorrente": { "valor": 2.608825633539036 },
         "alavancagem": { "valor": 0.5245321711323473 },
-        "crescimentoDeReceita": { "valor": 0.07505486917584236, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0750548692, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2039,7 +2039,7 @@
         "retornoSobrePatrimonio": { "valor": 0.4693777560019598, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.1198979591836735 },
         "alavancagem": { "valor": 5.408623223909848 },
-        "crescimentoDeReceita": { "valor": 0.04071404003188528, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.04071404, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2064,7 +2064,7 @@
         "retornoSobrePatrimonio": { "valor": -0.000913993365909565 },
         "liquidezCorrente": { "valor": 0.6805491387084082 },
         "alavancagem": { "valor": 1.170028767420153 },
-        "crescimentoDeReceita": { "valor": 0.036031531190013455, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0360315312, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2089,7 +2089,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09994156064033978 },
         "liquidezCorrente": { "valor": 1.8012921934173696 },
         "alavancagem": { "valor": 2.7736145849081457 },
-        "crescimentoDeReceita": { "valor": 0.1145496248383171, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1145496248, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2114,7 +2114,7 @@
         "retornoSobrePatrimonio": { "valor": -0.2604274091898705 },
         "liquidezCorrente": { "valor": 2.3991524175866292 },
         "alavancagem": { "valor": 2.736663754249265 },
-        "crescimentoDeReceita": { "valor": 0.08160027340295639, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0816002734, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2139,7 +2139,7 @@
         "retornoSobrePatrimonio": { "valor": 0.06168406620784625 },
         "liquidezCorrente": { "valor": 1.3271705830930813 },
         "alavancagem": { "valor": 8.160203872089967 },
-        "crescimentoDeReceita": { "valor": 0.22394131203354806, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.223941312, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2164,7 +2164,7 @@
         "retornoSobrePatrimonio": { "valor": 0.20893643762714986, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.843173027370332 },
         "alavancagem": { "valor": 1.276995624928489 },
-        "crescimentoDeReceita": { "valor": 0.18426864652171515, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1842686465, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2189,7 +2189,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11713456694125875 },
         "liquidezCorrente": { "valor": 3.7563853801017717 },
         "alavancagem": { "valor": 1.2018634967346893 },
-        "crescimentoDeReceita": { "valor": 0.14195341843959985, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1419534184, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2214,7 +2214,7 @@
         "retornoSobrePatrimonio": { "valor": 0.07213791335554987 },
         "liquidezCorrente": { "valor": 0.5501436619207049 },
         "alavancagem": { "valor": 1.9690125242611785 },
-        "crescimentoDeReceita": { "valor": 0.03127142775228253, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0312714278, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2239,7 +2239,7 @@
         "retornoSobrePatrimonio": { "valor": 0.3171605191490039 },
         "liquidezCorrente": { "valor": 1.8906912789794124 },
         "alavancagem": { "valor": 1.4958474189256452 },
-        "crescimentoDeReceita": { "valor": 0.2683907148977487, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2683907149, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2264,7 +2264,7 @@
         "retornoSobrePatrimonio": { "valor": 0.22155291664547627 },
         "liquidezCorrente": { "valor": 1.9112557458061703 },
         "alavancagem": { "valor": 2.9136566139449727 },
-        "crescimentoDeReceita": { "valor": 0.05237038918344705, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0523703892, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2289,7 +2289,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05091451825979708 },
         "liquidezCorrente": { "valor": 1.8349875440240129 },
         "alavancagem": { "valor": 2.0935853918079226 },
-        "crescimentoDeReceita": { "valor": 0.010679223431950602, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0106792234, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2314,7 +2314,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1650377702909305 },
         "liquidezCorrente": { "valor": 1.3759175295797745 },
         "alavancagem": { "valor": 1.06768716376654 },
-        "crescimentoDeReceita": { "valor": 0.09030528131004378, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0903052813, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2339,7 +2339,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11707998872900718 },
         "liquidezCorrente": { "valor": 1.9688757970859605 },
         "alavancagem": { "valor": 1.5941494835043997 },
-        "crescimentoDeReceita": { "valor": 0.20962853153063432, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2096285315, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2364,7 +2364,7 @@
         "retornoSobrePatrimonio": { "valor": 0.17723471015967188 },
         "liquidezCorrente": { "valor": 3.1787317620650954 },
         "alavancagem": { "valor": 0.19070668994099316 },
-        "crescimentoDeReceita": { "valor": 0.002408664183557896, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0024086642, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2389,7 +2389,7 @@
         "retornoSobrePatrimonio": { "valor": 0.00874925655944521 },
         "liquidezCorrente": { "valor": 2.239093670889825 },
         "alavancagem": { "valor": 1.6360539569627863 },
-        "crescimentoDeReceita": { "valor": 0.002393737820440167, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0023937378, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2414,7 +2414,7 @@
         "retornoSobrePatrimonio": { "valor": 0.15837014601344032 },
         "liquidezCorrente": { "valor": 1.4632841499524576 },
         "alavancagem": { "valor": 1.5137556594774937 },
-        "crescimentoDeReceita": { "valor": 0.11563365291049732, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1156336529, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2439,7 +2439,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10718695441588551 },
         "liquidezCorrente": { "valor": 1.3559270458199055 },
         "alavancagem": { "valor": 2.1121526481848125 },
-        "crescimentoDeReceita": { "valor": 0.10922556551432416, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1092255655, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2464,7 +2464,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09502526832878035 },
         "liquidezCorrente": { "valor": 1.4712750065860416 },
         "alavancagem": { "valor": 1.008723469931511 },
-        "crescimentoDeReceita": { "valor": 0.06711742271777932, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0671174227, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2489,7 +2489,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11354590167050957 },
         "liquidezCorrente": { "valor": 2.6211956454895424 },
         "alavancagem": { "valor": 2.179996659524023 },
-        "crescimentoDeReceita": { "valor": 0.06764009933461734, "de": "2022-03-31", "ate": "2026-03-31" }
+        "crescimentoDeReceita": { "valor": 0.0676400993, "de": "2022-03-31", "ate": "2026-03-31" }
       }
     },
     {
@@ -2514,7 +2514,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11310049111788913 },
         "liquidezCorrente": { "valor": 1.3159525927941311 },
         "alavancagem": { "valor": 2.795886786149536 },
-        "crescimentoDeReceita": { "valor": 0.4351957501195567, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.4351957501, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2539,7 +2539,7 @@
         "retornoSobrePatrimonio": { "valor": 0.16841633326668168 },
         "liquidezCorrente": { "valor": 1.198815950476269 },
         "alavancagem": { "valor": 1.1433749108443048 },
-        "crescimentoDeReceita": { "valor": 0.08474219425966178, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0847421943, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2564,7 +2564,7 @@
         "retornoSobrePatrimonio": { "valor": 0.04355599323658931 },
         "liquidezCorrente": { "valor": 1.6611819861578738 },
         "alavancagem": { "valor": 0.7928974525725115 },
-        "crescimentoDeReceita": { "valor": 0.1008289012220589, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1008289012, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2591,7 +2591,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.15987319097902308 },
         "liquidezCorrente": { "valor": 0.8206007610841917 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.3349134042417603 },
-        "crescimentoDeReceita": { "valor": 0.46999192510044585, "de": "2020-12-31", "ate": "2024-12-31" }
+        "crescimentoDeReceita": { "valor": 0.4699919251, "de": "2020-12-31", "ate": "2024-12-31" }
       }
     },
     {
@@ -2616,7 +2616,7 @@
         "retornoSobrePatrimonio": { "valor": -0.0630099167299164 },
         "liquidezCorrente": { "valor": 2.9113832973969096 },
         "alavancagem": { "valor": 4.363214048102983 },
-        "crescimentoDeReceita": { "valor": 0.7388114931900154, "de": "2020-12-31", "ate": "2024-12-31" }
+        "crescimentoDeReceita": { "valor": 0.7388114932, "de": "2020-12-31", "ate": "2024-12-31" }
       }
     },
     {
@@ -2643,7 +2643,7 @@
         "retornoSobrePatrimonio": { "valor": 0.003670218930840231 },
         "liquidezCorrente": { "valor": 1.2859612501417559 },
         "alavancagem": { "valor": 2.8170107786810603 },
-        "crescimentoDeReceita": { "valor": 1.275869638331804, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 1.2758696383, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2668,7 +2668,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.16506424673143816 },
         "liquidezCorrente": { "valor": 1.5312632859210944 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.342141957538683 },
-        "crescimentoDeReceita": { "valor": 0.06282630892530205, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0628263089, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2693,7 +2693,7 @@
         "retornoSobrePatrimonio": { "valor": 0.16914655521298322 },
         "liquidezCorrente": { "valor": 1.9592189349830302 },
         "alavancagem": { "valor": 0.7364279721507858 },
-        "crescimentoDeReceita": { "valor": 0.15361940563073628, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1536194056, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2718,7 +2718,7 @@
         "retornoSobrePatrimonio": { "valor": 0.12829517937797316 },
         "liquidezCorrente": { "valor": 1.810205017390886 },
         "alavancagem": { "valor": 7.963273142560954 },
-        "crescimentoDeReceita": { "valor": 0.1948902240419048, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.194890224, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2743,7 +2743,7 @@
         "retornoSobrePatrimonio": { "valor": -3.4554619839665968 },
         "liquidezCorrente": { "valor": 0.5567595935362576 },
         "alavancagem": { "valor": 5.711659467605164 },
-        "crescimentoDeReceita": { "valor": 0.20723553627432034, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2072355363, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2768,7 +2768,7 @@
         "retornoSobrePatrimonio": { "valor": 0.293064810228724, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 0.9495910332491736 },
         "alavancagem": { "valor": 4.895525914436715 },
-        "crescimentoDeReceita": { "valor": 0.01268557038355489, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0126855704, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2793,7 +2793,7 @@
         "retornoSobrePatrimonio": { "valor": 0.06070567734553622 },
         "liquidezCorrente": { "valor": 1.4060398713983122 },
         "alavancagem": { "valor": 2.3419904435314596 },
-        "crescimentoDeReceita": { "valor": 0.05893373209960817, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0589337321, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2818,7 +2818,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09720708569092663 },
         "liquidezCorrente": { "valor": 1.7397131758879962 },
         "alavancagem": { "valor": 1.988264626699983 },
-        "crescimentoDeReceita": { "valor": 0.1433612302658276, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1433612303, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2843,7 +2843,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2144083393909399 },
         "liquidezCorrente": { "valor": 1.7976647677365156 },
         "alavancagem": { "valor": 1.1712878471524093 },
-        "crescimentoDeReceita": { "valor": -0.010350031732213494, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0103500317, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2868,7 +2868,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11411169378286595 },
         "liquidezCorrente": { "valor": 2.4072879300656163 },
         "alavancagem": { "valor": 1.9106247438525623 },
-        "crescimentoDeReceita": { "valor": 0.20757582193676516, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2075758219, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2893,7 +2893,7 @@
         "retornoSobrePatrimonio": { "valor": 0.7047491812255511 },
         "liquidezCorrente": { "valor": 1.2655470260600126 },
         "alavancagem": { "valor": 3.391761433031833 },
-        "crescimentoDeReceita": { "valor": 0.10586661679696019, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1058666168, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2918,7 +2918,7 @@
         "retornoSobrePatrimonio": { "valor": 0.6505324135076237 },
         "liquidezCorrente": { "valor": 1.8419865802603659 },
         "alavancagem": { "valor": 2.4020525205558907 },
-        "crescimentoDeReceita": { "valor": 0.3275655923701557, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3275655924, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2943,7 +2943,7 @@
         "retornoSobrePatrimonio": { "valor": 0.07400491037709954 },
         "liquidezCorrente": { "valor": 1.458889663855567 },
         "alavancagem": { "valor": 1.9613768742818527 },
-        "crescimentoDeReceita": { "valor": -0.05167057513163087, "de": "2023-12-31", "ate": "2025-12-31", "ingenuo": -0.10125642118565925, "correcao": "outra-medida" }
+        "crescimentoDeReceita": { "valor": -0.0516705751, "de": "2023-12-31", "ate": "2025-12-31", "ingenuo": -0.1012564212, "correcao": "outra-medida" }
       }
     },
     {
@@ -2968,7 +2968,7 @@
         "retornoSobrePatrimonio": { "valor": 0.26517604771301734 },
         "liquidezCorrente": { "valor": 2.288074899734361 },
         "alavancagem": { "valor": 2.982405412025684 },
-        "crescimentoDeReceita": { "valor": -0.04907662740138763, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0490766274, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -2993,7 +2993,7 @@
         "retornoSobrePatrimonio": { "valor": -0.3141060625334258 },
         "liquidezCorrente": { "valor": 0.9738384250355446 },
         "alavancagem": { "valor": 5.054833353166543 },
-        "crescimentoDeReceita": { "valor": 0.20797686829449602, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2079768683, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3018,7 +3018,7 @@
         "retornoSobrePatrimonio": { "valor": 0.30095600049891047 },
         "liquidezCorrente": { "valor": 0.7036394562101959 },
         "alavancagem": { "valor": 1.286354065019773 },
-        "crescimentoDeReceita": { "valor": 0.02158893526734018, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0215889353, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3043,7 +3043,7 @@
         "retornoSobrePatrimonio": { "valor": 0.20763132308632087 },
         "liquidezCorrente": { "valor": 1.5663772890342536 },
         "alavancagem": { "valor": 1.9578866134786492 },
-        "crescimentoDeReceita": { "valor": 0.07426307490902273, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0742630749, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3068,7 +3068,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 1.7300323835569669 },
         "liquidezCorrente": { "valor": 0.34777143765373353 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.0844865404588235 },
-        "crescimentoDeReceita": { "valor": 0.15067995760402453, "de": "2020-12-31", "ate": "2024-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1506799576, "de": "2020-12-31", "ate": "2024-12-31" }
       }
     },
     {
@@ -3093,7 +3093,7 @@
         "retornoSobrePatrimonio": { "valor": 0.17086858583910566 },
         "liquidezCorrente": { "valor": 1.606923903566096 },
         "alavancagem": { "valor": 0.8342960485402221 },
-        "crescimentoDeReceita": { "valor": 0.036925335219657685, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0369253352, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3118,7 +3118,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1604862497847667, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.4183463227291493 },
         "alavancagem": { "valor": 0.7668811756200958 },
-        "crescimentoDeReceita": { "valor": 0.09635886842680597, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0963588684, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3143,7 +3143,7 @@
         "retornoSobrePatrimonio": { "valor": 0.13781187696368008 },
         "liquidezCorrente": { "valor": 2.446883168793132 },
         "alavancagem": { "valor": 1.5535149088213156 },
-        "crescimentoDeReceita": { "valor": -0.04258952756800738, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0425895276, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3168,7 +3168,7 @@
         "retornoSobrePatrimonio": { "valor": 0.42225355160073635 },
         "liquidezCorrente": { "valor": 3.7804701875112188 },
         "alavancagem": { "valor": 4.697747689697783 },
-        "crescimentoDeReceita": { "valor": 0.2504423922321082, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2504423922, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3193,7 +3193,7 @@
         "retornoSobrePatrimonio": { "valor": 0.40206280542866246 },
         "liquidezCorrente": { "valor": 2.103123707286705 },
         "alavancagem": { "valor": 4.4989890975247 },
-        "crescimentoDeReceita": { "valor": 0.13218071723042324, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1321807172, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3218,7 +3218,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.13053937053227674 },
         "liquidezCorrente": { "valor": 0.7279782594169365 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.628447612060655 },
-        "crescimentoDeReceita": { "valor": -0.011655297971421175, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.011655298, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3243,7 +3243,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09057733189914371 },
         "liquidezCorrente": { "valor": 2.223315732372625 },
         "alavancagem": { "valor": 2.590313009059674 },
-        "crescimentoDeReceita": { "valor": 0.1099716129459054, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1099716129, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3268,7 +3268,7 @@
         "retornoSobrePatrimonio": { "valor": 0.04106973556803044, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.9228692556893172 },
         "alavancagem": { "valor": 0.7699853576263317 },
-        "crescimentoDeReceita": { "valor": -0.05143913076303264, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0514391308, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3293,7 +3293,7 @@
         "retornoSobrePatrimonio": { "valor": 0.01279239290701483 },
         "liquidezCorrente": { "valor": 0.9924929395735773 },
         "alavancagem": { "valor": 1.0495952051287811 },
-        "crescimentoDeReceita": { "valor": 0.05716261696659641, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.057162617, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3320,7 +3320,7 @@
         "retornoSobrePatrimonio": { "valor": 0.023440308057232708 },
         "liquidezCorrente": { "valor": 1.451763035566421 },
         "alavancagem": { "valor": 1.3022559876926967 },
-        "crescimentoDeReceita": { "valor": 0.14352224023189764, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1435222402, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3345,7 +3345,7 @@
         "retornoSobrePatrimonio": { "valor": 0.02127661839002458 },
         "liquidezCorrente": { "valor": 0.7183801764853254 },
         "alavancagem": { "valor": 1.2195557652051414 },
-        "crescimentoDeReceita": { "valor": 0.09228060641095848, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0922806064, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3370,7 +3370,7 @@
         "retornoSobrePatrimonio": { "valor": 0.4800776156664998, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.2670958013107514 },
         "alavancagem": { "valor": 0.598040657590907 },
-        "crescimentoDeReceita": { "valor": 0.1751003023426545, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1751003023, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3395,7 +3395,7 @@
         "retornoSobrePatrimonio": { "valor": 0.26182004261332986 },
         "liquidezCorrente": { "valor": 1.7576600831414588 },
         "alavancagem": { "valor": 1.603864737007152 },
-        "crescimentoDeReceita": { "valor": 0.14738017375969092, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1473801738, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3420,7 +3420,7 @@
         "retornoSobrePatrimonio": { "valor": -0.1850757452103337 },
         "liquidezCorrente": { "valor": 0.7123825575638257 },
         "alavancagem": { "valor": 4.322696004333705 },
-        "crescimentoDeReceita": { "valor": 0.34452326796861765, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.344523268, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3445,7 +3445,7 @@
         "retornoSobrePatrimonio": { "valor": 0.007762729760049544 },
         "liquidezCorrente": { "valor": 1.6912668308156429 },
         "alavancagem": { "valor": 1.8385619977766385 },
-        "crescimentoDeReceita": { "valor": -0.0007875172852350731, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0007875173, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3470,7 +3470,7 @@
         "retornoSobrePatrimonio": { "valor": 0.3699635462935814 },
         "liquidezCorrente": { "valor": 2.3820497216399574 },
         "alavancagem": { "valor": 2.709140559015181 },
-        "crescimentoDeReceita": { "valor": 0.26755366496119515, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.267553665, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3495,7 +3495,7 @@
         "retornoSobrePatrimonio": { "valor": 0.14740103022225423 },
         "liquidezCorrente": { "valor": 3.4845271942613305 },
         "alavancagem": { "valor": 1.0015200719696236 },
-        "crescimentoDeReceita": { "valor": 0.31983066655493997, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3198306666, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3520,7 +3520,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1153010493574894 },
         "liquidezCorrente": { "valor": 2.3216076452190397 },
         "alavancagem": { "valor": 0.8011395109598797 },
-        "crescimentoDeReceita": { "valor": 0.0610175934675643, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0610175935, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3545,7 +3545,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08596599903640993 },
         "liquidezCorrente": { "valor": 1.4154760711093286 },
         "alavancagem": { "valor": 2.570528827402666 },
-        "crescimentoDeReceita": { "valor": 0.21862936163228985, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2186293616, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3570,7 +3570,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2100316196902893 },
         "liquidezCorrente": { "valor": 3.631264849998475 },
         "alavancagem": { "valor": 0.6011481151581064 },
-        "crescimentoDeReceita": { "valor": 0.1986046373711141, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1986046374, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3595,7 +3595,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10189961482077936 },
         "liquidezCorrente": { "valor": 1.3973354194534684 },
         "alavancagem": { "valor": 1.5380421562953457 },
-        "crescimentoDeReceita": { "valor": 0.08021320841793433, "de": "2023-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0802132084, "de": "2023-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3620,7 +3620,7 @@
         "retornoSobrePatrimonio": { "valor": 0.11207489200996255 },
         "liquidezCorrente": { "valor": 1.8513942969518191 },
         "alavancagem": { "valor": 1.0420596850521666 },
-        "crescimentoDeReceita": { "valor": 0.12824413515503386, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1282441352, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3645,7 +3645,7 @@
         "retornoSobrePatrimonio": { "valor": 0.06801155420754548 },
         "liquidezCorrente": { "valor": 2.582123448716152 },
         "alavancagem": { "valor": 0.8711006384197546 },
-        "crescimentoDeReceita": { "valor": 0.32143026207709857, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3214302621, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3670,7 +3670,7 @@
         "retornoSobrePatrimonio": { "valor": 0.18663129339800272 },
         "liquidezCorrente": { "valor": 1.5252899975476195 },
         "alavancagem": { "valor": 1.9740019048756645 },
-        "crescimentoDeReceita": { "valor": 0.11719522683614225, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1171952268, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3695,7 +3695,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09557771903901846 },
         "liquidezCorrente": { "valor": 1.7584511688532618 },
         "alavancagem": { "valor": 3.033750129319161 },
-        "crescimentoDeReceita": { "valor": 0.2664720712121371, "de": "2024-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2664720712, "de": "2024-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3720,7 +3720,7 @@
         "retornoSobrePatrimonio": { "valor": -0.3999175178299781 },
         "liquidezCorrente": { "valor": 1.6051408698108174 },
         "alavancagem": { "valor": 8.31316059821799 },
-        "crescimentoDeReceita": { "valor": 0.0821127947992073, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0821127948, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3745,7 +3745,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1811659530248934 },
         "liquidezCorrente": { "valor": 1.2535347005344537 },
         "alavancagem": { "valor": 1.0882901314558149 },
-        "crescimentoDeReceita": { "valor": 0.20750564393555782, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2075056439, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3770,7 +3770,7 @@
         "retornoSobrePatrimonio": { "valor": 0.024546464232217274 },
         "liquidezCorrente": { "valor": 1.0817941768434125 },
         "alavancagem": { "valor": 1.1203119407969524 },
-        "crescimentoDeReceita": { "valor": 0.23633820621790247, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2363382062, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3795,7 +3795,7 @@
         "retornoSobrePatrimonio": { "valor": 0.051394246161820985, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 6.772528983364478 },
         "alavancagem": { "valor": 0.8337439587748319 },
-        "crescimentoDeReceita": { "valor": 0.13969769506205898, "de": "2022-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1396976951, "de": "2022-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3820,7 +3820,7 @@
         "retornoSobrePatrimonio": { "valor": -11.007546600256584 },
         "liquidezCorrente": { "valor": 0.858388859315822 },
         "alavancagem": { "valor": 130.4438910270923 },
-        "crescimentoDeReceita": { "valor": 0.08048958571354925, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0804895857, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3845,7 +3845,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.6902437390349129 },
         "liquidezCorrente": { "valor": 1.1232066043422608 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.2734760853870453 },
-        "crescimentoDeReceita": { "valor": -0.29443181869054846, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2944318187, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3870,7 +3870,7 @@
         "retornoSobrePatrimonio": { "valor": 0.20444406678846072, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.0464508419583805 },
         "alavancagem": { "valor": 0.4272168494317299 },
-        "crescimentoDeReceita": { "valor": 0.02486207521469863, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0248620752, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3895,7 +3895,7 @@
         "retornoSobrePatrimonio": { "valor": 0.4543105680354129 },
         "liquidezCorrente": { "valor": 0.7969477519670629 },
         "alavancagem": { "valor": 0.5198675135153684 },
-        "crescimentoDeReceita": { "valor": 0.07056487446773163, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0705648745, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3920,7 +3920,7 @@
         "retornoSobrePatrimonio": { "valor": 0.047822522978181625 },
         "liquidezCorrente": { "valor": 1.148304470084135 },
         "alavancagem": { "valor": 3.0948187906587368 },
-        "crescimentoDeReceita": { "valor": 0.04095812368682372, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0409581237, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3945,7 +3945,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2770568108461326 },
         "liquidezCorrente": { "valor": 2.176397394798727 },
         "alavancagem": { "valor": 2.6715234949645876 },
-        "crescimentoDeReceita": { "valor": 0.39653444740364563, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3965344474, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3970,7 +3970,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05741743861912819, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.0642679964637924 },
         "alavancagem": { "valor": 0.3570985137125537 },
-        "crescimentoDeReceita": { "valor": -0.005807193373267072, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0058071934, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -3995,7 +3995,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1264253964347786 },
         "liquidezCorrente": { "valor": 2.232298168524199 },
         "alavancagem": { "valor": 1.0827865532604293 },
-        "crescimentoDeReceita": { "valor": 0.3754670021284783, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3754670021, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4020,7 +4020,7 @@
         "retornoSobrePatrimonio": { "valor": -0.06517789581379171 },
         "liquidezCorrente": { "valor": 2.9721397509796508 },
         "alavancagem": { "valor": 2.000532827147543 },
-        "crescimentoDeReceita": { "valor": 0.19057277056757282, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1905727706, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4045,7 +4045,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2785528637416837 },
         "liquidezCorrente": { "valor": 2.099077886283984 },
         "alavancagem": { "valor": 0.5325549480471388 },
-        "crescimentoDeReceita": { "valor": 0.21915533586468494, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2191553359, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4070,7 +4070,7 @@
         "retornoSobrePatrimonio": { "valor": 0.15968699454593657 },
         "liquidezCorrente": { "valor": 1.2622999644258637 },
         "alavancagem": { "valor": 1.4567547279968307 },
-        "crescimentoDeReceita": { "valor": 0.12025607024230434, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1202560702, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4095,7 +4095,7 @@
         "retornoSobrePatrimonio": { "valor": 0.07574307615050076 },
         "liquidezCorrente": { "valor": 3.042302476451112 },
         "alavancagem": { "valor": 1.9188988165736538 },
-        "crescimentoDeReceita": { "valor": 0.2071767714558399, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2071767715, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4120,7 +4120,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1488205939381962 },
         "liquidezCorrente": { "valor": 1.201924804089397 },
         "alavancagem": { "valor": 1.3691672277027103 },
-        "crescimentoDeReceita": { "valor": 0.15512616702918702, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.155126167, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4145,7 +4145,7 @@
         "retornoSobrePatrimonio": { "valor": 0.00472379292316524, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.853143293923202 },
         "alavancagem": { "valor": 2.691322318777425 },
-        "crescimentoDeReceita": { "valor": 0.10352516976949966, "de": "2022-03-31", "ate": "2026-03-31" }
+        "crescimentoDeReceita": { "valor": 0.1035251698, "de": "2022-03-31", "ate": "2026-03-31" }
       }
     },
     {
@@ -4170,7 +4170,7 @@
         "retornoSobrePatrimonio": { "valor": 0.14337213398951454 },
         "liquidezCorrente": { "valor": 3.6451601643355547 },
         "alavancagem": { "valor": 0.6106088173268567 },
-        "crescimentoDeReceita": { "valor": 0.047562338316423425, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0475623383, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4195,7 +4195,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10407385370753545 },
         "liquidezCorrente": { "valor": 2.59370875538863 },
         "alavancagem": { "valor": 2.431457290498025 },
-        "crescimentoDeReceita": { "valor": 0.24708864675462316, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2470886468, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4220,7 +4220,7 @@
         "retornoSobrePatrimonio": { "valor": 0.15614384151493352 },
         "liquidezCorrente": { "valor": 2.4230167611300475 },
         "alavancagem": { "valor": 0.82891334387824 },
-        "crescimentoDeReceita": { "valor": -0.015773998205810713, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0157739982, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4245,7 +4245,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1925831012788607, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.601724859270304 },
         "alavancagem": { "valor": 1.0623930421658032 },
-        "crescimentoDeReceita": { "valor": 0.03255473833324363, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0325547383, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4270,7 +4270,7 @@
         "retornoSobrePatrimonio": { "valor": 0.0671994178368326 },
         "liquidezCorrente": { "valor": 2.0839067862847047 },
         "alavancagem": { "valor": 0.9083281675336227 },
-        "crescimentoDeReceita": { "valor": -0.07795705266090724, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0779570527, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4295,7 +4295,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1362575156418299, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.785665834277527 },
         "alavancagem": { "valor": 1.3764987998665912 },
-        "crescimentoDeReceita": { "valor": -0.04157311510697026, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0415731151, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4320,7 +4320,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05545282477084771 },
         "liquidezCorrente": { "valor": 2.5581855609575337 },
         "alavancagem": { "valor": 3.014630116556845 },
-        "crescimentoDeReceita": { "valor": 0.4835045309591697, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.483504531, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4345,7 +4345,7 @@
         "retornoSobrePatrimonio": { "valor": 0.03822063632370406 },
         "liquidezCorrente": { "valor": 0.6827685799129479 },
         "alavancagem": { "valor": 5.860658449157552 },
-        "crescimentoDeReceita": { "valor": 0.22376467411263778, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2237646741, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4370,7 +4370,7 @@
         "retornoSobrePatrimonio": { "valor": 0.19093780164494137 },
         "liquidezCorrente": { "valor": 2.195477509923642 },
         "alavancagem": { "valor": 1.604165781999953 },
-        "crescimentoDeReceita": { "valor": 0.2561606375346053, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2561606375, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4395,7 +4395,7 @@
         "retornoSobrePatrimonio": { "valor": 0.02189386067045385 },
         "liquidezCorrente": { "valor": 2.9496630153022827 },
         "alavancagem": { "valor": 2.0132794765917446 },
-        "crescimentoDeReceita": { "valor": -0.026041891226460945, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0260418912, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4420,7 +4420,7 @@
         "retornoSobrePatrimonio": { "valor": 0.26064973191763685 },
         "liquidezCorrente": { "valor": 4.463437778937867 },
         "alavancagem": { "valor": 1.519419405703966 },
-        "crescimentoDeReceita": { "valor": 0.30395296481175427, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3039529648, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4445,7 +4445,7 @@
         "retornoSobrePatrimonio": { "valor": -0.17329074196002522 },
         "liquidezCorrente": { "valor": 1.0056687640708883 },
         "alavancagem": { "valor": 1.6822665714332246 },
-        "crescimentoDeReceita": { "valor": -0.016972986898419196, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0169729869, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4470,7 +4470,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.04416927050690616 },
         "liquidezCorrente": { "valor": 0.740762146560295 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.5907120352948894 },
-        "crescimentoDeReceita": { "valor": 0.10997330250294457, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1099733025, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4495,7 +4495,7 @@
         "retornoSobrePatrimonio": { "valor": 0.13156336141278568 },
         "liquidezCorrente": { "valor": 2.468916569501124 },
         "alavancagem": { "valor": 0.6114551220839972 },
-        "crescimentoDeReceita": { "valor": 0.05649935223766578, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0564993522, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4520,7 +4520,7 @@
         "retornoSobrePatrimonio": { "valor": 0.16567610856037404, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.858798465257731 },
         "alavancagem": { "valor": 0.9163369657792567 },
-        "crescimentoDeReceita": { "valor": 0.36487065492571635, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3648706549, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4545,7 +4545,7 @@
         "retornoSobrePatrimonio": { "valor": 0.166708679595629 },
         "liquidezCorrente": { "valor": 2.7733085804485302 },
         "alavancagem": { "valor": 1.7202930711726565 },
-        "crescimentoDeReceita": { "valor": 0.012300044679982802, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0123000447, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4570,7 +4570,7 @@
         "retornoSobrePatrimonio": { "valor": 0.02631875407569249 },
         "liquidezCorrente": { "valor": 1.488172930200655 },
         "alavancagem": { "valor": 2.0162255209000546 },
-        "crescimentoDeReceita": { "valor": 0.16875744148005034, "de": "2023-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1687574415, "de": "2023-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4595,7 +4595,7 @@
         "retornoSobrePatrimonio": { "valor": 0.07048870174896113 },
         "liquidezCorrente": { "valor": 4.047124595472744 },
         "alavancagem": { "valor": 0.6594895605472957 },
-        "crescimentoDeReceita": { "valor": 0.09789175756424684, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0978917576, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4620,7 +4620,7 @@
         "retornoSobrePatrimonio": { "valor": 0.014944854837160832 },
         "liquidezCorrente": { "valor": 1.4757503158078147 },
         "alavancagem": { "valor": 2.3621353145995085 },
-        "crescimentoDeReceita": { "valor": 0.3784013468455949, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3784013468, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4645,7 +4645,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10695430005720818, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 8.329160457780837 },
         "alavancagem": { "valor": 0.4056214412125869 },
-        "crescimentoDeReceita": { "valor": 0.11843648330161005, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1184364833, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4670,7 +4670,7 @@
         "retornoSobrePatrimonio": { "valor": 0.20183898603905037 },
         "liquidezCorrente": { "valor": 1.955813723159813 },
         "alavancagem": { "valor": 0.9534299194943111 },
-        "crescimentoDeReceita": { "valor": 0.04997741347654294, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0499774135, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4695,7 +4695,7 @@
         "retornoSobrePatrimonio": { "valor": -0.0913534533793484 },
         "liquidezCorrente": { "valor": 1.2563979042696949 },
         "alavancagem": { "valor": 0.4742915700759395 },
-        "crescimentoDeReceita": { "valor": 0.1678545273822214, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1678545274, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4720,7 +4720,7 @@
         "retornoSobrePatrimonio": { "valor": -0.08549659454751656 },
         "liquidezCorrente": { "valor": 0.7757104391280916 },
         "alavancagem": { "valor": 6.809012700739989 },
-        "crescimentoDeReceita": { "valor": 0.15866877255278355, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1586687726, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4745,7 +4745,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1252349595774941 },
         "liquidezCorrente": { "valor": 2.493802664522847 },
         "alavancagem": { "valor": 1.0415689280684044 },
-        "crescimentoDeReceita": { "valor": 0.14732280895888938, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.147322809, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4770,7 +4770,7 @@
         "retornoSobrePatrimonio": { "valor": -0.26758923433129456 },
         "liquidezCorrente": { "valor": 0.610380858267589 },
         "alavancagem": { "valor": 8.175769661442649 },
-        "crescimentoDeReceita": { "valor": -0.12457861474437237, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1245786147, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4795,7 +4795,7 @@
         "retornoSobrePatrimonio": { "valor": 0.014167267223695 },
         "liquidezCorrente": { "valor": 1.5752808353497079 },
         "alavancagem": { "valor": 1.073348655219876 },
-        "crescimentoDeReceita": { "valor": -0.1452143782253298, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1452143782, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4820,7 +4820,7 @@
         "retornoSobrePatrimonio": { "valor": -0.6611989142520178 },
         "liquidezCorrente": { "valor": 0.8841758377848559 },
         "alavancagem": { "valor": 7.256960355794032 },
-        "crescimentoDeReceita": { "valor": 0.18966986495288163, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.189669865, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4845,7 +4845,7 @@
         "retornoSobrePatrimonio": { "valor": 0.013030528382614039 },
         "liquidezCorrente": { "valor": 0.9068716248104263 },
         "alavancagem": { "valor": 2.010217909199787 },
-        "crescimentoDeReceita": { "valor": -0.0917236690037938, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.091723669, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4870,7 +4870,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2836968622915633 },
         "liquidezCorrente": { "valor": 1.1083186663449391 },
         "alavancagem": { "valor": 0.8779349713803402 },
-        "crescimentoDeReceita": { "valor": 0.14072233021571523, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1407223302, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4895,7 +4895,7 @@
         "retornoSobrePatrimonio": { "valor": 0.14415794832245865, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.96723702505027 },
         "alavancagem": { "valor": 1.322576367959789 },
-        "crescimentoDeReceita": { "valor": 0.15518470815070873, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1551847082, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4920,7 +4920,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.391503321603349 },
         "liquidezCorrente": { "valor": 0.20306510092537475 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.532055678463222 },
-        "crescimentoDeReceita": { "valor": -0.0019818104156333893, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0019818104, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4945,7 +4945,7 @@
         "retornoSobrePatrimonio": { "valor": 0.06899787729635938 },
         "liquidezCorrente": { "valor": 2.3490139895961453 },
         "alavancagem": { "valor": 1.209230037497628 },
-        "crescimentoDeReceita": { "valor": -0.010423320867890773, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0104233209, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4970,7 +4970,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2021604876087074 },
         "liquidezCorrente": { "valor": 0.18087019229052897 },
         "alavancagem": { "valor": 2.21314103209865 },
-        "crescimentoDeReceita": { "valor": -0.011052188155584175, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0110521882, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -4995,7 +4995,7 @@
         "retornoSobrePatrimonio": { "valor": -0.010576514579960885 },
         "liquidezCorrente": { "valor": 2.5997342012585993 },
         "alavancagem": { "valor": 1.5557717380954126 },
-        "crescimentoDeReceita": { "valor": 0.7263155332501796, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.7263155333, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5020,7 +5020,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1570616588371551 },
         "liquidezCorrente": { "valor": 1.5028164067073408 },
         "alavancagem": { "valor": 1.2681668240213748 },
-        "crescimentoDeReceita": { "valor": 0.1468165539020314, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1468165539, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5045,7 +5045,7 @@
         "retornoSobrePatrimonio": { "valor": 0.02290898818088049 },
         "liquidezCorrente": { "valor": 1.5296544516058053 },
         "alavancagem": { "valor": 0.5537791993632899 },
-        "crescimentoDeReceita": { "valor": 0.08878954018937613, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0887895402, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5070,7 +5070,7 @@
         "retornoSobrePatrimonio": { "valor": 0.278984811578489 },
         "liquidezCorrente": { "valor": 3.553230717948896 },
         "alavancagem": { "valor": 0.9649974838647336 },
-        "crescimentoDeReceita": { "valor": 0.0786293862538825, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0786293863, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5095,7 +5095,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05616916464248684 },
         "liquidezCorrente": { "valor": 1.4050222658424398 },
         "alavancagem": { "valor": 1.6830798501562205 },
-        "crescimentoDeReceita": { "valor": 0.36702745921602853, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3670274592, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5122,7 +5122,7 @@
         "retornoSobrePatrimonio": { "valor": -0.03167452068040893 },
         "liquidezCorrente": { "valor": 4.01965323387506 },
         "alavancagem": { "valor": 0.7529998330799382 },
-        "crescimentoDeReceita": { "valor": -0.04880954695895978, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.048809547, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5147,7 +5147,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1462358172044584 },
         "liquidezCorrente": { "valor": 2.5084296477061185 },
         "alavancagem": { "valor": 0.9581885244912727 },
-        "crescimentoDeReceita": { "valor": 0.08528118991076172, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0852811899, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5172,7 +5172,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1872391329671413 },
         "liquidezCorrente": { "valor": 1.0968011848083472 },
         "alavancagem": { "valor": 1.2358336544234267 },
-        "crescimentoDeReceita": { "valor": 0.26844061531589847, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2684406153, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5197,7 +5197,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 5.438766690982905 },
         "liquidezCorrente": { "valor": 0.2839235135407454 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -8.04653652193219 },
-        "crescimentoDeReceita": { "valor": 0.0037735508415703833, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0037735508, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5222,7 +5222,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.28199639944581334 },
         "liquidezCorrente": { "valor": 0.2748117354826803 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.8408732035253352 },
-        "crescimentoDeReceita": { "valor": 0.17101832718638543, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1710183272, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5247,7 +5247,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05809649890746554 },
         "liquidezCorrente": { "valor": 1.6045330380682556 },
         "alavancagem": { "valor": 0.6172321511185133 },
-        "crescimentoDeReceita": { "valor": 0.005965111427766567, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0059651114, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5272,7 +5272,7 @@
         "retornoSobrePatrimonio": { "valor": 0.03302349732286042 },
         "liquidezCorrente": { "valor": 2.2502224385859795 },
         "alavancagem": { "valor": 1.3568901043260897 },
-        "crescimentoDeReceita": { "valor": 0.04452612531070299, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0445261253, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5297,7 +5297,7 @@
         "retornoSobrePatrimonio": { "valor": 0.12337513915633032, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.5953496321161103 },
         "alavancagem": { "valor": 1.253449514823335 },
-        "crescimentoDeReceita": { "valor": 0.09688710598029293, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.096887106, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5322,7 +5322,7 @@
         "retornoSobrePatrimonio": { "valor": 0.01537136962665025 },
         "liquidezCorrente": { "valor": 1.6933194911344012 },
         "alavancagem": { "valor": 1.5788527430266341 },
-        "crescimentoDeReceita": { "valor": 0.11221489784093519, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1122148978, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5347,7 +5347,7 @@
         "retornoSobrePatrimonio": { "valor": 1.02241904234708, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 0.4566385794352396 },
         "alavancagem": { "valor": 14.36074857884988 },
-        "crescimentoDeReceita": { "valor": 0.05364902831221241, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0536490283, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5372,7 +5372,7 @@
         "retornoSobrePatrimonio": { "valor": 0.0740363035302681 },
         "liquidezCorrente": { "valor": 2.67894940611603 },
         "alavancagem": { "valor": 1.2595800982651948 },
-        "crescimentoDeReceita": { "valor": 0.16433533282142854, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1643353328, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5397,7 +5397,7 @@
         "retornoSobrePatrimonio": { "valor": -0.8346066949943 },
         "liquidezCorrente": { "valor": 0.22753565793010616 },
         "alavancagem": { "valor": 3.5541030158565654 },
-        "crescimentoDeReceita": { "valor": 0.0015377630810315956, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0015377631, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5422,7 +5422,7 @@
         "retornoSobrePatrimonio": { "valor": 0.0476670767711778 },
         "liquidezCorrente": { "valor": 2.362266516586388 },
         "alavancagem": { "valor": 1.7673644028854687 },
-        "crescimentoDeReceita": { "valor": 0.24618192423398777, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2461819242, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5447,7 +5447,7 @@
         "retornoSobrePatrimonio": { "valor": 0.25171206225680937 },
         "liquidezCorrente": { "valor": 2.716882847524689 },
         "alavancagem": { "valor": 0.7230385567739653 },
-        "crescimentoDeReceita": { "valor": 0.24570618648952025, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2457061865, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5472,7 +5472,7 @@
         "retornoSobrePatrimonio": { "valor": -0.16335908512963884 },
         "liquidezCorrente": { "valor": 0.7746446894717696 },
         "alavancagem": { "valor": 9.808385815940337 },
-        "crescimentoDeReceita": { "valor": 0.10190982072010835, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1019098207, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5497,7 +5497,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.12523304607691632 },
         "liquidezCorrente": { "valor": 0.6489460266444464 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.2512270859138601 },
-        "crescimentoDeReceita": { "valor": 0.06993825309910662, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0699382531, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5522,7 +5522,7 @@
         "retornoSobrePatrimonio": { "valor": -0.04444210735250769 },
         "liquidezCorrente": { "valor": 1.5423688811065275 },
         "alavancagem": { "valor": 0.830258000137263 },
-        "crescimentoDeReceita": { "valor": -0.16678401040164492, "de": "2022-06-30", "ate": "2026-06-30" }
+        "crescimentoDeReceita": { "valor": -0.1667840104, "de": "2022-06-30", "ate": "2026-06-30" }
       }
     },
     {
@@ -5547,7 +5547,7 @@
         "retornoSobrePatrimonio": { "valor": -0.18261491956335738 },
         "liquidezCorrente": { "valor": 2.6008106518655754 },
         "alavancagem": { "valor": 1.3753537613885312 },
-        "crescimentoDeReceita": { "valor": 0.17219334594220292, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1721933459, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5572,7 +5572,7 @@
         "retornoSobrePatrimonio": { "valor": -0.41051119306973155 },
         "liquidezCorrente": { "valor": 1.6784410196629695 },
         "alavancagem": { "valor": 1.547439746118878 },
-        "crescimentoDeReceita": { "valor": -0.049151103421618325, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0491511034, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5597,7 +5597,7 @@
         "retornoSobrePatrimonio": { "valor": -0.11774598990182732 },
         "liquidezCorrente": { "valor": 1.0582460410599672 },
         "alavancagem": { "valor": 2.3216505686524487 },
-        "crescimentoDeReceita": { "valor": 0.06190492579646256, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0619049258, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5622,7 +5622,7 @@
         "retornoSobrePatrimonio": { "valor": 0.12826656161596953 },
         "liquidezCorrente": { "valor": 3.2954659381422626 },
         "alavancagem": { "valor": 0.9348164952234761 },
-        "crescimentoDeReceita": { "valor": 0.05834573805017573, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0583457381, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5647,7 +5647,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10265948449112548 },
         "liquidezCorrente": { "valor": 2.65185301146017 },
         "alavancagem": { "valor": 0.4431796490541969 },
-        "crescimentoDeReceita": { "valor": 0.012928277479770545, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0129282775, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5672,7 +5672,7 @@
         "retornoSobrePatrimonio": { "valor": -0.11689307240539724 },
         "liquidezCorrente": { "valor": 2.0711428541536616 },
         "alavancagem": { "valor": 0.6271374643025043 },
-        "crescimentoDeReceita": { "valor": -0.04618557609921481, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0461855761, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5697,7 +5697,7 @@
         "retornoSobrePatrimonio": { "valor": 0.9280226286014998, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.9811218226095357 },
         "alavancagem": { "valor": 8.695447967372715 },
-        "crescimentoDeReceita": { "valor": 0.08402422684732902, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0840242268, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5722,7 +5722,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 1.2943051109378119 },
         "liquidezCorrente": { "valor": 0.810738221837517 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.3172639025924506 },
-        "crescimentoDeReceita": { "valor": -0.2598772597008583, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2598772597, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5747,7 +5747,7 @@
         "retornoSobrePatrimonio": { "valor": 0.0954945434129776, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.2599502435557044 },
         "alavancagem": { "valor": 0.4388751789348296 },
-        "crescimentoDeReceita": { "valor": 0.04961614792061675, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0496161479, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5772,7 +5772,7 @@
         "retornoSobrePatrimonio": { "valor": -1.7526182237600922 },
         "liquidezCorrente": { "valor": 1.5505381443002688 },
         "alavancagem": { "valor": 5.711213635781109 },
-        "crescimentoDeReceita": { "valor": 0.13850674936382723, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1385067494, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5797,7 +5797,7 @@
         "retornoSobrePatrimonio": { "valor": 0.22801174770807892 },
         "liquidezCorrente": { "valor": 1.4750132156424032 },
         "alavancagem": { "valor": 0.6145122035122723 },
-        "crescimentoDeReceita": { "valor": 0.08441359076174315, "de": "2023-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0844135908, "de": "2023-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5822,7 +5822,7 @@
         "retornoSobrePatrimonio": { "valor": 0.014666397453356647, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 5.09300506402075 },
         "alavancagem": { "valor": 0.4994193298020566 },
-        "crescimentoDeReceita": { "valor": -0.01957830795135318, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.019578308, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5847,7 +5847,7 @@
         "retornoSobrePatrimonio": { "valor": -0.3542864727042295 },
         "liquidezCorrente": { "valor": 1.247553943526379 },
         "alavancagem": { "valor": 2.075985356202502 },
-        "crescimentoDeReceita": { "valor": -0.06714364782544535, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0671436478, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5872,7 +5872,7 @@
         "retornoSobrePatrimonio": { "valor": 0.7253879419994912 },
         "liquidezCorrente": { "valor": 1.3771061167082868 },
         "alavancagem": { "valor": 3.416878656830323 },
-        "crescimentoDeReceita": { "valor": -0.012990182980859855, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.012990183, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5897,7 +5897,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 1.0665102191175266 },
         "liquidezCorrente": { "valor": 0.3869555673856386 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -5.107419434060087 },
-        "crescimentoDeReceita": { "valor": -0.20975074442274788, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2097507444, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5922,7 +5922,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.6206180472624377 },
         "liquidezCorrente": { "valor": 0.9169085066915114 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -8.845676434080254 },
-        "crescimentoDeReceita": { "valor": 0.26573490690383017, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2657349069, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5947,7 +5947,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1380676236651139, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.6126717784731057 },
         "alavancagem": { "valor": 1.0240165062866842 },
-        "crescimentoDeReceita": { "valor": 0.34589996577709115, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3458999658, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5972,7 +5972,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.1764945415521509 },
         "liquidezCorrente": { "valor": 0.027077634292074 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.1600143476625266 },
-        "crescimentoDeReceita": { "valor": -0.41230968262301715, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.4123096826, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -5997,7 +5997,7 @@
         "retornoSobrePatrimonio": { "valor": 0.3095728748821703, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 2.0597234054472784 },
         "alavancagem": { "valor": 5.459815471502548 },
-        "crescimentoDeReceita": { "valor": 0.06261262272066426, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0626126227, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6022,7 +6022,7 @@
         "retornoSobrePatrimonio": { "valor": 0.25585310127951844, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.4344190948763345 },
         "alavancagem": { "valor": 0.8017069613334196 },
-        "crescimentoDeReceita": { "valor": 0.0951606299383192, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0951606299, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6047,7 +6047,7 @@
         "retornoSobrePatrimonio": { "valor": 0.03561187859528328 },
         "liquidezCorrente": { "valor": 1.781955245956391 },
         "alavancagem": { "valor": 0.8718552765149843 },
-        "crescimentoDeReceita": { "valor": 0.5689251767060544, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.5689251767, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6072,7 +6072,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08921846339287319, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.905860537211657 },
         "alavancagem": { "valor": 0.34872653269629833 },
-        "crescimentoDeReceita": { "valor": -0.021826067765295165, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0218260678, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6097,7 +6097,7 @@
         "retornoSobrePatrimonio": { "valor": -0.13630486125522703 },
         "liquidezCorrente": { "valor": 0.8376131068507826 },
         "alavancagem": { "valor": 1.5412243416481335 },
-        "crescimentoDeReceita": { "valor": 0.5306586624275238, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.5306586624, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6122,7 +6122,7 @@
         "retornoSobrePatrimonio": { "valor": 0.20179177997140904, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 6.68165906050109 },
         "alavancagem": { "valor": 0.1631768377235973 },
-        "crescimentoDeReceita": { "valor": 0.1043640068106213, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1043640068, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6147,7 +6147,7 @@
         "retornoSobrePatrimonio": { "valor": 0.08019227333771287 },
         "liquidezCorrente": { "valor": 6.29203812200895 },
         "alavancagem": { "valor": 1.5184028893509405 },
-        "crescimentoDeReceita": { "valor": 0.14501892759676416, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1450189276, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6172,7 +6172,7 @@
         "retornoSobrePatrimonio": { "valor": 0.16325947921425307 },
         "liquidezCorrente": { "valor": 3.693067716282432 },
         "alavancagem": { "valor": 0.5830242119689356 },
-        "crescimentoDeReceita": { "valor": 0.11066142266635781, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1106614227, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6197,7 +6197,7 @@
         "retornoSobrePatrimonio": { "valor": -0.22419480113378457 },
         "liquidezCorrente": { "valor": 3.0739864948735134 },
         "alavancagem": { "valor": 1.975666670029017 },
-        "crescimentoDeReceita": { "valor": -0.02562343360581265, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0256234336, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6222,7 +6222,7 @@
         "retornoSobrePatrimonio": { "valor": 0.16818831273264637, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 4.329710080364939 },
         "alavancagem": { "valor": 0.3359764989787063 },
-        "crescimentoDeReceita": { "valor": 0.027946622008880206, "de": "2022-03-31", "ate": "2026-03-31" }
+        "crescimentoDeReceita": { "valor": 0.027946622, "de": "2022-03-31", "ate": "2026-03-31" }
       }
     },
     {
@@ -6247,7 +6247,7 @@
         "retornoSobrePatrimonio": { "valor": -0.0022003686582576553 },
         "liquidezCorrente": { "valor": 2.0527038356738627 },
         "alavancagem": { "valor": 0.22350148138854845 },
-        "crescimentoDeReceita": { "valor": 0.14960385423179745, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1496038542, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6272,7 +6272,7 @@
         "retornoSobrePatrimonio": { "valor": -0.29907575019146415 },
         "liquidezCorrente": { "valor": 0.4546512000170745 },
         "alavancagem": { "valor": 9.23310763768015 },
-        "crescimentoDeReceita": { "valor": -0.1918730587243458, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1918730587, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6297,7 +6297,7 @@
         "retornoSobrePatrimonio": { "valor": 2.7203535438714845, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 2.8270071979077462 },
         "alavancagem": { "valor": 1.2876997512332926 },
-        "crescimentoDeReceita": { "valor": 0.08091268357624903, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0809126836, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6322,7 +6322,7 @@
         "retornoSobrePatrimonio": { "valor": 0.23520652832419728 },
         "liquidezCorrente": { "valor": 2.7382659057460796 },
         "alavancagem": { "valor": 0.6550075545790968 },
-        "crescimentoDeReceita": { "valor": 0.06805654014160845, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0680565401, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6347,7 +6347,7 @@
         "retornoSobrePatrimonio": { "valor": 0.204034628711121 },
         "liquidezCorrente": { "valor": 2.2121173367436655 },
         "alavancagem": { "valor": 2.543705110462356 },
-        "crescimentoDeReceita": { "valor": 0.21545262684455913, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2154526268, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6372,7 +6372,7 @@
         "retornoSobrePatrimonio": { "valor": 0.22381123801420297 },
         "liquidezCorrente": { "valor": 3.8087644502746576 },
         "alavancagem": { "valor": 0.2205713911705992 },
-        "crescimentoDeReceita": { "valor": 0.12392449702147368, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.123924497, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6397,7 +6397,7 @@
         "retornoSobrePatrimonio": { "valor": 0.16179572372829945 },
         "liquidezCorrente": { "valor": 3.775405677415797 },
         "alavancagem": { "valor": 1.8460556296249269 },
-        "crescimentoDeReceita": { "valor": 0.4959618815304554, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.4959618815, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6425,7 +6425,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.009592662086307692 },
         "liquidezCorrente": { "valor": 0.05032363780286662 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.5211518374115574 },
-        "crescimentoDeReceita": { "valor": 0.12194433794212434, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1219443379, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6450,7 +6450,7 @@
         "retornoSobrePatrimonio": { "valor": -5.535244933037313 },
         "liquidezCorrente": { "valor": 0.45270808760241005 },
         "alavancagem": { "valor": 9.512873308028361 },
-        "crescimentoDeReceita": { "valor": 0.4601913859781217, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.460191386, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6475,7 +6475,7 @@
         "retornoSobrePatrimonio": { "valor": -1.1149966497039063 },
         "liquidezCorrente": { "valor": 0.2139432137523677 },
         "alavancagem": { "valor": 6.0629312374363895 },
-        "crescimentoDeReceita": { "valor": 0.05690147995684747, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.05690148, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6500,7 +6500,7 @@
         "retornoSobrePatrimonio": { "valor": 0.05565984502048576 },
         "liquidezCorrente": { "valor": 1.2952133919793969 },
         "alavancagem": { "valor": 0.6939990974521237 },
-        "crescimentoDeReceita": { "valor": -0.3860428275371335, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.3860428275, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6525,7 +6525,7 @@
         "retornoSobrePatrimonio": { "valor": 0.22350752842468638, "ressalva": "patrimonio-pequeno" },
         "liquidezCorrente": { "valor": 1.037985159244842 },
         "alavancagem": { "valor": 21.319197802113628 },
-        "crescimentoDeReceita": { "valor": 0.08995696396996333, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.089956964, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6550,7 +6550,7 @@
         "retornoSobrePatrimonio": { "valor": -0.04524773607199735 },
         "liquidezCorrente": { "valor": 1.7760288144685417 },
         "alavancagem": { "valor": 1.8345041775834934 },
-        "crescimentoDeReceita": { "valor": 0.010059403378556375, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0100594034, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6575,7 +6575,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10377981448381488 },
         "liquidezCorrente": { "valor": 3.7847956325270413 },
         "alavancagem": { "valor": 0.22066953157681843 },
-        "crescimentoDeReceita": { "valor": -0.011979216497292056, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0119792165, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6601,7 +6601,7 @@
         "retornoSobrePatrimonio": { "valor": 0.051572895520618785 },
         "liquidezCorrente": { "valor": 2.961338220530899 },
         "alavancagem": { "valor": 3.8386059537392385 },
-        "crescimentoDeReceita": { "valor": -0.040082533013858224, "de": "2021-12-31", "ate": "2025-12-31", "ingenuo": -0.8292998533121827, "correcao": "escala" }
+        "crescimentoDeReceita": { "valor": -0.040082533, "de": "2021-12-31", "ate": "2025-12-31", "ingenuo": -0.8292998533, "correcao": "escala" }
       }
     },
     {
@@ -6626,7 +6626,7 @@
         "retornoSobrePatrimonio": { "valor": 0.15945835563191843 },
         "liquidezCorrente": { "valor": 1.8016557177253947 },
         "alavancagem": { "valor": 0.49605667126721686 },
-        "crescimentoDeReceita": { "valor": 0.12774639784873343, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1277463978, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6651,7 +6651,7 @@
         "retornoSobrePatrimonio": { "valor": -0.012170417497546925 },
         "liquidezCorrente": { "valor": 3.301010264285137 },
         "alavancagem": { "valor": 0.27578894058810494 },
-        "crescimentoDeReceita": { "valor": 0.024757123313343676, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0247571233, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6676,7 +6676,7 @@
         "retornoSobrePatrimonio": { "valor": -0.02132959924467637 },
         "liquidezCorrente": { "valor": 2.226703744196733 },
         "alavancagem": { "valor": 0.6721423376755936 },
-        "crescimentoDeReceita": { "valor": 0.2592775342721383, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2592775343, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6701,7 +6701,7 @@
         "retornoSobrePatrimonio": { "valor": -0.05515691531304211 },
         "liquidezCorrente": { "valor": 2.47018202317198 },
         "alavancagem": { "valor": 0.4952327445723598 },
-        "crescimentoDeReceita": { "valor": 0.2557882187739515, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2557882188, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6726,7 +6726,7 @@
         "retornoSobrePatrimonio": { "valor": 0.10005901920216169 },
         "liquidezCorrente": { "valor": 1.0343240894982935 },
         "alavancagem": { "valor": 0.8415105942771194 },
-        "crescimentoDeReceita": { "valor": 0.13600707455479832, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1360070746, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6751,7 +6751,7 @@
         "retornoSobrePatrimonio": { "valor": -0.06401423400752718 },
         "liquidezCorrente": { "valor": 1.4606207988253916 },
         "alavancagem": { "valor": 1.3006268949576805 },
-        "crescimentoDeReceita": { "valor": 0.020135486500322264, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0201354865, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6776,7 +6776,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.0018996314148001135 },
         "liquidezCorrente": { "valor": 0.35210833640196293 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.8358742759933573 },
-        "crescimentoDeReceita": { "valor": 0.16920717327352697, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1692071733, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6801,7 +6801,7 @@
         "retornoSobrePatrimonio": { "valor": 0.5280331018176444 },
         "liquidezCorrente": { "valor": 1.5474682927779617 },
         "alavancagem": { "valor": 0.948588739470962 },
-        "crescimentoDeReceita": { "valor": 0.28853337549255387, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2885333755, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6826,7 +6826,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1065711628643226 },
         "liquidezCorrente": { "valor": 1.5895481162302507 },
         "alavancagem": { "valor": 1.572092839193494 },
-        "crescimentoDeReceita": { "valor": 0.1390495880626672, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1390495881, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6851,7 +6851,7 @@
         "retornoSobrePatrimonio": { "valor": -0.34298133539766323 },
         "liquidezCorrente": { "valor": 1.4407120566796183 },
         "alavancagem": { "valor": 3.102797463888499 },
-        "crescimentoDeReceita": { "valor": 0.10031931678974115, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1003193168, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6876,7 +6876,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1535266827791205 },
         "liquidezCorrente": { "valor": 2.291164841158024 },
         "alavancagem": { "valor": 0.9085618245964941 },
-        "crescimentoDeReceita": { "valor": 0.12417935922500245, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1241793592, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6901,7 +6901,7 @@
         "retornoSobrePatrimonio": { "valor": 0.2273074388748522, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 1.4976170013282288 },
         "alavancagem": { "valor": 0.732349745375522 },
-        "crescimentoDeReceita": { "valor": -0.022626296134810486, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0226262961, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6926,7 +6926,7 @@
         "retornoSobrePatrimonio": { "valor": -4.326067211625794 },
         "liquidezCorrente": { "valor": 0.7645353253988352 },
         "alavancagem": { "valor": 48.74568574023615 },
-        "crescimentoDeReceita": { "valor": -0.05157958401842744, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.051579584, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6951,7 +6951,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.48663952156762946 },
         "liquidezCorrente": { "valor": 0.8530300804774532 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -9.412791067565848 },
-        "crescimentoDeReceita": { "valor": 0.4304063655806549, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.4304063656, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -6976,7 +6976,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.014665162004728307 },
         "liquidezCorrente": { "valor": 0.5907679684208192 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.7000005291894273 },
-        "crescimentoDeReceita": { "valor": 0.09856018993534366, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0985601899, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7001,7 +7001,7 @@
         "retornoSobrePatrimonio": { "valor": -0.5219474260258453 },
         "liquidezCorrente": { "valor": 1.3015408564798132 },
         "alavancagem": { "valor": 2.2415848998636685 },
-        "crescimentoDeReceita": { "valor": 0.5500437259359852, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.5500437259, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7026,7 +7026,7 @@
         "retornoSobrePatrimonio": { "valor": -0.040275482229376394 },
         "liquidezCorrente": { "valor": 1.1027748525244223 },
         "alavancagem": { "valor": 0.763980402927245 },
-        "crescimentoDeReceita": { "valor": 0.05275882768058637, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0527588277, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7051,7 +7051,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.8027009660153571 },
         "liquidezCorrente": { "valor": 1.0191747156197013 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -3.66544852764326 },
-        "crescimentoDeReceita": { "valor": 1.5338130985566831, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 1.5338130986, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7076,7 +7076,7 @@
         "retornoSobrePatrimonio": { "valor": 0.13381805388607113 },
         "liquidezCorrente": { "valor": 1.7854370847858976 },
         "alavancagem": { "valor": 0.4185991966929549 },
-        "crescimentoDeReceita": { "valor": 0.047433603671245717, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0474336037, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7101,7 +7101,7 @@
         "retornoSobrePatrimonio": { "valor": -0.04499017414233651 },
         "liquidezCorrente": { "valor": 2.715855526749941 },
         "alavancagem": { "valor": 0.39349723378279633 },
-        "crescimentoDeReceita": { "valor": -0.1672673506591824, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1672673507, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7126,7 +7126,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.6271144563960928 },
         "liquidezCorrente": { "valor": 0.24771170399520018 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.557664987161047 },
-        "crescimentoDeReceita": { "valor": -0.04202215670777465, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0420221567, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7151,7 +7151,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.10087219924963722 },
         "liquidezCorrente": { "valor": 0.2654200996491317 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.129181724951814 },
-        "crescimentoDeReceita": { "valor": -0.26658073869922483, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2665807387, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7176,7 +7176,7 @@
         "retornoSobrePatrimonio": { "valor": 0.0019193857965451055 },
         "liquidezCorrente": { "valor": 1.014536944573611 },
         "alavancagem": { "valor": 1.2496157551422624 },
-        "crescimentoDeReceita": { "valor": -0.24387796999399503, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.24387797, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7201,7 +7201,7 @@
         "retornoSobrePatrimonio": { "valor": 0.03694448737044112, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 3.342274970480487 },
         "alavancagem": { "valor": 0.4178686859055504 },
-        "crescimentoDeReceita": { "valor": 0.40624651497693587, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.406246515, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7226,7 +7226,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.14335034863371238 },
         "liquidezCorrente": { "valor": 0.3783886194353023 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.4345404739008056 },
-        "crescimentoDeReceita": { "valor": -0.08046267622668657, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0804626762, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7253,7 +7253,7 @@
         "retornoSobrePatrimonio": { "valor": -0.20183282832015373 },
         "liquidezCorrente": { "valor": 0.3785824778512164 },
         "alavancagem": { "valor": 2.747782868967556 },
-        "crescimentoDeReceita": { "valor": 0.04355254529791819, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0435525453, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7278,7 +7278,7 @@
         "retornoSobrePatrimonio": { "valor": 0.007203068856480561, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 0.8202217006475695 },
         "alavancagem": { "valor": 0.38742036016862313 },
-        "crescimentoDeReceita": { "valor": -0.01897892922044353, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0189789292, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7303,7 +7303,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.11159390627520568 },
         "liquidezCorrente": { "valor": 0.03968654452017276 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.0696627480238747 },
-        "crescimentoDeReceita": { "valor": 0.3301264859956592, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.330126486, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7328,7 +7328,7 @@
         "retornoSobrePatrimonio": { "valor": -0.6025832347038542 },
         "liquidezCorrente": { "valor": 1.3944583413507794 },
         "alavancagem": { "valor": 1.1050275304893737 },
-        "crescimentoDeReceita": { "valor": 0.2864664451614771, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2864664452, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7353,7 +7353,7 @@
         "retornoSobrePatrimonio": { "valor": -3.4535169367379597 },
         "liquidezCorrente": { "valor": 4.668258085881444 },
         "alavancagem": { "valor": 0.28957352024220023 },
-        "crescimentoDeReceita": { "valor": 0.07549188116760774, "de": "2022-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0754918812, "de": "2022-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7378,7 +7378,7 @@
         "retornoSobrePatrimonio": { "valor": 0.1164618611967179 },
         "liquidezCorrente": { "valor": 0.6167619452493092 },
         "alavancagem": { "valor": 1.5667719981693249 },
-        "crescimentoDeReceita": { "valor": -0.29176487793759665, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2917648779, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7403,7 +7403,7 @@
         "retornoSobrePatrimonio": { "valor": 0.20988518081206348 },
         "liquidezCorrente": { "valor": 1.0346024471501551 },
         "alavancagem": { "valor": 1.3513344600037487 },
-        "crescimentoDeReceita": { "valor": -0.1797966879399585, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1797966879, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7428,7 +7428,7 @@
         "retornoSobrePatrimonio": { "valor": -0.8080569356787969 },
         "liquidezCorrente": { "valor": 1.2473265205991126 },
         "alavancagem": { "valor": 5.446904793876729 },
-        "crescimentoDeReceita": { "valor": -0.13632748865975297, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1363274887, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7453,7 +7453,7 @@
         "retornoSobrePatrimonio": { "valor": 0.09634355391681221 },
         "liquidezCorrente": { "valor": 2.2214132086268474 },
         "alavancagem": { "valor": 0.3896557021799599 },
-        "crescimentoDeReceita": { "valor": -0.20048605941762732, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2004860594, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7478,7 +7478,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.08480935060689035 },
         "liquidezCorrente": { "valor": 0.44152480627243684 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.608516898933344 },
-        "crescimentoDeReceita": { "valor": 0.22721262726437064, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.2272126273, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7503,7 +7503,7 @@
         "retornoSobrePatrimonio": { "valor": 0.06866524779568257 },
         "liquidezCorrente": { "valor": 4.50781371180394 },
         "alavancagem": { "valor": 1.0452660383095165 },
-        "crescimentoDeReceita": { "valor": 0.1703416404681961, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1703416405, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7528,7 +7528,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.4332123725591844 },
         "liquidezCorrente": { "valor": 0.8963229638492437 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -6.201461403638698 },
-        "crescimentoDeReceita": { "valor": -0.1933743323078555, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1933743323, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7553,7 +7553,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.04361176658969732 },
         "liquidezCorrente": { "valor": 2.599133596525416 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.4277567911413063 },
-        "crescimentoDeReceita": { "valor": -0.0906147764145313, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0906147764, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7578,7 +7578,7 @@
         "retornoSobrePatrimonio": { "valor": -0.1949228028503563 },
         "liquidezCorrente": { "valor": 6.018746338605741 },
         "alavancagem": { "valor": 0.12885985748218529 },
-        "crescimentoDeReceita": { "valor": -0.22988505747126442, "de": "2024-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2298850575, "de": "2024-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7603,7 +7603,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.17044955257307462 },
         "liquidezCorrente": { "valor": 0.47788901764851155 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.4778587496151372 },
-        "crescimentoDeReceita": { "valor": -0.18782861493577585, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.1878286149, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7628,7 +7628,7 @@
         "retornoSobrePatrimonio": { "valor": -0.6475970988951399 },
         "liquidezCorrente": { "valor": 8.244351154463514 },
         "alavancagem": { "valor": 0.08218290818439941 },
-        "crescimentoDeReceita": { "valor": -0.29730143777463414, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2973014378, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7653,7 +7653,7 @@
         "retornoSobrePatrimonio": { "valor": 0.310349358519523, "ressalva": "alem-da-operacao" },
         "liquidezCorrente": { "valor": 8.96885969311002 },
         "alavancagem": { "valor": 0.20954678523937917 },
-        "crescimentoDeReceita": { "valor": -0.047881759169557614, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0478817592, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7678,7 +7678,7 @@
         "retornoSobrePatrimonio": { "valor": -0.3186119873817035 },
         "liquidezCorrente": { "valor": 1.529763452040551 },
         "alavancagem": { "valor": 6.351209253417455 },
-        "crescimentoDeReceita": { "valor": -0.04539642054399662, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.0453964205, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7703,7 +7703,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.3022029949142632 },
         "liquidezCorrente": { "valor": 0.14894770429287185 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.218215617104139 },
-        "crescimentoDeReceita": { "valor": -0.2813825671030168, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.2813825671, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7728,7 +7728,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -0.002695163567562006 },
         "liquidezCorrente": { "valor": 0.6120328167730174 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.0359860068708093 },
-        "crescimentoDeReceita": { "valor": 0.1589923383645102, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.1589923384, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7753,7 +7753,7 @@
         "retornoSobrePatrimonio": { "valor": -0.03973130765757048 },
         "liquidezCorrente": { "valor": 0.6076729846997031 },
         "alavancagem": { "valor": 0.08207938197535643 },
-        "crescimentoDeReceita": { "valor": 0.30709736123748854, "de": "2024-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.3070973612, "de": "2024-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7778,7 +7778,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.06646998418933676 },
         "liquidezCorrente": { "valor": 0.004054949110894263 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.1027693110136754 },
-        "crescimentoDeReceita": { "valor": 0.08421727861021844, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": 0.0842172786, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7803,7 +7803,7 @@
         "retornoSobrePatrimonio": { "valor": -0.07267146915584416 },
         "liquidezCorrente": { "valor": 2.8267013759761994 },
         "alavancagem": { "valor": 0.3946580762987013 },
-        "crescimentoDeReceita": { "valor": -0.7756177307443337, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.7756177307, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7828,7 +7828,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": 0.739602406487052 },
         "liquidezCorrente": { "valor": 0.6256663264148803 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -2.424317726044119 },
-        "crescimentoDeReceita": { "valor": -0.5967451082738011, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.5967451083, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
@@ -7878,7 +7878,7 @@
         "retornoSobrePatrimonio": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.0446615898671225 },
         "liquidezCorrente": { "valor": 0.031673500046946884 },
         "alavancagem": { "valor": null, "motivo": "patrimonio-negativo", "ingenuo": -1.1058454425363275 },
-        "crescimentoDeReceita": { "valor": -0.7396055185320862, "de": "2021-12-31", "ate": "2025-12-31" }
+        "crescimentoDeReceita": { "valor": -0.7396055185, "de": "2021-12-31", "ate": "2025-12-31" }
       }
     },
     {
