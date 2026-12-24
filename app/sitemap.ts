@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-import { site } from '@/conteudo/carregar'
+import { CAMINHOS, IDIOMAS, alternativas, site } from '@/conteudo/carregar'
 
 /**
  * `force-static` is WHAT MAKES THIS FILE EXIST under `output: "export"`. A
@@ -11,22 +11,22 @@ import { site } from '@/conteudo/carregar'
  */
 export const dynamic = 'force-static'
 
+// WITH THE TRAILING SLASH, because `trailingSlash: true` in `next.config.ts` makes
+// `/assay/` the canonical form, and that is what comes out in `<link rel="canonical">`
+// and in `og:url`. A sitemap announcing `/assay` while the canonical declares `/assay/`
+// is two answers to the same question, and the one who picks which to index stops being
+// this repository.
+const endereco = (caminho: string) => `${site.meta.urlBase}${caminho}`
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      // WITH THE TRAILING SLASH, because `trailingSlash: true` in
-      // `next.config.ts` makes `/assay/` the canonical form, and that is what
-      // comes out in `<link rel="canonical">` and in `og:url`. A sitemap
-      // announcing `/assay` while the canonical declares `/assay/` is two
-      // answers to the same question, and the one who picks which to index
-      // stops being this repository.
-      url: `${site.meta.urlBase.replace(/\/$/, '')}/`,
-      // CONTENT date, not `new Date()`. With `new Date()` the same commit
-      // generates different bytes on every build, and a build that is not
-      // reproducible cannot be compared between two runs.
-      lastModified: site.meta.atualizadoEm,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-  ]
+  return IDIOMAS.map((idioma) => ({
+    url: endereco(CAMINHOS[idioma]),
+    // CONTENT date, not `new Date()`. With `new Date()` the same commit
+    // generates different bytes on every build, and a build that is not
+    // reproducible cannot be compared between two runs.
+    lastModified: site.meta.atualizadoEm,
+    changeFrequency: 'monthly',
+    priority: 1,
+    alternates: { languages: alternativas(endereco) },
+  }))
 }

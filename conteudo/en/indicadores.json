@@ -1,0 +1,272 @@
+{
+  "titulo": "Six ratios, and where each one misleads",
+  "intro": "All of them come from the statement the company filed with the CVM. None depends on a share price, and the note below says why. Next to each one is the case where the naive reading leads to the wrong conclusion.",
+  "rotulos": {
+    "oQueMede": "What it measures",
+    "ondeEngana": "Where it misleads",
+    "oQueNaoDiz": "What it does not say",
+    "empresa": "Company",
+    "receita": "Revenue, R$",
+    "busca": "Filter by name or code",
+    "vazio": "No company matches this filter.",
+    "contagem": "companies",
+    "contagemUma": "company",
+    "semValor": "—"
+  },
+  "tabela": {
+    "nome": "Table of ratios",
+    "legenda": "Revenue and six ratios for each company. Every number opens its receipt.",
+    "escolha": "Ratio shown next to revenue",
+    "teclado": "Arrow keys move between numbers and Enter opens the receipt."
+  },
+  "receita": {
+    "ondeEngana": "Size is not profit. A distributor passes on nearly everything it takes in and still sits at the top, next to companies that keep a good part of it. The margin is what answers that."
+  },
+  "recibo": {
+    "nome": "Receipt",
+    "cnpj": "CNPJ",
+    "contas": {
+      "receita": "Revenue",
+      "lucro": "Profit or loss for the year",
+      "operacional": "Operating result",
+      "patrimonio": "Shareholders' equity",
+      "ativoCirculante": "Turns to cash within a year",
+      "passivoCirculante": "Due within a year",
+      "passivoNaoCirculante": "Due after a year"
+    },
+    "outraConta": "Another account",
+    "semLinha": "Not in the statement",
+    "doisValores": "also filed as {valor}",
+    "escalas": {
+      "MIL": "R$ thousand",
+      "UNIDADE": "R$"
+    },
+    "lidoComo": "declared in {declarada}, read in {lida}",
+    "bases": {
+      "consolidado": "consolidated",
+      "individual": "parent company only"
+    },
+    "exercicio": "to {data}",
+    "taxa": "a year, over {anos} years",
+    "foraDaConta": "not in the sum",
+    "contaRecusada": "The sum would give",
+    "documento": "filing",
+    "versao": "version {versao}",
+    "recebido": "Received by the CVM on {data}",
+    "baixar": "Download",
+    "formato": "ZIP",
+    "copiar": "Copy the link to this receipt",
+    "copiado": "Link copied",
+    "fechar": "Close",
+    "buscando": "Fetching the filed lines",
+    "falhou": "The lines did not arrive.",
+    "denovo": "Try again"
+  },
+  "grandezas": {
+    "bilhoes": "bn",
+    "milhoes": "m",
+    "milhares": "k"
+  },
+  "procedencia": {
+    "fonteNome": "CVM, dados.cvm.gov.br",
+    "exercicio": "fiscal year to",
+    "exceto": "unless the row says otherwise",
+    "coletadoEm": "collected on",
+    "foraDoConjunto": "companies left out",
+    "fonte": "source",
+    "licenca": "data under"
+  },
+  "avisos": {
+    "exercicio": "year to {data}",
+    "individual": "parent company statement",
+    "escalaCorrigida": "declared units and filed thousands: corrected",
+    "escalaIndefinida": "two scales for the same amount at the CVM: amounts left blank",
+    "encerrado": "{codigos} until {data}",
+    "fimIgnorado": "its form ends {codigos} on {data}; ignored",
+    "registroCancelado": "CVM registration cancelled on {data}",
+    "mercado": "its form says {mercado}",
+    "codigoDeclarado": "where the code goes, it declared “{codigo}”",
+    "semCodigo": "declared no code"
+  },
+  "mercados": [
+    { "chave": "Balcão Organizado", "texto": "organised over-the-counter" },
+    { "chave": "Balcão Não-Organizado", "texto": "unorganised over-the-counter" }
+  ],
+  "semNumero": {
+    "titulo": "When a cell has no number",
+    "texto": "Some sums can be done and mean nothing. In those cases the cell has the reason where the number would be.",
+    "motivos": [
+      {
+        "chave": "patrimonio-negativo",
+        "curto": "negative equity",
+        "texto": "The company owes more than it has. A loss divided by negative equity gives a positive return, and the biggest losses would become the best returns in the table."
+      },
+      {
+        "chave": "patrimonio-zero",
+        "curto": "zero equity",
+        "texto": "With no equity there is nothing to work out a return or leverage on."
+      },
+      {
+        "chave": "receita-zero",
+        "curto": "no revenue",
+        "texto": "With no revenue there is no margin. It is common in a company that only holds stakes in others."
+      },
+      {
+        "chave": "receita-negativa",
+        "curto": "negative revenue",
+        "texto": "Returns or reversals were bigger than sales. A loss divided by negative revenue gives a positive margin."
+      },
+      {
+        "chave": "conta-diferente",
+        "curto": "other account",
+        "texto": "The account code is there, but in this chart of accounts it holds something else. In an insurer, the account of the operating result has only other income and expenses."
+      },
+      {
+        "chave": "conta-ausente",
+        "curto": "no such account",
+        "texto": "The statement does not have the account the formula uses."
+      },
+      {
+        "chave": "linhas-em-conflito",
+        "curto": "two values",
+        "texto": "The same account is at the CVM with two different values, and nothing in the file says which one holds."
+      },
+      {
+        "chave": "sem-passivo-circulante",
+        "curto": "nothing due",
+        "texto": "There is nothing to pay within a year, so there is nothing to cover."
+      },
+      {
+        "chave": "serie-curta",
+        "curto": "one year only",
+        "texto": "One fiscal year does not make a growth rate."
+      },
+      {
+        "chave": "receita-sem-base",
+        "curto": "no base",
+        "texto": "Revenue in the first or in the last year is zero or negative. There is no rate from zero to anything."
+      },
+      {
+        "chave": "escala-indefinida",
+        "curto": "unclear scale",
+        "texto": "The same amount is at the CVM in units and in thousands, and there is no way to know which of the two declarations holds."
+      }
+    ]
+  },
+  "foraDaOrdem": {
+    "marca": "†",
+    "alertas": [
+      {
+        "chave": "maior-que-a-receita",
+        "texto": "a profit or a loss bigger than the whole revenue: sales do not explain it. The number is right, and it is left out of the sorting."
+      }
+    ]
+  },
+  "semPreco": {
+    "titulo": "Why there is no price here",
+    "texto": "Every ratio that depends on a quote (P/E, P/B, dividend yield) needs a paid API whose date field, measured on September 7, 2026 with the exchange closed, moved on minute by minute while the price stood still: it was the clock of the cache, not the time of the trade. A site whose contract is to cite the source and the date cannot publish that. What is left comes from the statement the company signed and filed, and it has a real reference date."
+  },
+  "foraDoConjunto": {
+    "titulo": "Who was left out, and why",
+    "texto": "Every company that filed the annual statement with the CVM is in the table or in this list, with the reason. None disappears in silence.",
+    "motivos": [
+      {
+        "chave": "plano-de-banco",
+        "titulo": "Banks and lenders",
+        "texto": "The chart of accounts is another one: revenue is interest received, and the account that is equity everywhere else holds something different. The same formulas would give a wrong number that looks right."
+      },
+      {
+        "chave": "sem-ficha-cadastral",
+        "titulo": "No registration form this year",
+        "texto": "The form is where a company says which shares it has and where they trade. Without it there is no way to know whether the share is still on the exchange."
+      },
+      {
+        "chave": "negociacao-encerrada",
+        "titulo": "Left the exchange before the fiscal year",
+        "texto": "They declared the end of trading of all their shares on a date before the fiscal year the table shows."
+      },
+      {
+        "chave": "demonstracao-zerada",
+        "titulo": "Statement filed with nothing but zeros",
+        "texto": "Both the consolidated and the parent company statement are at the CVM with total assets of zero."
+      },
+      {
+        "chave": "sem-acao-em-bolsa",
+        "titulo": "No share on the exchange",
+        "texto": "They file the statement because they have debt or another security held by the public. In their form they declare no share traded on the exchange."
+      }
+    ]
+  },
+  "termos": {
+    "titulo": "Brazilian terms",
+    "lista": [
+      {
+        "termo": "CVM",
+        "texto": "Brazil's securities regulator. It does the job the SEC does in the United States."
+      },
+      {
+        "termo": "DFP",
+        "texto": "The annual financial statements, in the CVM's standard form. The closest US equivalent is the 10-K."
+      },
+      { "termo": "B3", "texto": "The Brazilian stock exchange, in São Paulo." },
+      {
+        "termo": "CNPJ",
+        "texto": "The number a company has in the federal tax register. It stays the same when the name changes."
+      },
+      {
+        "termo": "Em recuperação judicial",
+        "texto": "Under court-supervised reorganisation, close to Chapter 11. The CVM's register writes it into the company's name."
+      }
+    ]
+  },
+  "lista": [
+    {
+      "chave": "margemLiquida",
+      "nome": "Net margin",
+      "unidade": "porcento",
+      "oQueMede": "How much of each real of revenue is left as profit after everything: costs, expenses, interest and tax.",
+      "ondeEngana": "A gain that will not repeat inflates the profit without the operation having improved: the sale of an asset, a provision reversed, a tax credit booked all at once. The margin goes up and the company is the same.",
+      "oQueNaoDiz": "Nothing about how much capital had to be tied up to produce that revenue. Two companies with the same margin can need very different investments."
+    },
+    {
+      "chave": "margemOperacional",
+      "nome": "Operating margin",
+      "unidade": "porcento",
+      "oQueMede": "How much is left of the revenue before interest and tax, that is, how much the operation itself produces.",
+      "ondeEngana": "Whoever leases instead of buying moves part of the cost to the finance line, which sits below this one. The operating margin improves with nothing having improved, and two identical companies with different capital structures stop being comparable here.",
+      "oQueNaoDiz": "Whether the profit reaches the shareholder. Expensive debt eats everything that shows up in this line, and the line does not see it."
+    },
+    {
+      "chave": "retornoSobrePatrimonio",
+      "nome": "Return on equity",
+      "unidade": "porcento",
+      "oQueMede": "How much the company returned in the year on the money that belongs to its shareholders.",
+      "ondeEngana": "Debt inflates this number. A small equity held up by a lot of debt gives a high return without the operation being any better: a return of 30% with leverage of five times and one of 30% with no debt at all are different things. Always compare it with the leverage next to it.",
+      "oQueNaoDiz": "Nothing about risk. And when equity is negative the number loses its meaning: here it comes out blank, with the reason, instead of coming out wrong."
+    },
+    {
+      "chave": "liquidezCorrente",
+      "nome": "Current ratio",
+      "unidade": "vezes",
+      "oQueMede": "How many times what the company receives within a year covers what it has to pay within a year.",
+      "ondeEngana": "Stock counts as a current asset even when it is not selling. A retailer with unsold stock shows slack it does not have, and the ratio only gets worse after the goods are written down.",
+      "oQueNaoDiz": "Nothing about timing within the year. Receiving in 180 days and paying in 30 gives the same number as the other way round, and the two are opposite situations."
+    },
+    {
+      "chave": "alavancagem",
+      "nome": "Leverage",
+      "unidade": "vezes",
+      "oQueMede": "How many times total liabilities exceed the shareholders' equity.",
+      "ondeEngana": "Liabilities are not only debt. Suppliers and taxes to be paid are in here, so a retailer with long terms from its suppliers looks indebted without paying any interest for it.",
+      "oQueNaoDiz": "What the debt costs, or when it falls due. Owing a lot, cheaply, over ten years is not the same as owing little, at a high rate, in six months."
+    },
+    {
+      "chave": "crescimentoDeReceita",
+      "nome": "Revenue growth",
+      "unidade": "porcento",
+      "oQueMede": "The compound yearly rate of the revenue over the last five fiscal years. When a company has fewer, or when the account changed its meaning halfway, the cell shows from which year to which.",
+      "ondeEngana": "An acquisition counts as growth. A company that bought another grows its revenue without having sold anything more, and the rate does not tell the two apart.",
+      "oQueNaoDiz": "Whether the growth made a profit. Revenue grows with discounts, and the margin next to it is what answers that."
+    }
+  ]
+}

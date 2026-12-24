@@ -92,6 +92,11 @@ const minimo = () => ({
       },
     ],
   },
+  navegacao: {
+    idioma: 'Português',
+    paginaAusente: 'Esta página não existe.',
+    irParaTabela: 'Ir para o cardápio',
+  },
 })
 
 const comWhatsapp = () => ({
@@ -239,7 +244,7 @@ test('an explicit null is worth the same as an absent key', () => {
 // ── (c) the inverse case: field filled in and never rendered ──────────────
 //
 // WHAT SINKS THIS TOOTH IN IS THE COMPILER, not this file: the `CONTATOS` map
-// in `app/page.tsx` is charged as TOTAL over the keys of `Contato` by a
+// in `components/pagina.tsx` is charged as TOTAL over the keys of `Contato` by a
 // `satisfies`, so a block with no renderer — and a renderer with no block —
 // does not compile. The test below is the SAME question asked without
 // TypeScript, and it exists for a practical reason: it runs in `npm test`,
@@ -257,9 +262,13 @@ function blocosDoEsquema() {
 
 /** The keys the HOME knows how to render, read from the `CONTATOS` map. */
 function blocosDaHome() {
-  const fonte = readFileSync(join(RAIZ, 'app', 'page.tsx'), 'utf8')
+  const fonte = readFileSync(join(RAIZ, 'components', 'pagina.tsx'), 'utf8')
   const abre = fonte.indexOf('const CONTATOS = {')
-  assert.notEqual(abre, -1, 'app/page.tsx lost the `CONTATOS` map — the home stopped following')
+  assert.notEqual(
+    abre,
+    -1,
+    'components/pagina.tsx lost the `CONTATOS` map — the home stopped following',
+  )
   const fecha = fonte.indexOf('} satisfies', abre)
   assert.notEqual(
     fecha,

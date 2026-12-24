@@ -2069,7 +2069,7 @@
         "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 6041447 },
         "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": 5282690 },
         "receita": { "conta": "3.01", "rotulo": "Receitas das Atividades Seguradoras/Resseguradoras", "valor": 5211349 },
-        "operacional": { "conta": "3.05", "rotulo": "Outras Receitas e Despesas Operacionais", "valor": 10788 },
+        "operacional": { "conta": "3.05", "rotulo": "Outras Receitas e Despesas Operacionais", "valor": 10788, "outra": true },
         "lucro": { "conta": "3.13", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": 390945 }
       },
       "entregas": [
@@ -5861,7 +5861,7 @@
         "passivoNaoCirculante": { "conta": "2.02", "rotulo": "Passivo Não Circulante", "valor": 3806319 },
         "patrimonio": { "conta": "2.03", "rotulo": "Patrimônio Líquido Consolidado", "valor": 10384393 },
         "receita": { "conta": "3.01", "rotulo": "Receitas das Atividades Seguradoras/Resseguradoras", "valor": 0 },
-        "operacional": { "conta": "3.05", "rotulo": "Outras Receitas e Despesas Operacionais", "valor": 4812035 },
+        "operacional": { "conta": "3.05", "rotulo": "Outras Receitas e Despesas Operacionais", "valor": 4812035, "outra": true },
         "lucro": { "conta": "3.13", "rotulo": "Lucro/Prejuízo Consolidado do Período", "valor": 9017329 }
       },
       "entregas": [

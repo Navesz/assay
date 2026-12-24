@@ -3,22 +3,28 @@
  * `components/companhias.tsx`, because Node runs a `.ts` and does not run a `.tsx`:
  * this way `testes/tabela.test.mjs` asks the same code the page uses.
  */
-import type { Companhia, Indicador, Papel, glossario } from '@/conteudo/indicadores'
+import type { Companhia, Indicador, Papel } from '@/conteudo/dados'
+import type { Glossario } from '@/conteudo/glossario'
 
-type Avisos = (typeof glossario)['avisos']
-type Grandezas = (typeof glossario)['grandezas']
+import { preencher, type Formatos } from './formatos.ts'
+
+type Textos = Pick<Glossario, 'avisos' | 'mercados'>
+
+/** Without accents and without case: nobody types the Í of RAÍZEN into a search box. */
+const simples = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toUpperCase()
 
 /** By name or by code. A code that stopped trading is still how somebody looks a company up. */
 export function filtrar(companhias: Companhia[], busca: string): Companhia[] {
-  const q = busca.trim().toUpperCase()
+  const q = simples(busca.trim())
   if (!q) return companhias
   return companhias.filter((c) =>
-    [
-      c.nome.toUpperCase(),
-      ...c.tickers,
-      ...c.encerrados.map((p) => p.codigo),
-      c.codigoDeclarado ?? '',
-    ].some((nome) => nome.includes(q)),
+    [c.nome, ...c.tickers, ...c.encerrados.map((p) => p.codigo), c.codigoDeclarado ?? ''].some(
+      (nome) => simples(nome).includes(q),
+    ),
   )
 }
 
@@ -33,6 +39,10 @@ export function filtrar(companhias: Companhia[], busca: string): Companhia[] {
  * R$ 659 thousand of revenue is arithmetic, not first place.
  */
 export function ordenar(companhias: Companhia[], coluna: string, desc: boolean): Companhia[] {
+  if (coluna === 'empresa') {
+    const [a, b] = desc ? [-1, 1] : [1, -1]
+    return [...companhias].sort((x, y) => (simples(x.nome) > simples(y.nome) ? a : b))
+  }
   const valorDe = (c: Companhia) => {
     if (coluna === 'receita') return c.receita
     const { valor, alerta } = c.indicadores[coluna]
@@ -48,35 +58,8 @@ export function ordenar(companhias: Companhia[], coluna: string, desc: boolean):
   })
 }
 
-const UMA_CASA = new Intl.NumberFormat('pt-BR', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1,
-})
-const INTEIRO = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })
-
-/**
- * An amount in the unit where it can be read. Everything in billions showed "0,0 bi"
- * in 38 of the 336 rows, from R$ 49 million of revenue to none at all, and those two
- * are not the same company.
- */
-export function emReais(valor: number, g: Grandezas): string {
-  // Compared after the rounding: 999.7 million is "1,0 bi", and not "1.000 mi".
-  const aoMenos = (piso: number) => Math.abs(valor) >= piso * 0.9995
-  if (aoMenos(1e9)) return `${UMA_CASA.format(valor / 1e9)} ${g.bilhoes}`
-  if (aoMenos(1e7)) return `${INTEIRO.format(valor / 1e6)} ${g.milhoes}`
-  if (aoMenos(1e6)) return `${UMA_CASA.format(valor / 1e6)} ${g.milhoes}`
-  if (aoMenos(1e3)) return `${INTEIRO.format(valor / 1e3)} ${g.milhares}`
-  return INTEIRO.format(valor)
-}
-
-/** 2025-12-31 → 31/12/2025. By hand: `Date` would read it in UTC and lose a day. */
-const dia = (iso: string) => iso.split('-').reverse().join('/')
-
-const preencher = (molde: string, partes: Record<string, string>) =>
-  molde.replace(/\{(\w+)\}/g, (_, nome: string) => partes[nome] ?? '')
-
 /** The same date once: "YBRA3 YBRA4 até 24/01/2025", and not two sentences. */
-function porData(papeis: Papel[], molde: string) {
+function porData(papeis: Papel[], molde: string, f: Formatos) {
   const datas = [...new Set(papeis.map((p) => p.em))]
   return datas.map((em) =>
     preencher(molde, {
@@ -84,7 +67,7 @@ function porData(papeis: Papel[], molde: string) {
         .filter((p) => p.em === em)
         .map((p) => p.codigo)
         .join(' '),
-      data: dia(em),
+      data: f.data(em),
     }),
   )
 }
@@ -95,10 +78,15 @@ function porData(papeis: Papel[], molde: string) {
  * comparable with the one on the next line — and a warning in a tooltip does not
  * exist on a phone.
  */
-export function avisosDe(c: Companhia, a: Avisos, exercicioComum: string): string[] {
+export function avisosDe(
+  c: Companhia,
+  { avisos: a, mercados }: Textos,
+  exercicioComum: string,
+  f: Formatos,
+): string[] {
   const avisos: string[] = []
   if (c.exercicio !== exercicioComum) {
-    avisos.push(preencher(a.exercicio, { data: dia(c.exercicio) }))
+    avisos.push(preencher(a.exercicio, { data: f.data(c.exercicio) }))
   }
   if (c.base === 'individual') avisos.push(a.individual)
   if (c.escala === 'corrigida') avisos.push(a.escalaCorrigida)
@@ -107,10 +95,11 @@ export function avisosDe(c: Companhia, a: Avisos, exercicioComum: string): strin
   else if (c.codigoDeclarado) {
     avisos.push(preencher(a.codigoDeclarado, { codigo: c.codigoDeclarado }))
   }
-  if (c.mercado) avisos.push(preencher(a.mercado, { mercado: c.mercado.toLowerCase() }))
-  avisos.push(...porData(c.encerrados, a.encerrado), ...porData(c.fimIgnorado, a.fimIgnorado))
+  const mercado = mercados.find((m) => m.chave === c.mercado)
+  if (mercado) avisos.push(preencher(a.mercado, { mercado: mercado.texto }))
+  avisos.push(...porData(c.encerrados, a.encerrado, f), ...porData(c.fimIgnorado, a.fimIgnorado, f))
   if (c.registroCanceladoEm) {
-    avisos.push(preencher(a.registroCancelado, { data: dia(c.registroCanceladoEm) }))
+    avisos.push(preencher(a.registroCancelado, { data: f.data(c.registroCanceladoEm) }))
   }
   return avisos
 }

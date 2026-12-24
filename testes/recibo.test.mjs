@@ -61,8 +61,7 @@ test('the receipt of an empty cell has the line that explains the reason', () =>
     'receita-zero': (r) => linhaDe(r, 'receita').valor === 0 && r.conta === null,
     'receita-negativa': (r) => linhaDe(r, 'receita').valor < 0,
     'sem-passivo-circulante': (r) => linhaDe(r, 'passivoCirculante').valor === 0,
-    'conta-diferente': (r) =>
-      linhaDe(r, 'operacional').rotulo === 'Outras Receitas e Despesas Operacionais',
+    'conta-diferente': (r) => r.parcelas.some((p) => p.linha.outra),
     'serie-curta': (r) => r.parcelas.length === 1,
     'receita-sem-base': (r) => r.parcelas.some((p) => p.linha.valor <= 0),
   }
@@ -92,7 +91,7 @@ test('leverage adds the two liabilities before dividing', () => {
 })
 
 test('a growth rate cites two filings, and names the years it goes past', () => {
-  const { parcelas, anos, foraDaConta } = recibo('PETROLEO BRASILEIRO', 'crescimentoDeReceita')
+  const { parcelas, taxa, foraDaConta } = recibo('PETROLEO BRASILEIRO', 'crescimentoDeReceita')
   assert.deepEqual(
     parcelas.map((p) => [p.operacao, p.entrega.refer, p.linha.valor, p.entrega.documento]),
     [
@@ -100,7 +99,8 @@ test('a growth rate cites two filings, and names the years it goes past', () => 
       ['÷', '2021-12-31', 452_668_000, 112_007],
     ],
   )
-  assert.equal(anos, 4)
+  assert.equal(taxa.anos, 4)
+  assert.equal(taxa.vezes.toFixed(4), '1.0991')
   assert.deepEqual(
     foraDaConta.map((e) => e.refer.slice(0, 4)),
     ['2022', '2023', '2024'],
@@ -108,9 +108,9 @@ test('a growth rate cites two filings, and names the years it goes past', () => 
 })
 
 test('a growth rate leaves out the years when the account was something else', () => {
-  const { parcelas, anos, foraDaConta } = recibo('IRB', 'crescimentoDeReceita')
+  const { parcelas, taxa, foraDaConta } = recibo('IRB', 'crescimentoDeReceita')
   assert.equal(parcelas[1].entrega.refer, '2023-12-31')
-  assert.equal(anos, 2)
+  assert.equal(taxa.anos, 2)
   assert.deepEqual(
     foraDaConta.map((e) => e.refer.slice(0, 4)),
     ['2021', '2022', '2024'],

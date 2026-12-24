@@ -10,12 +10,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const lerJson = (rel) => JSON.parse(readFileSync(join(RAIZ, rel), 'utf8'))
-const { avisosDe, emReais, filtrar, ordenar, outraJanela } = await import(
-  pathToFileURL(join(RAIZ, 'lib', 'tabela.ts')).href
-)
+const modulo = (nome) => import(pathToFileURL(join(RAIZ, 'lib', nome)).href)
+const { avisosDe, filtrar, ordenar, outraJanela } = await modulo('tabela.ts')
+const { formatosDe } = await modulo('formatos.ts')
 
 const { empresas, exercicio } = lerJson('conteudo/empresas.json')
-const { avisos, grandezas } = lerJson('conteudo/indicadores.json')
+const [PT, EN] = ['conteudo/indicadores.json', 'conteudo/en/indicadores.json'].map(lerJson)
+const { avisos } = PT
+const pt = formatosDe('pt-BR', PT.grandezas)
+const en = formatosDe('en', EN.grandezas)
 
 /** A row like the others, for the test to change one thing in it. */
 const linha = (diferente = {}) => ({
@@ -33,7 +36,7 @@ const linha = (diferente = {}) => ({
   indicadores: {},
   ...diferente,
 })
-const avisosDaLinha = (diferente) => avisosDe(linha(diferente), avisos, exercicio)
+const avisosDaLinha = (diferente) => avisosDe(linha(diferente), PT, exercicio, pt)
 
 test('a number that is not comparable never comes first, in either direction', () => {
   for (const coluna of ['margemLiquida', 'margemOperacional', 'retornoSobrePatrimonio']) {
@@ -66,6 +69,20 @@ test('a company is found by name, by code, by an old code and by what it typed',
   assert.equal(achadas('nenhuma tem este nome').length, 0)
 })
 
+test('a company is found without the accents nobody types', () => {
+  const achadas = (busca) => filtrar(empresas, busca).flatMap((c) => c.tickers)
+  assert.deepEqual(achadas('raizen'), ['RAIZ4'])
+  assert.deepEqual(achadas('Telefonica'), ['VIVT3'])
+  assert.deepEqual(achadas('RAÍZEN'), ['RAIZ4'])
+})
+
+test('by name, the accent does not send a company to the end', () => {
+  const nomes = ['ZETA S.A.', 'Élan S.A.', 'ALFA S.A.', 'FAROL S.A.'].map((nome) => linha({ nome }))
+  const emOrdem = (desc) => ordenar(nomes, 'empresa', desc).map((c) => c.nome[0])
+  assert.deepEqual(emOrdem(false), ['A', 'É', 'F', 'Z']) // by code point É is after Z
+  assert.deepEqual(emOrdem(true), ['Z', 'F', 'É', 'A'])
+})
+
 test('a row says what makes it different, and a row like the others says nothing', () => {
   assert.deepEqual(avisosDaLinha(), [])
   for (const [diferente, esperado] of [
@@ -76,6 +93,7 @@ test('a row says what makes it different, and a row like the others says nothing
     [{ codigoDeclarado: '' }, 'não declarou código'],
     [{ codigoDeclarado: '4030' }, 'no lugar do código, declarou “4030”'],
     [{ mercado: 'Balcão Organizado' }, 'ficha declara balcão organizado'],
+    [{ mercado: 'Balcão Não-Organizado' }, 'ficha declara balcão não organizado'],
     [{ encerrados: [{ codigo: 'BRFS3', em: '2025-09-22' }] }, 'BRFS3 até 22/09/2025'],
     [
       {
@@ -106,11 +124,36 @@ test('small is not zero: the amount is in a unit where it can be read', () => {
     [-29_000, '-29 mil'],
     [0, '0'],
   ]) {
-    assert.equal(emReais(valor, grandezas), esperado)
+    assert.equal(pt.reais(valor), esperado)
   }
   for (const { nome, receita } of empresas) {
-    if (receita) assert.match(emReais(receita, grandezas), /[1-9]/, nome)
+    if (receita) assert.match(pt.reais(receita), /[1-9]/, nome)
   }
+})
+
+test('the English page writes numbers and dates the English way', () => {
+  assert.equal(pt.indicador(0.2223, 'porcento'), '22,2%')
+  assert.equal(en.indicador(0.2223, 'porcento'), '22.2%')
+  assert.equal(pt.indicador(1.929, 'vezes'), '1,93')
+  assert.equal(en.indicador(1.929, 'vezes'), '1.93')
+  assert.equal(en.reais(497_549_000_000), '497.5 bn')
+  assert.equal(en.reais(291_854_000), '292 m')
+  assert.equal(pt.entregue(-8_274_986), '-8.274.986')
+  assert.equal(en.entregue(953178.072952516), '953,178.073')
+  // The month in words: 10/09 would be October to an American.
+  assert.equal(pt.data('2021-09-10'), '10/09/2021')
+  assert.equal(en.data('2021-09-10'), 'Sep 10, 2021')
+  assert.equal(en.data('2026-03-05'), 'Mar 5, 2026')
+  // The first day of a year is where the time zone would show.
+  assert.equal(pt.data('2026-01-01'), '01/01/2026')
+  const raizen = empresas.find((e) => e.tickers.includes('RAIZ4'))
+  assert.deepEqual(avisosDe(raizen, EN, exercicio, en), [
+    'year to Mar 31, 2026',
+    'its form ends RAIZ4 on Sep 10, 2021; ignored',
+  ])
+  assert.deepEqual(avisosDe(linha({ mercado: 'Balcão Organizado' }), EN, exercicio, en), [
+    'its form says organised over-the-counter',
+  ])
 })
 
 test('a growth rate over other years brings the years', () => {

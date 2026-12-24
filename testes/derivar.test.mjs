@@ -542,6 +542,7 @@ test('the profit of an insurer is cited by the code where it is, 3.13', () => {
     conta: '3.05',
     rotulo: 'Outras Receitas e Despesas Operacionais',
     valor: 10_788,
+    outra: true,
   })
 })
 

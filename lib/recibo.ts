@@ -11,7 +11,14 @@
  */
 import type { Companhia } from '@/conteudo/dados'
 
-export type LinhaEntregue = { conta: string; rotulo: string; valor: number; outroValor?: number }
+/** `outra`: the code is the one of the formula and the label says it is something else. */
+export type LinhaEntregue = {
+  conta: string
+  rotulo: string
+  valor: number
+  outra?: boolean
+  outroValor?: number
+}
 
 /** One filing. `escala` is what the company declared, `vezes` what takes the digits to reais. */
 export type Entrega = {
@@ -41,8 +48,8 @@ export type Parcela = {
 export type Recibo = {
   /** In the order of a cash register tape: each line acts on what is above it. */
   parcelas: Parcela[]
-  /** Between the two ends of a growth rate. `null` in the other columns. */
-  anos: number | null
+  /** Between the two ends of a growth rate, and how many times bigger the last one is. */
+  taxa: { anos: number; vezes: number } | null
   /** The fiscal years a growth rate goes past without looking at. */
   foraDaConta: Entrega[]
   /** What the arithmetic gives, used or refused. `null` when it gives nothing. */
@@ -108,19 +115,19 @@ function crescimento(entregas: Entrega[]): Recibo {
   })
   const foraDaConta = entregas.filter((e) => e !== ultima && e !== primeira)
   if (primeira === ultima) {
-    return { parcelas: [parcelaDe(ultima, '')], anos: null, foraDaConta, conta: null }
+    return { parcelas: [parcelaDe(ultima, '')], taxa: null, foraDaConta, conta: null }
   }
   const parcelas = [parcelaDe(ultima, ''), parcelaDe(primeira, '÷')]
   const anos = (mesesAte(ultima.refer) - mesesAte(primeira.refer)) / 12
   // In reais, because the two ends can be in different scales.
-  const razao = somar(parcelas, ({ linha, entrega }) =>
+  const vezes = somar(parcelas, ({ linha, entrega }) =>
     linha && entrega.vezes !== null ? linha.valor * entrega.vezes : null,
   )
   return {
     parcelas,
-    anos,
+    taxa: vezes === null ? null : { anos, vezes },
     foraDaConta,
-    conta: razao === null ? null : finito(razao ** (1 / anos) - 1),
+    conta: vezes === null ? null : finito(vezes ** (1 / anos) - 1),
   }
 }
 
@@ -134,9 +141,9 @@ export function reciboDe(coluna: string, { linhas, entregas }: Registro): Recibo
     entrega,
   }))
   const conta = somar(parcelas, ({ linha }) => linha && linha.valor)
-  if (coluna !== 'receita') return { parcelas, anos: null, foraDaConta: [], conta }
+  if (coluna !== 'receita') return { parcelas, taxa: null, foraDaConta: [], conta }
   const emReais = conta === null || entrega.vezes === null ? null : conta * entrega.vezes
-  return { parcelas, anos: null, foraDaConta: [], conta: emReais }
+  return { parcelas, taxa: null, foraDaConta: [], conta: emReais }
 }
 
 /** Where the CVM serves the filing: the address in its own index, over https. */

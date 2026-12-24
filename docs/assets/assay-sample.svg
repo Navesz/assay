@@ -4,13 +4,13 @@
   <rect x="0.75" y="0.75" width="918.5" height="356.5" rx="12" fill="#0f1113" stroke="#262b31" stroke-width="1.5" />
   <text x="28" y="30" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9aa3ad">Comissão de Valores Mobiliários — dados.cvm.gov.br · 2025-12-31 · 336 companies</text>
   <line x1="14" y1="66" x2="906" y2="66" stroke="#262b31" stroke-width="1" />
-    <text x="28" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#6b747e">CODE</text>
-    <text x="128" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#6b747e">COMPANY</text>
-    <text x="430" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#6b747e" text-anchor="end">REVENUE</text>
-    <text x="540" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#6b747e" text-anchor="end">NET MRG</text>
-    <text x="650" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#6b747e" text-anchor="end">ROE</text>
-    <text x="760" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#6b747e" text-anchor="end">CURR</text>
-    <text x="870" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#6b747e" text-anchor="end">LEV</text>
+    <text x="28" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#808993">CODE</text>
+    <text x="128" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#808993">COMPANY</text>
+    <text x="430" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#808993" text-anchor="end">REVENUE</text>
+    <text x="540" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#808993" text-anchor="end">NET MRG</text>
+    <text x="650" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#808993" text-anchor="end">ROE</text>
+    <text x="760" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#808993" text-anchor="end">CURR</text>
+    <text x="870" y="58" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" letter-spacing="1.6" fill="#808993" text-anchor="end">LEV</text>
     <text x="28" y="88" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#6fd3b8">PETR3 PETR4</text>
     <text x="128" y="88" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#9aa3ad">PETROLEO BRASILEIRO S.A. …</text>
     <text x="430" y="88" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end" fill="#eef1f4">497,5 bi</text>
@@ -67,5 +67,5 @@
     <text x="650" y="298" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end" fill="#eef1f4">18,0%</text>
     <text x="760" y="298" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end" fill="#eef1f4">0,96</text>
     <text x="870" y="298" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" text-anchor="end" fill="#eef1f4">0,63</text>
-  <text x="28" y="342" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#6b747e">generated from conteudo/empresas.json · data under ODbL-1.0</text>
+  <text x="28" y="342" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#808993">generated from conteudo/empresas.json · data under ODbL-1.0</text>
 </svg>

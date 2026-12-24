@@ -173,8 +173,9 @@ export function quantia(demonstracao, nome, quem) {
  * The line of the statement behind a quantity, AS IT WAS FILED: code, label and the
  * digits, before any scale. `null` when the statement does not have the account.
  *
- * Also for the line that was refused. The receipt of an empty cell has to show what was
- * there: in an insurer, 3.05 with the label that is not the operating result.
+ * Also for the line that was refused, marked with `outra`. The receipt of an empty cell
+ * has to show what was there: in an insurer, 3.05 with the label that is not the
+ * operating result.
  */
 export function linhaDe(demonstracao, nome) {
   const { codigos, e } = CONTAS[nome]
@@ -182,10 +183,17 @@ export function linhaDe(demonstracao, nome) {
     const linha = demonstracao.exercicio.get(conta)
     return linha ? [{ conta, ...linha }] : []
   })
-  const usada = linhas.find((l) => e.includes(l.rotulo)) ?? linhas[0]
+  const certa = linhas.find((l) => e.includes(l.rotulo))
+  const usada = certa ?? linhas[0]
   if (!usada) return null
   const { conta, rotulo, entregue, emConflito } = usada
-  return { conta, rotulo, valor: entregue, ...(emConflito && { outroValor: emConflito.entregue }) }
+  return {
+    conta,
+    rotulo,
+    valor: entregue,
+    ...(!certa && { outra: true }),
+    ...(emConflito && { outroValor: emConflito.entregue }),
+  }
 }
 
 // ── from the files of one year to its filings ─────────────────────────────

@@ -31,6 +31,10 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
+    // `app/global-not-found.tsx`, which becomes `out/404.html`. With one root layout per
+    // language there is no layout for an ordinary `not-found.tsx` to be drawn in.
+    globalNotFound: true,
+
     // Two reasons, both from Next 16.5's own documentation of this option. On, the
     // default: when an advisory comes out, `next build` run by a coding agent
     // STOPS and asks for the upgrade, so `npm run verificar` would give one answer

@@ -1,19 +1,66 @@
 {
   "titulo": "Seis indicadores, e onde cada um engana",
-  "intro": "Todos vêm da demonstração que a companhia entregou à CVM. Nenhum depende de cotação — a nota abaixo explica por quê. Ao lado de cada um está o caso em que a leitura ingênua leva à conclusão errada, que é a parte que quase nenhum lugar escreve.",
+  "intro": "Todos vêm da demonstração que a companhia entregou à CVM. Nenhum depende de cotação, e a nota abaixo explica por quê. Ao lado de cada um está o caso em que a leitura ingênua leva à conclusão errada.",
   "rotulos": {
-    "oQueMede": "o que mede",
-    "ondeEngana": "onde engana",
-    "oQueNaoDiz": "o que não diz",
-    "empresa": "companhia",
-    "ticker": "código",
-    "receita": "receita",
-    "exercicio": "exercício",
-    "busca": "filtrar por nome ou código",
+    "oQueMede": "O que mede",
+    "ondeEngana": "Onde engana",
+    "oQueNaoDiz": "O que não diz",
+    "empresa": "Companhia",
+    "receita": "Receita, R$",
+    "busca": "Filtrar por nome ou código",
     "vazio": "Nenhuma companhia com esse filtro.",
     "contagem": "companhias",
     "contagemUma": "companhia",
     "semValor": "—"
+  },
+  "tabela": {
+    "nome": "Tabela de indicadores",
+    "legenda": "Receita e seis indicadores de cada companhia. Cada número abre o recibo dele.",
+    "escolha": "Indicador ao lado da receita",
+    "teclado": "As setas andam pelos números e Enter abre o recibo."
+  },
+  "receita": {
+    "ondeEngana": "Tamanho não é lucro. Uma distribuidora repassa quase tudo o que recebe e aparece no topo, ao lado de quem fica com boa parte. Quem responde isso é a margem."
+  },
+  "recibo": {
+    "nome": "Recibo",
+    "cnpj": "CNPJ",
+    "contas": {
+      "receita": "Receita",
+      "lucro": "Lucro ou prejuízo do ano",
+      "operacional": "Resultado da operação",
+      "patrimonio": "Patrimônio dos sócios",
+      "ativoCirculante": "Vira dinheiro em um ano",
+      "passivoCirculante": "Vence em um ano",
+      "passivoNaoCirculante": "Vence depois de um ano"
+    },
+    "outraConta": "Outra conta",
+    "semLinha": "Não veio na demonstração",
+    "doisValores": "também entregue como {valor}",
+    "escalas": {
+      "MIL": "R$ mil",
+      "UNIDADE": "R$"
+    },
+    "lidoComo": "declarado em {declarada}, lido em {lida}",
+    "bases": {
+      "consolidado": "consolidada",
+      "individual": "individual"
+    },
+    "exercicio": "até {data}",
+    "taxa": "por ano, em {anos} anos",
+    "foraDaConta": "fora da conta",
+    "contaRecusada": "A conta daria",
+    "documento": "documento",
+    "versao": "versão {versao}",
+    "recebido": "Recebido pela CVM em {data}",
+    "baixar": "Baixar",
+    "formato": "ZIP",
+    "copiar": "Copiar o link deste recibo",
+    "copiado": "Link copiado",
+    "fechar": "Fechar",
+    "buscando": "Buscando as linhas entregues",
+    "falhou": "As linhas não chegaram.",
+    "denovo": "Tentar de novo"
   },
   "grandezas": {
     "bilhoes": "bi",
@@ -21,7 +68,8 @@
     "milhares": "mil"
   },
   "procedencia": {
-    "exercicio": "exercício",
+    "fonteNome": "CVM, dados.cvm.gov.br",
+    "exercicio": "exercício até",
     "exceto": "salvo quando a linha diz outro",
     "coletadoEm": "coletado em",
     "foraDoConjunto": "companhias fora do conjunto",
@@ -40,6 +88,16 @@
     "codigoDeclarado": "no lugar do código, declarou “{codigo}”",
     "semCodigo": "não declarou código"
   },
+  "mercados": [
+    {
+      "chave": "Balcão Organizado",
+      "texto": "balcão organizado"
+    },
+    {
+      "chave": "Balcão Não-Organizado",
+      "texto": "balcão não organizado"
+    }
+  ],
   "semNumero": {
     "titulo": "Quando a célula não tem número",
     "texto": "Há contas que a fórmula aceita e que não querem dizer nada. Nesses casos a célula traz o motivo no lugar do número.",
@@ -142,6 +200,31 @@
         "chave": "sem-acao-em-bolsa",
         "titulo": "Sem ação em bolsa",
         "texto": "Entregam a demonstração porque têm dívida ou outro título com o público. Na ficha cadastral não declaram ação negociada em bolsa."
+      }
+    ]
+  },
+  "termos": {
+    "titulo": "Siglas e termos",
+    "lista": [
+      {
+        "termo": "CVM",
+        "texto": "Comissão de Valores Mobiliários, que fiscaliza o mercado de capitais. É a ela que a companhia entrega a demonstração."
+      },
+      {
+        "termo": "DFP",
+        "texto": "Demonstrações Financeiras Padronizadas: o balanço e o resultado do ano, no formato da CVM."
+      },
+      {
+        "termo": "B3",
+        "texto": "A bolsa de valores brasileira."
+      },
+      {
+        "termo": "PL",
+        "texto": "Patrimônio líquido: o que sobraria para os sócios depois de pagar tudo o que a companhia deve."
+      },
+      {
+        "termo": "Em recuperação judicial",
+        "texto": "A companhia renegocia as dívidas sob a supervisão de um juiz. O cadastro da CVM põe isso no nome dela."
       }
     ]
   },
