@@ -756,6 +756,51 @@ test('a wrong address gets a page that says so in both languages', { skip: pular
   await aba.fechar()
 })
 
+// ── the files ─────────────────────────────────────────────────────────────
+
+for (const pagina of PAGINAS) {
+  naAba(`${pagina} the files are there, with the numbers of the page`, NOTEBOOK, async (aba) => {
+    await aba.abrir(pagina)
+    const { linhas, arquivos } = await aba.rodar(async () => {
+      const links = [...document.querySelectorAll('#data a')].map((a) => a.pathname)
+      return {
+        linhas: [...document.querySelectorAll('.tabela tbody tr')].map((tr) => [
+          tr.querySelector('.linha-nome').textContent,
+          tr.querySelectorAll('.sem-numero').length,
+        ]),
+        arquivos: Object.fromEntries(
+          await Promise.all(links.map(async (l) => [l, await (await fetch(l)).text()])),
+        ),
+      }
+    })
+    assert.deepEqual(Object.keys(arquivos), [
+      `${PASTA}/data/empresas.csv`,
+      `${PASTA}/data/empresas.json`,
+      `${PASTA}/data/datapackage.json`,
+    ])
+    const [csv, json, pacote] = Object.values(arquivos)
+    const [cabeca, ...registros] = csv.trimEnd().split('\r\n')
+    const publicado = JSON.parse(json)
+    assert.equal(registros.length, linhas.length)
+    assert.equal(publicado.esquema, 1)
+    assert.match(publicado.licenca, /^ODbL/)
+    assert.equal(publicado.empresas.length + publicado.foraDoConjunto.length, publicado.entregues)
+    assert.deepEqual(
+      JSON.parse(pacote).resources[0].schema.fields.map((c) => c.name),
+      cabeca.split(','),
+    )
+    // Company by company, in the order of the table, a blank for each cell with no number.
+    linhas.forEach(([nome, brancos], n) => {
+      const empresa = publicado.empresas[n]
+      assert.equal(empresa.nome, nome)
+      const semNumero = Object.values(empresa.indicadores).filter((i) => i.valor === null)
+      assert.equal(semNumero.length, brancos, nome)
+      assert.ok(registros[n].startsWith(`${empresa.cnpj},`), nome)
+      assert.match(empresa.entrega.link, /^https:/)
+    })
+  })
+}
+
 // ── for everybody ─────────────────────────────────────────────────────────
 
 const AXE = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')

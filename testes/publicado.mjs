@@ -25,6 +25,12 @@
  *   the versions of a page name each other. A `hreflang` that only one side declares is
  *   ignored by the search engine, and the English page would be shown to nobody.
  *
+ * And since the list of who was left out became a file of its own:
+ *
+ *   no company that is not in the table is in the JavaScript. The browser loads the data
+ *   whole, and one `import` in the wrong place puts back the 339 names nobody asked for,
+ *   with every test green.
+ *
  * Two proofs, like every rule in this house: `--provar` plants a document with
  * the defect and demands failure, and plants the right document and demands a
  * pass. Without the case that passes, a rule that failed everything would pass
@@ -108,6 +114,16 @@ export function linguasQueNaoSeCitam(htmls) {
   return problemas
 }
 
+/** The CNPJs of `fora` that are in some of the scripts. */
+export const deForaNoScript = (scripts, fora) =>
+  fora.filter((cnpj) => scripts.some((script) => script.includes(cnpj)))
+
+function scripts(pasta) {
+  return readdirSync(pasta, { recursive: true })
+    .filter((nome) => nome.endsWith('.js'))
+    .map((nome) => readFileSync(join(pasta, nome), 'utf8'))
+}
+
 function documentos(pasta) {
   const achados = []
   for (const nome of readdirSync(pasta)) {
@@ -152,6 +168,15 @@ function provar() {
     ['a inglesa que se diz portuguesa', [PT, pagina('pt-BR', '/en/', AS_DUAS)], 3],
   ]
   let quebrou = false
+  const deScripts = [
+    ['script com uma companhia de fora', ['x=1', 'y="11.111.111/0001-11"'], 1],
+    ['script só com quem está na tabela', ['y="22.222.222/0001-22"'], 0],
+  ]
+  for (const [nome, textos, quantos] of deScripts) {
+    const bate = deForaNoScript(textos, ['11.111.111/0001-11']).length === quantos
+    console.log(`  ${bate ? '✓' : '✗'} ${nome}`)
+    if (!bate) quebrou = true
+  }
   for (const [nome, htmls, quantos] of deLinguas) {
     const problemas = linguasQueNaoSeCitam(htmls)
     const bate = problemas.length === quantos
@@ -208,6 +233,28 @@ function verificar() {
     return 1
   }
   console.log('publicado · ✓ cada língua cita a outra')
+
+  const lerDados = (nome) => JSON.parse(readFileSync(join(RAIZ, 'conteudo', nome), 'utf8'))
+  const baixados = scripts(join(SAIDA, '_next', 'static'))
+  // The same search has to find who IS in the table: one that finds nobody proves nothing.
+  const [{ cnpj: daTabela }] = lerDados('empresas.json').empresas
+  if (!deForaNoScript(baixados, [daTabela]).length) {
+    console.error('publicado · ✗ nem a primeira companhia da tabela está nos scripts de out/')
+    return 1
+  }
+  const vazou = deForaNoScript(
+    baixados,
+    lerDados('fora.json').foraDoConjunto.map((e) => e.cnpj),
+  )
+  if (vazou.length) {
+    console.error(
+      `publicado · ✗ ${vazou.length} companhias que não estão na tabela vão no JavaScript, ` +
+        `a começar por ${vazou[0]}.\n  Quem importa conteudo/fora.ts é o build, nunca um ` +
+        `componente do navegador.`,
+    )
+    return 1
+  }
+  console.log('publicado · ✓ nenhuma companhia de fora da tabela vai no JavaScript')
   return 0
 }
 

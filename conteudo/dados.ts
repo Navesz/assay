@@ -60,6 +60,7 @@ const artefato = dados as {
 }
 
 export const companhias = artefato.empresas
+export const entregues = artefato.entregues
 export const procedencia = {
   licenca: artefato.licenca,
   fonteUrl: artefato.fonteUrl,
@@ -67,5 +68,5 @@ export const procedencia = {
   /** The collection that brought these numbers. One that finds nothing new writes nothing. */
   coletadoEm: artefato.coletadoEm,
   /** How many filed and are not in the table. Who they are is in `fora.ts`. */
-  foraDoConjunto: artefato.entregues - artefato.empresas.length,
+  foraDoConjunto: entregues - companhias.length,
 }

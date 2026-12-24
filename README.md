@@ -27,6 +27,7 @@ artifact renders the page.
 npm run dev                          # the site
 node ferramental/coletar.mjs         # re-collect from the CVM; rewrites the dataset, the receipts and the counts here
 node ferramental/imagens.mjs         # redraws the sample above with the new numbers
+node ferramental/diferenca.mjs       # what the last collection changed, company by company
 npm run verificar                    # the whole gate: lint, types, tests, build, published paths, browser
 ```
 
@@ -54,6 +55,40 @@ nobody writes:
 The schema in `conteudo/glossario.ts` makes both of the last two **mandatory**. An
 indicator without them does not compile — the build dies, not the page. If no limit can be
 written for a number, the number was not understood well enough to publish.
+
+## Naive, or assayed
+
+The table has a switch.
+
+**Naive** is the plain formula over the filed lines, with nothing checked. Rank it by return
+on equity and first place goes to a company that lost money and owes more than it owns: a
+loss divided by negative equity comes out positive, and the smaller the equity, the better
+it looks.
+
+**Assayed** is how the page opens. The same sums, over the same lines, and
+<!-- n:riscados -->82<!-- /n --> of the numbers do not hold. They are struck out where they
+stand, each with its reason, and then the ranking is done again without them.
+
+| struck out | because |
+|---|---|
+| return on equity and leverage, with equity below zero | the sign turns a loss into a return, and a debt into none |
+| both margins, with revenue below zero | the same: a loss over a negative number comes out positive |
+| the operating margin of an insurer | that code holds another account in its chart |
+| an amount, or a growth rate, in the wrong scale | the company filed thousands and declared units |
+| a growth rate across two measures | the account changed its meaning halfway |
+
+In the last two the right number is known, and it stands next to the one struck out. Every
+one of them opens a receipt that does the wrong sum again, from the filed digits.
+
+Two marks go on numbers that are right. A `†` is a margin above 100%: it stays on screen and
+leaves the ranking. A `*` stays in the ranking and says on its receipt what to look at: a
+profit above the operating result, or a return above 20% in a company that owes more than
+five times its equity.
+
+The naive table is not this site's claim, and no picture of it can look like one: the notice
+is in the frame and on every row. No link opens it and no browser remembers it. The headline
+is written by the data, and on the day the data stops supporting it the page opens with
+another.
 
 ## A receipt for every number
 
@@ -87,9 +122,9 @@ the **CVM**, Brazil's securities regulator, and published as open data. Nothing 
 from a broker, and nothing is typed in by hand.
 
 `ferramental/coletar.mjs` downloads the CVM's files, and `ferramental/derivar.mjs` turns
-their rows into `conteudo/empresas.json`, the table, and `conteudo/recibos.json`, the filed
-lines behind it. Between the two is the difference between right and
-plausible. Each line below is a wrong number that got past an earlier version of this
+their rows into `conteudo/empresas.json`, the table, `conteudo/recibos.json`, the filed
+lines behind it, and `conteudo/fora.json`, who was left out. Between the two is the
+difference between right and plausible. Each line below is a wrong number that got past an earlier version of this
 collector, or was about to. Each one now has a test, with rows copied from the filing that
 caused it:
 
@@ -134,6 +169,61 @@ caused it:
 
 The counts in this file are written by the collector, and a test fails when they are not the
 ones in the data.
+
+### Checked every Monday
+
+[![atualizar](https://github.com/Navesz/assay/actions/workflows/atualizar.yml/badge.svg)](https://github.com/Navesz/assay/actions/workflows/atualizar.yml)
+
+`.github/workflows/atualizar.yml` runs the collector once a week. When the CVM has nothing
+new it writes nothing, and the run is the record that somebody looked. When it does, it opens
+a pull request that lists, by name, who came in, who left, who changed its name, and every
+number that changed for the same fiscal year, with the old value and the new one. A person
+accepts it or not. The date on the page is the one of the last change.
+
+## Take the data
+
+The table is also three files, made in the same build as the page:
+
+- [`empresas.csv`](https://navesz.github.io/assay/data/empresas.csv): one row per company.
+- [`empresas.json`](https://navesz.github.io/assay/data/empresas.json): everything the page
+  shows, with the numbers struck out and who was left out.
+- [`datapackage.json`](https://navesz.github.io/assay/data/datapackage.json): what each
+  column is, in English and in Portuguese.
+
+**pandas**
+
+```python
+import pandas as pd
+pd.read_csv("https://navesz.github.io/assay/data/empresas.csv")
+```
+
+**DuckDB**
+
+```sql
+FROM 'https://navesz.github.io/assay/data/empresas.csv';
+```
+
+**Excel**: Data › Get Data › Blank Query, and in the formula bar
+
+```
+= Table.PromoteHeaders(Csv.Document(Web.Contents("https://navesz.github.io/assay/data/empresas.csv"), [Encoding=65001]))
+```
+
+| columns | |
+|---|---|
+| `cnpj` `nome` `codigos` | who it is, by its tax number, its name and its trading codes |
+| `exercicio` `base` `escala` | the last day of the fiscal year, which statement, and whether the declared scale held |
+| `receita` `lucro` `patrimonio` `ativo_total` | revenue, profit, equity and total assets, in reais |
+| `margem_liquida` `margem_operacional` `retorno_sobre_patrimonio` `liquidez_corrente` `alavancagem` `crescimento_de_receita` | the six ratios. A percentage is a fraction: 0.22 is 22% |
+| `margem_liquida_motivo`, and one for each ratio | why there is no number. A blank is never alone |
+| `margem_liquida_nota`, and one for each ratio | what to know before using the number |
+| `crescimento_de_receita_desde` `crescimento_de_receita_ate` | the two ends of the growth rate |
+| `documento` `versao` `recebido_em` `link` | the filing at the CVM |
+| `licenca` | ODbL-1.0 and the source, on every row |
+
+A number that was struck out is not in the CSV, because nobody reads a note before taking an
+average. It is in the JSON, inside the cell that explains it. The `esquema` field there is
+the version of the shape: it goes up when a field changes its name, its meaning, or goes.
 
 ## What's in the table
 
@@ -180,7 +270,7 @@ analysis. This is a reading tool, not advice.
 | UI | shadcn, `base-nova` style, over `@base-ui/react` | no Radix |
 | styling | Tailwind 4 | comes with the preset |
 | content | `conteudo/*.json` in Portuguese, `conteudo/en/*.json` in English, validated at build time | one contract for both: a text missing in one language kills the build, not the page |
-| data | `conteudo/empresas.json` and `conteudo/recibos.json`, derived from the CVM | regenerable from the source; the receipts are only downloaded when somebody heads for a number |
+| data | `conteudo/empresas.json`, `conteudo/fora.json` and `conteudo/recibos.json`, derived from the CVM | regenerable from the source; the receipts are only downloaded when somebody heads for a number, and who was left out never is |
 | receipt | the browser's own `<dialog>` | keeps the focus, closes with Esc, and is not a dependency |
 | brand | `public/marca.svg` | one file; the favicon, the header, the og card and both app icons are all derived from it |
 
@@ -205,11 +295,13 @@ The last two look at what was built, and not at what was written.
 `"start_url": "/"` pointing at the root of the domain. Neither is a type, lint or build
 error — they are 404s on the published site with everything green. So `testes/publicado.mjs`
 reads the built `out/` and fails any absolute path that does not start with the site's
-folder, with one document that fails and one that passes for each format. A site at the root
+folder, with one document that fails and one that passes for each format. It also fails if a
+company that is not in the table is in the JavaScript. A site at the root
 of a domain reports `n/a` and leaves the denominator instead of collecting a free pass.
 
 **The browser.** `testes/navegador.mjs` opens `out/` in the Chrome that is already on the
-machine, headless, and uses it: Tab and Enter sort every column and open a receipt, Esc gives
+machine, headless, and uses it: the switch goes to the naive ranking and back with the
+mouse, a finger and the keyboard, Tab and Enter sort every column and open a receipt, Esc gives
 the focus back, a link with a receipt opens it again, the first screen of a phone has five
 companies with their numbers, and the English page has no Portuguese but names and filed
 labels. [axe](https://github.com/dequelabs/axe-core) looks at both languages, on a phone and on
@@ -230,7 +322,8 @@ before the commit exists.
 **Code:** Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 **Data:** the figures derive from CVM open data under **ODbL-1.0**, which is share-alike:
-a derived database must be distributed under the same licence. `conteudo/empresas.json` and
-`conteudo/recibos.json` carry the licence inside them, and the page prints it under the table.
+a derived database must be distributed under the same licence. The files in `conteudo/` and
+the ones in `/data/` carry the licence inside them, the CSV on every row, and the page prints
+it under the table.
 
 Copyright 2026 Naves.

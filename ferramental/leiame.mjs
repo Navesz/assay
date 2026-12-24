@@ -9,6 +9,8 @@
 // `coletar.mjs` rewrites them together with the data, and `testes/dados.test.mjs`
 // fails when the two disagree.
 
+import { quantosRiscados } from '../lib/tabela.ts'
+
 /** Every number the README can ask for, from `empresas.json` and `fora.json` together. */
 export function contagens({ entregues, exercicio, empresas, foraDoConjunto }) {
   const n = {
@@ -17,6 +19,7 @@ export function contagens({ entregues, exercicio, empresas, foraDoConjunto }) {
     publicadas: empresas.length,
     fora: foraDoConjunto.length,
     individuais: empresas.filter((e) => e.base === 'individual').length,
+    riscados: quantosRiscados(empresas),
     'com-crescimento': empresas.filter((e) => e.indicadores.crescimentoDeReceita.valor !== null)
       .length,
   }

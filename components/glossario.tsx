@@ -1,6 +1,7 @@
 import { companhias } from '@/conteudo/dados'
 import { foraDoConjunto } from '@/conteudo/fora'
 import type { Glossario as Textos } from '@/conteudo/indicadores'
+import { naPasta } from '@/conteudo/carregar'
 
 /** Only the reasons that are in some cell today: the others explain nothing on screen. */
 const NA_TABELA = new Set(
@@ -69,6 +70,8 @@ export function Glossario({ idioma, textos: glossario }: Props) {
 
       <DeFora idioma={idioma} textos={glossario} />
 
+      <DadosAbertos textos={glossario.dadosAbertos} />
+
       <section className="space-y-3">
         <h2 className="text-xl font-semibold tracking-tight">{glossario.semPreco.titulo}</h2>
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">
@@ -92,6 +95,30 @@ export function Glossario({ idioma, textos: glossario }: Props) {
         </dl>
       </section>
     </div>
+  )
+}
+
+/** The files, by name and by what each is good for. A plain link: the browser downloads it. */
+function DadosAbertos({ textos: d }: { textos: Textos['dadosAbertos'] }) {
+  return (
+    <section className="space-y-5" id="data">
+      <h2 className="text-xl font-semibold tracking-tight">{d.titulo}</h2>
+      <p className="max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">{d.texto}</p>
+      <ul className="grid gap-x-10 gap-y-4 text-sm leading-relaxed sm:grid-cols-3">
+        {d.arquivos.map((a) => (
+          <li key={a.url}>
+            <a
+              href={naPasta(a.url)}
+              className="inline-flex min-h-11 items-center font-semibold underline decoration-[var(--ensaio)] underline-offset-4 hover:text-[var(--ensaio)]"
+            >
+              {a.nome}
+            </a>
+            <p className="text-[var(--tinta-suave)]">{a.texto}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">{d.licenca}</p>
+    </section>
   )
 }
 
