@@ -36,7 +36,8 @@ not yours.
 
 - **Content does not live in code.** Text, phone, CNPJ, address, price and URL
   go in `conteudo/*.json`, validated at build time — never in `.tsx`, never in
-  an environment variable.
+  an environment variable. The site is in two languages: a text added there goes in
+  `conteudo/en/` too, or the build stops.
 - **The stack is already decided:** Next 16 App Router with `output: "export"`,
   React 19, Tailwind 4, shadcn in the `base-nova` style over `@base-ui/react`.
   A new component comes from `shadcn add`, not written by hand.
@@ -58,13 +59,18 @@ bought by turning a rule off is debt, not completion.
 
 ## Aviso do scaffold, preservado como veio
 
-O bloco abaixo é do `shadcn create`, está em inglês e fica INTACTO de
-propósito: ele fala da versão do Next que está instalada aqui e envelhece junto
-com ela. Traduzir seria manter uma cópia que apodrece na próxima release.
+O bloco abaixo veio do `shadcn create` e quem o reescreve é o `next dev`. Está
+em inglês e fica INTACTO de propósito: ele fala da versão do Next que está
+instalada aqui e envelhece junto com ela. Traduzir seria manter uma cópia que
+apodrece na próxima release.
 
 <!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
 <!-- END:nextjs-agent-rules -->
 

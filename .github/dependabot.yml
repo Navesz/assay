@@ -4,8 +4,8 @@
 # outdated action is the one that disappears without warning when the runner
 # changes.
 #
-# `npm`: this project is NOT zero-dependency — it is a Next with React, Tailwind
-# and shadcn, and CI's `npm ci` installs all of it. The zero-dependency promise
+# `npm`: this project is NOT zero-dependency — it is a Next with React and
+# Tailwind, and CI's `npm ci` installs all of it. The zero-dependency promise
 # belongs to rebar-check, which runs through `npx github:Navesz/rebar` without
 # installing anything.
 version: 2
@@ -68,6 +68,13 @@ updates:
       # opens.
       - dependency-name: 'eslint'
         versions: ['>=10']
+
+      # THE THIRD ONE IS OURS: the types of Node follow the Node that runs. CI is
+      # on `node-version: '22'`, in `verificar.yml`, and with the types of a newer
+      # Node the typecheck passes a call that does not exist there. It moves
+      # together with that line.
+      - dependency-name: '@types/node'
+        versions: ['>=23']
 
     # Grouped so it does not open seven PRs a week. A dependency PR nobody reads
     # is noise that teaches people to close dependency PRs without reading.

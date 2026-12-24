@@ -1,0 +1,163 @@
+{
+  "nome": "assay-empresas",
+  "titulo": "Ratios of companies from Brazil's stock exchange, from their filings with the CVM",
+  "descricao": "One row per company with a share on the exchange in the fiscal year shown or after it, by its own registration form. Banks are left out. Every amount comes from the newest annual statement the company filed with the CVM, and every ratio says why when it has no number.",
+  "licenca": {
+    "nome": "ODbL-1.0",
+    "titulo": "Open Data Commons Open Database License v1.0",
+    "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "fonte": "Comissão de Valores Mobiliários (CVM), dados.cvm.gov.br",
+  "colunas": [
+    {
+      "nome": "cnpj",
+      "tipo": "string",
+      "en": "The company's number in the federal tax register. One row for each.",
+      "pt": "O CNPJ da companhia. Uma linha para cada."
+    },
+    {
+      "nome": "nome",
+      "tipo": "string",
+      "en": "The name on the statement.",
+      "pt": "O nome que está na demonstração."
+    },
+    {
+      "nome": "codigos",
+      "tipo": "string",
+      "en": "The trading codes in force, separated by a space. Blank when they stopped trading (codigos_encerrados), when the company typed something else (codigo_declarado) and when it declared none.",
+      "pt": "Os códigos de negociação em vigor, separados por espaço. Em branco quando deixaram de negociar (codigos_encerrados), quando a companhia digitou outra coisa (codigo_declarado) e quando não declarou nenhum."
+    },
+    {
+      "nome": "codigo_declarado",
+      "tipo": "string",
+      "en": "What the company typed in its registration form where the trading code goes, when it is not a code. CSN typed 4030.",
+      "pt": "O que a companhia digitou na ficha cadastral no lugar do código de negociação, quando não é um código. A CSN digitou 4030."
+    },
+    {
+      "nome": "codigos_encerrados",
+      "tipo": "string",
+      "en": "The codes that stopped trading since the start of the fiscal year shown, separated by a space.",
+      "pt": "Os códigos que deixaram de negociar desde o começo do exercício mostrado, separados por espaço."
+    },
+    {
+      "nome": "encerrados_em",
+      "tipo": "string",
+      "en": "The day each one stopped, in the same order, separated by a space.",
+      "pt": "O dia em que cada um parou, na mesma ordem, separados por espaço."
+    },
+    {
+      "nome": "mercado_declarado",
+      "tipo": "string",
+      "en": "The market in the registration form, when it is not the exchange although the listing segment only exists there.",
+      "pt": "O mercado que está na ficha cadastral, quando não é a bolsa embora o segmento de listagem só exista nela."
+    },
+    {
+      "nome": "registro_cancelado_em",
+      "tipo": "date",
+      "en": "The day the CVM cancelled the company's registration. Blank while it is in force.",
+      "pt": "O dia em que a CVM cancelou o registro da companhia. Em branco enquanto ele vale."
+    },
+    {
+      "nome": "exercicio",
+      "tipo": "date",
+      "en": "The last day of the fiscal year the numbers are from.",
+      "pt": "O último dia do exercício de que são os números."
+    },
+    {
+      "nome": "base",
+      "tipo": "string",
+      "en": "Which statement: consolidado (the group) or individual (the company by itself).",
+      "pt": "Qual demonstração: consolidado (o grupo) ou individual (só a companhia)."
+    },
+    {
+      "nome": "escala",
+      "tipo": "string",
+      "en": "declarada: amounts read in the scale the company declared. corrigida: declared units and filed thousands. indefinida: nobody can tell, and the amounts are blank.",
+      "pt": "declarada: valores lidos na escala que a companhia declarou. corrigida: declarou unidades e entregou milhares. indefinida: não dá para saber, e os valores ficam em branco."
+    },
+    {
+      "nome": "receita",
+      "tipo": "number",
+      "en": "Revenue of the year, in reais. Account 3.01.",
+      "pt": "Receita do ano, em reais. Conta 3.01."
+    },
+    {
+      "nome": "lucro",
+      "tipo": "number",
+      "en": "Profit or loss of the year, in reais. Account 3.11, or 3.13 in an insurer.",
+      "pt": "Lucro ou prejuízo do ano, em reais. Conta 3.11, ou 3.13 em seguradora."
+    },
+    {
+      "nome": "patrimonio",
+      "tipo": "number",
+      "en": "Shareholders' equity, in reais. Account 2.03.",
+      "pt": "Patrimônio líquido, em reais. Conta 2.03."
+    },
+    {
+      "nome": "ativo_total",
+      "tipo": "number",
+      "en": "Total assets, in reais. Account 1.",
+      "pt": "Ativo total, em reais. Conta 1."
+    },
+    {
+      "nome": "crescimento_de_receita_desde",
+      "tipo": "date",
+      "en": "The first fiscal year of the growth rate.",
+      "pt": "O primeiro exercício da taxa de crescimento."
+    },
+    {
+      "nome": "crescimento_de_receita_ate",
+      "tipo": "date",
+      "en": "The last fiscal year of the growth rate.",
+      "pt": "O último exercício da taxa de crescimento."
+    },
+    {
+      "nome": "documento",
+      "tipo": "integer",
+      "en": "The number of the filing at the CVM.",
+      "pt": "O número do documento na CVM."
+    },
+    {
+      "nome": "versao",
+      "tipo": "integer",
+      "en": "The version of the filing. A company can file again.",
+      "pt": "A versão do documento. A companhia pode reapresentar."
+    },
+    {
+      "nome": "recebido_em",
+      "tipo": "date",
+      "en": "The day the CVM received it.",
+      "pt": "O dia em que a CVM recebeu."
+    },
+    {
+      "nome": "link",
+      "tipo": "string",
+      "en": "The address the CVM serves the filing from, a ZIP.",
+      "pt": "O endereço em que a CVM entrega o documento, um ZIP."
+    },
+    {
+      "nome": "licenca",
+      "tipo": "string",
+      "en": "The licence and the source, on every row, so that the file does not travel without them.",
+      "pt": "A licença e a fonte, em toda linha, para o arquivo não circular sem elas."
+    }
+  ],
+  "porIndicador": {
+    "porcento": {
+      "en": "{nome}, as a fraction: 0.22 is 22%.",
+      "pt": "{nome}, em fração: 0.22 é 22%."
+    },
+    "vezes": {
+      "en": "{nome}, in times.",
+      "pt": "{nome}, em vezes."
+    },
+    "motivo": {
+      "en": "Why there is no number for {nome}: {chaves}. Blank when there is one.",
+      "pt": "Por que não há número em {nome}: {chaves}. Em branco quando há."
+    },
+    "nota": {
+      "en": "What to know before using {nome}: {chaves}. A maior-que-a-receita number is right and does not belong in a ranking.",
+      "pt": "O que saber antes de usar {nome}: {chaves}. Um número maior-que-a-receita está certo e não cabe num ranking."
+    }
+  }
+}

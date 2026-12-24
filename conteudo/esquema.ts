@@ -1,5 +1,6 @@
 /**
- * The contract of `conteudo/site.json`, written by hand in plain TypeScript.
+ * The contract of `conteudo/site.json` and of its translation, `conteudo/en/site.json`,
+ * written by hand in plain TypeScript.
  *
  * ZERO DEPENDENCIES — it is not zod, and not out of taste. The house rule holds
  * for everything `npx` runs, and this file runs inside `next build`.
@@ -84,7 +85,7 @@
  * before any HTML comes out.
  *
  * THE INVERSE CASE — field filled in and never rendered, the easiest one to
- * forget — is closed on the template side, in `app/page.tsx`: the `CONTATOS` map
+ * forget — is closed on the template side, in `components/pagina.tsx`: the `CONTATOS` map
  * is TOTAL over the optional keys of `identidade`, charged by `satisfies`.
  * Deleting the button and leaving the number in the JSON does not compile;
  * adding a block to the schema with no renderer on the home does not compile.
@@ -261,9 +262,16 @@ function descrever(valor: unknown): string {
  */
 function falhar(caminho: string, esperado: string, recebido: unknown): never {
   throw new ErroDeConteudo(
-    `conteudo/site.json invalid at "${caminho}": expected ${esperado}, got ${descrever(recebido)}.`,
+    `${arquivoDe(caminho)} invalid at "${caminho}": expected ${esperado}, got ${descrever(recebido)}.`,
   )
 }
+
+/**
+ * The file the path is in: `en/indicadores.rotulos.busca` is `conteudo/en/indicadores.json`.
+ * It is in the path since there are four files, and a missing English string reported as
+ * being in `site.json` sends the owner to the wrong one.
+ */
+const arquivoDe = (caminho: string) => `conteudo/${caminho.split(/[.[]/)[0] || 'site'}.json`
 
 /** A refusal that is not about FORMAT but about a DEAD VALUE: it says why, not just what. */
 function falharMorto(caminho: string, recebido: string, porque: string): never {
@@ -324,7 +332,7 @@ export const objeto =
     const sobra = Object.keys(bruto).filter((chave) => !(chave in campos))
     if (sobra.length) {
       throw new ErroDeConteudo(
-        `conteudo/site.json invalid at "${caminho || 'site'}": field(s) the schema does not know — ${sobra
+        `${arquivoDe(caminho)} invalid at "${caminho || 'site'}": field(s) the schema does not know — ${sobra
           .map((chave) => JSON.stringify(chave))
           .join(', ')}. Known: ${Object.keys(campos).join(', ')}.`,
       )
@@ -688,6 +696,45 @@ export const gabaritoDeTitulo: Validador<string> = (valor, caminho) => {
 
 // ── the contract of the site ──────────────────────────────────────────────
 
+/**
+ * WHAT CHANGES WITH THE LANGUAGE, apart from what does not. `conteudo/site.json` has the
+ * two together, because the page in Portuguese is the site; `conteudo/en/site.json` has
+ * only these. Both are charged by the same validators, so there is no text the English
+ * page may leave out, and no address, date or color it could say differently.
+ */
+const TEXTOS_DO_META = {
+  // `en`, with no country, is also a language: it is what goes in `<html lang>`.
+  idioma: padrao(/^[a-z]{2}(?:-[A-Z]{2})?$/, 'pt-BR or en', 5),
+  titulo: texto(4, 70),
+  gabaritoDeTitulo,
+  descricao: texto(50, 160),
+}
+const alternativaDoOg = texto(10, 140)
+
+const formaDaHome = objeto({
+  titulo: texto(4, 90),
+  // Subtitle and highlights do NOT carry a sentinel, and the line is drawn
+  // here on purpose: the cut is between VERIFIABLE FACT about the business
+  // (contact, address, domain, and the description that travels in the link
+  // preview) and MARKETING COPY. A wrong fact diverts orders and visits in
+  // silence; "Primeiro destaque" fools nobody — the owner sees it on the first
+  // `npm run dev` and the text announces itself as an example. Failing the
+  // build over copy is the fast road to the owner deleting the whole
+  // validation.
+  subtitulo: texto(20, 220),
+  destaques: lista(objeto({ titulo: texto(3, 60), texto: texto(20, 240) }), 1, 6),
+})
+
+const formaDaNavegacao = objeto({
+  /** The link to `meta.repositorio`. */
+  codigo: texto(4, 40),
+  // The language NAMES ITSELF, and the page in the other one shows it: whoever needs the
+  // link to English is not reading Portuguese.
+  idioma: texto(2, 20),
+  paginaAusente: texto(4, 60),
+  irParaTabela: texto(4, 40),
+})
+
 const formaDoSite = objeto({
   // The identity of the business. §12.3: this is VALIDATED CONTENT, not an env
   // var.
@@ -739,15 +786,17 @@ const formaDoSite = objeto({
 
   meta: objeto({
     urlBase,
-    idioma: padrao(/^[a-z]{2}-[A-Z]{2}$/, 'pt-BR', 5),
-    titulo: texto(4, 70),
-    gabaritoDeTitulo,
-    descricao: texto(50, 160),
+    ...TEXTOS_DO_META,
     nomeCurto: texto(2, 12),
     // The sitemap date. It is CONTENT and not `new Date()` because `new Date()`
     // at build time makes the same commit produce different bytes every run, and
     // a build that is not reproducible cannot be compared.
     atualizadoEm: dataIso,
+    // Where the code is. In here and not in the footer that shows it, like every address.
+    repositorio: padrao(
+      /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/,
+      'https://github.com/owner/repository',
+    ),
     cores: objeto({ tema: corHex, fundo: corHex }),
     og: objeto({
       caminho: caminhoPublico,
@@ -756,23 +805,23 @@ const formaDoSite = objeto({
       // become just any number nobody checks.
       largura: inteiro(1200, 1200),
       altura: inteiro(630, 630),
-      alt: texto(10, 140),
+      alt: alternativaDoOg,
     }),
   }),
 
-  home: objeto({
-    titulo: texto(4, 90),
-    // Subtitle and highlights do NOT carry a sentinel, and the line is drawn
-    // here on purpose: the cut is between VERIFIABLE FACT about the business
-    // (contact, address, domain, and the description that travels in the link
-    // preview) and MARKETING COPY. A wrong fact diverts orders and visits in
-    // silence; "Primeiro destaque" fools nobody — the owner sees it on the first
-    // `npm run dev` and the text announces itself as an example. Failing the
-    // build over copy is the fast road to the owner deleting the whole
-    // validation.
-    subtitulo: texto(20, 220),
-    destaques: lista(objeto({ titulo: texto(3, 60), texto: texto(20, 240) }), 1, 6),
+  home: formaDaHome,
+  navegacao: formaDaNavegacao,
+})
+
+/** `conteudo/en/site.json`: every text of the site, and none of its facts. */
+const formaDaTraducao = objeto({
+  // The card is a picture with words in it, so there is one for each language.
+  meta: objeto({
+    ...TEXTOS_DO_META,
+    og: objeto({ caminho: caminhoPublico, alt: alternativaDoOg }),
   }),
+  home: formaDaHome,
+  navegacao: formaDaNavegacao,
 })
 
 type FormaDoSite = Inferir<typeof formaDoSite>
@@ -819,6 +868,16 @@ export const esquemaSite: Validador<FormaDoSite> = (valor, caminho) => {
 }
 
 export type Site = FormaDoSite
+
+/** The same site with the texts of another language. A text that is missing throws. */
+export function traduzir(site: Site, traducao: unknown, caminho: string): Site {
+  const textos = formaDaTraducao(traducao, caminho)
+  return {
+    ...site,
+    ...textos,
+    meta: { ...site.meta, ...textos.meta, og: { ...site.meta.og, ...textos.meta.og } },
+  }
+}
 
 /**
  * THE CONDITIONAL BLOCKS, in one type — it is `identidade` minus `nome`.

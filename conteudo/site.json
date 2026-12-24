@@ -5,11 +5,12 @@
   "meta": {
     "urlBase": "https://navesz.github.io/assay",
     "idioma": "pt-BR",
-    "titulo": "assay",
+    "titulo": "assay · indicadores da B3, com o recibo de cada número",
     "gabaritoDeTitulo": "%s · assay",
-    "descricao": "Indicadores fundamentalistas de empresas da B3 com fonte e data em cada número, e onde cada indicador engana. Não recomenda compra nem venda.",
+    "descricao": "Seis indicadores de companhias da B3, cada um com o recibo: a conta, as linhas da demonstração e o documento na CVM. Sem preço e sem recomendação.",
     "nomeCurto": "assay",
-    "atualizadoEm": "2026-09-07",
+    "atualizadoEm": "2026-12-24",
+    "repositorio": "https://github.com/Navesz/assay",
     "cores": {
       "tema": "#6fd3b8",
       "fundo": "#0f1113"
@@ -23,20 +24,26 @@
   },
   "home": {
     "titulo": "De que a empresa é feita, pelos números.",
-    "subtitulo": "Indicadores das companhias abertas da B3, tirados da demonstração que cada uma entregou à CVM — com a fonte e a data em cada número, e o caso em que a leitura ingênua de cada indicador engana.",
+    "subtitulo": "Seis indicadores de cada companhia, calculados da demonstração que ela entregou à CVM. Todo número abre um recibo: a conta, as linhas entregues e o documento.",
     "destaques": [
       {
         "titulo": "Todo número diz de onde veio",
-        "texto": "Fonte, exercício e data de coleta colados na tabela, não escondidos num rodapé. Número sem procedência é opinião com aparência de fato."
+        "texto": "Cada célula abre um recibo com a conta, as linhas entregues e o documento na CVM. Número sem procedência é opinião com aparência de fato."
       },
       {
         "titulo": "Cada indicador diz onde engana",
-        "texto": "Dívida infla o retorno sobre o patrimônio. Estoque encalhado infla a liquidez. Aquisição vira crescimento de receita. O que o número não diz vem escrito ao lado dele."
+        "texto": "Dívida infla o retorno sobre o patrimônio. Estoque encalhado infla a liquidez. Aquisição vira crescimento de receita. O que o número não diz vem no recibo dele."
       },
       {
         "titulo": "Não recomenda nada",
-        "texto": "É uma ferramenta de leitura, não consultoria. Não há carteira sugerida, nota, ranking de compra nem análise por papel — e não há preço, pelo motivo explicado abaixo."
+        "texto": "É uma ferramenta de leitura, não consultoria. Não há carteira sugerida, nota, ranking de compra nem análise por papel — e não há preço, pelo motivo explicado acima."
       }
     ]
+  },
+  "navegacao": {
+    "idioma": "Português",
+    "codigo": "Código no GitHub",
+    "paginaAusente": "Esta página não existe.",
+    "irParaTabela": "Ir para a tabela"
   }
 }

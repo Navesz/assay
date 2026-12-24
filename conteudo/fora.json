@@ -1,0 +1,2831 @@
+{
+  "licenca": "ODbL-1.0",
+  "fonte": "Comissão de Valores Mobiliários — dados.cvm.gov.br",
+  "fonteUrl": "https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/DFP/DADOS/",
+  "foraDoConjunto": [
+    {
+      "cnpj": "00.000.000/0001-91",
+      "nome": "BCO BRASIL S.A.",
+      "codigos": ["BBAS3"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "00.000.208/0001-00",
+      "nome": "BRB BANCO DE BRASILIA S.A.",
+      "codigos": ["BSLI3", "BSLI4"],
+      "exercicio": "2024-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "00.080.671/0001-00",
+      "nome": "CARAMURU ALIMENTOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.350.763/0001-62",
+      "nome": "J&F S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.357.038/0001-16",
+      "nome": "AXIA ENERGIA NORTE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.383.281/0001-09",
+      "nome": "BNDES PARTICIPACOES S.A. - BNDESPAR",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.389.481/0001-79",
+      "nome": "LM TRANSPORTES INTERESTADUAIS SERVIÇOS E COMÉRCIO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.644.907/0001-93",
+      "nome": "INVESTCO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.743.065/0001-27",
+      "nome": "LITEL PARTICIPACOES S.A.",
+      "codigos": ["LTEL3B"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.873.894/0001-24",
+      "nome": "LETS RENT A CAR S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.897.864/0001-58",
+      "nome": "SANTA CATARINA PART INVEST SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.974.211/0001-25",
+      "nome": "LINHA AMARELA S.A. - LAMSA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "00.979.969/0001-56",
+      "nome": "CAIXA ADM DIV PUB ESTADUAL SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.027.058/0001-91",
+      "nome": "CIELO S.A. -  INSTITUIÇÃO DE PAGAMENTO",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.258.944/0001-26",
+      "nome": "RUMO MALHA SUL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.319.044/0001-41",
+      "nome": "WTC AMAZONAS SUITE HOTEL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.417.222/0001-77",
+      "nome": "MRS LOGISTICA S.A.",
+      "codigos": ["MRSA3", "MRSA5", "MRSA6"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.543.032/0001-04",
+      "nome": "EQUATORIAL GOIÁS DISTRIBUIDORA DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.548.981/0001-79",
+      "nome": "INVESTIMENTOS BEMGE S.A.",
+      "codigos": ["FIGE3", "FIGE4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "01.616.929/0001-02",
+      "nome": "SANEAMENTO DE GOIAS SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.637.895/0001-32",
+      "nome": "VOTORANTIM CIMENTOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.917.818/0001-36",
+      "nome": "LIGHT ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.968.293/0001-68",
+      "nome": "ELETRORIVER S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "01.989.044/0001-59",
+      "nome": "WTC RIO EMPREEND. E PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.016.440/0001-62",
+      "nome": "RGE SUL DISTRIBUIDORA DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.016.507/0001-69",
+      "nome": "AXIA ENERGIA SUL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.041.460/0001-93",
+      "nome": "V. TAL - REDE NEUTRA DE TELECOMUNICAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.171.304/0001-47",
+      "nome": "FGR INCORPORAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.201.787/0001-85",
+      "nome": "CEL PARTICIPAÇÕES S.A. - CELPAR",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.217.319/0001-07",
+      "nome": "YBYRÁ CAPITAL S.A.",
+      "codigos": ["YBRA3", "YBRA4"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.258.422/0001-97",
+      "nome": "INEPAR EQUIPAMENTOS E MONTAGENS S/A - EM RECUPERACAO JUDICIA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.281.836/0001-37",
+      "nome": "TRANSNORDESTINA LOGISTICA SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.286.479/0001-08",
+      "nome": "LOCALIZA FLEET S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.291.077/0001-93",
+      "nome": "PRODUTORES ENERGET.DE MANSO S.A.- PROMAN",
+      "codigos": ["PRMN3B"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.302.100/0001-06",
+      "nome": "EDP SÃO PAULO DISTRIBUIÇÃO DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.338.534/0001-58",
+      "nome": "LONGDIS S.A.",
+      "codigos": ["SPRT3B"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.382.073/0001-10",
+      "nome": "PROLAGOS S/A - CONC.DE SERVICOS PÚBLICOS DE ÁGUA E ESGOTO",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.397.080/0001-96",
+      "nome": "ITAPEBI GERACAO DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.451.848/0001-62",
+      "nome": "CONC SIST ANHANG-BANDEIRANT S.A. AUTOBAN",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.502.844/0001-66",
+      "nome": "RUMO MALHA PAULISTA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.509.491/0001-26",
+      "nome": "CONC ECOVIAS IMIGRANTES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.536.066/0001-26",
+      "nome": "VITAL ENGENHARIA AMBIENTAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.560.878/0001-07",
+      "nome": "HOSPITAL ANCHIETA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.591.787/0001-39",
+      "nome": "CAPITALPART PARTICIPACOES S.A.",
+      "codigos": ["CPTP3B"],
+      "exercicio": "2025-12-31",
+      "motivo": "negociacao-encerrada",
+      "detalhe": "2020-07-20"
+    },
+    {
+      "cnpj": "02.600.854/0001-34",
+      "nome": "TIM BRASIL SERVIÇOS E PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.762.121/0001-04",
+      "nome": "SANTOS BRASIL PARTICIPACOES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.916.265/0001-60",
+      "nome": "JBS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "02.919.555/0001-67",
+      "nome": "ARTERIS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "03.025.305/0001-46",
+      "nome": "RODOVIAS DAS COLINAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "03.207.703/0001-83",
+      "nome": "CONCESSIONARIA DE RODOVIAS DO INTERIOR PAULISTA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "03.279.285/0001-30",
+      "nome": "ORIZON MEIO AMBIENTE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "03.538.833/0001-07",
+      "nome": "XX DE NOVEMBRO INVESTIMENTOS E PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "03.758.318/0001-24",
+      "nome": "INVESTIMENTOS E PARTICIP. EM INFRA S.A. - INVEPAR",
+      "codigos": ["IVPR3", "IVPR4"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "03.820.456/0001-96",
+      "nome": "BSB ENERGÉTICA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "03.983.431/0001-03",
+      "nome": "EDP - ENERGIAS DO BRASIL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.030.182/0001-02",
+      "nome": "CABINDA PARTICIPACOES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.031.213/0001-31",
+      "nome": "CACONDE PARTICIPACOES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.038.763/0001-82",
+      "nome": "CAIANDA PARTICIPACOES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.065.053/0001-41",
+      "nome": "BRZ EMPREENDIMENTOS E CONSTRUÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.069.709/0001-02",
+      "nome": "BIONEXO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.089.570/0001-50",
+      "nome": "ÁGUAS GUARIROBA S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.172.213/0001-51",
+      "nome": "CIA PIRATININGA DE FORCA E LUZ",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.212.396/0001-91",
+      "nome": "VOKE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.368.865/0001-66",
+      "nome": "LIGGA TELECOMUNICAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.368.898/0001-06",
+      "nome": "COPEL DISTRIBUIÇÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.370.282/0001-70",
+      "nome": "COPEL GERAÇÃO E TRANSMISSÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.626.426/0001-06",
+      "nome": "BTG PACTUAL COMMODITIES SERTRADING S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.739.720/0001-24",
+      "nome": "USINA TERMELÉTRICA PAMPA SUL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.902.979/0001-44",
+      "nome": "BCO AMAZONIA S.A.",
+      "codigos": ["BAZA3"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "04.912.242/0001-02",
+      "nome": "PORTUENSE FERRAGENS S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.913.711/0001-08",
+      "nome": "BCO ESTADO DO PARA S.A.",
+      "codigos": ["BPAR3"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "04.972.092/0001-22",
+      "nome": "GRUPO FARTURA DE HORTIFRUT S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "04.992.714/0001-84",
+      "nome": "NOVA TRANSPORTADORA DO SUDESTE S.A. - NTS",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "05.336.882/0001-84",
+      "nome": "CACHOEIRA PAULISTA TRANSMISSORA ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "05.707.616/0001-10",
+      "nome": "BANCO SANTANDER S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "06.164.253/0001-87",
+      "nome": "GOL LINHAS AEREAS INTELIGENTES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "06.267.630/0001-03",
+      "nome": "COMPANHIA BRASILEIRA DE EDUCAÇÃO E SISTEMA DE ENSINO S.A.",
+      "codigos": [],
+      "exercicio": "2025-09-30",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "06.272.793/0001-84",
+      "nome": "EQUATORIAL MARANHÃO DISTRIBUIDORA DE ENERGIA S.A.",
+      "codigos": ["EQMA3B", "EQMA5B", "EQMA6B"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "06.347.409/0001-65",
+      "nome": "SBF COMÉRCIO DE PRODUTOS ESPORTIVOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "06.981.176/0001-58",
+      "nome": "CEMIG GERACAO E TRANSMISSAO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "06.981.180/0001-16",
+      "nome": "CEMIG DISTRIBUICAO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.040.108/0001-57",
+      "nome": "CAGECE - CIA DE AGUA E ESGOTO DO CEARA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.043.628/0001-13",
+      "nome": "CLARO TELECOM PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.119.838/0001-48",
+      "nome": "SECME - COMPANHIA SECURITIZADORA DE CRÉDITOS IMOBILIÁRIOS",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.237.373/0001-20",
+      "nome": "BCO NORDESTE DO BRASIL S.A.",
+      "codigos": ["BNBR3"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "07.253.321/0001-47",
+      "nome": "CARBOMIL SA MINER. E INDUSTRIA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.275.159/0001-68",
+      "nome": "PETROLEO LUB DO NORDESTE SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.282.377/0001-20",
+      "nome": "ENERGISA SUL-SUDESTE - DISTRIBUIDORA DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.334.600/0001-35",
+      "nome": "MARINA DE IRACEMA PARK SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.401.436/0001-31",
+      "nome": "ELDORADO BRASIL CELULOSE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.636.657/0001-99",
+      "nome": "AÇO VERDE DO BRASIL S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.659.538/0001-51",
+      "nome": "DINAMICA ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.682.638/0001-07",
+      "nome": "CONCESSIONÁRIA DA LINHA 4 DO METRÔ DE SÃO PAULO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.714.104/0001-07",
+      "nome": "GIGA MAIS FIBRA TELECOMUNICAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.802.794/0001-56",
+      "nome": "ESSENTIA PCHS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.823.262/0001-03",
+      "nome": "FOZ DO RIO CLARO ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "07.857.850/0001-50",
+      "nome": "GP INVESTMENTS, LTD.",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.070.508/0001-78",
+      "nome": "RAIZEN ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2026-03-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.100.057/0001-74",
+      "nome": "TECNOGERA-LOCAÇÃO E TRANSFORMAÇÃO DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.213.823/0001-07",
+      "nome": "AURA ALMAS MINERAÇÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.262.121/0001-13",
+      "nome": "ALUBAR METAIS E CABOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.322.396/0001-03",
+      "nome": "CERRADINHO BIOENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2026-03-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.324.196/0001-81",
+      "nome": "CIA ENERGETICA DO RIO GDE NORTE - COSERN",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.397.078/0001-01",
+      "nome": "GSH CORP PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.424.178/0001-71",
+      "nome": "TECBLU TECELAGEM BLUMENAU S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.439.659/0001-50",
+      "nome": "CPFL ENERGIAS RENOVÁVEIS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.773.135/0001-00",
+      "nome": "2W ECOBANK S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.822.767/0001-08",
+      "nome": "CONCESSIONÁRIA DA RODOVIA MG-050 S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.827.501/0001-58",
+      "nome": "AEGEA SANEAMENTO E PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.845.676/0001-98",
+      "nome": "CORPÓREOS - SERVIÇOS TERAPÊUTICOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.873.873/0001-10",
+      "nome": "ECORODOVIAS CONCESSÕES E SERVIÇOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.926.302/0001-05",
+      "nome": "PRIO FORTE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "08.935.054/0001-50",
+      "nome": "MULTINER S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.053.134/0001-45",
+      "nome": "ELFA MEDICAMENTOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.054.385/0001-44",
+      "nome": "INBRANDS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.074.183/0001-64",
+      "nome": "TRANSBRASILIANA CONCESSIONÁRIA DE RODOVIA S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.095.183/0001-40",
+      "nome": "ENERGISA PARAÍBA - DISTRIBUIDORA DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.149.503/0001-06",
+      "nome": "SERENA GERAÇÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.257.877/0001-37",
+      "nome": "FERROVIA NORTE SUL S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.304.427/0001-58",
+      "nome": "HABITASEC SECURITIZADORA SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.313.969/0001-97",
+      "nome": "AUTOPISTA LITORAL SUL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.324.949/0001-11",
+      "nome": "AUTOPISTA FLUMINENSE SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.325.109/0001-73",
+      "nome": "AUTOPISTA PLANALTO SUL SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.326.342/0001-70",
+      "nome": "AUTOPISTA FERNÃO DIAS SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.336.431/0001-06",
+      "nome": "AUTOPISTA REGIS BITTENCOURT SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.359.927/0001-97",
+      "nome": "ASA BRANCA HOLDING S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.391.823/0001-60",
+      "nome": "AXIA ENERGIA UHE SANTO ANTÔNIO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.414.761/0001-64",
+      "nome": "K-INFRA RODOVIA DO AÇO S.A.",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.478.309/0001-66",
+      "nome": "BRASIL BIOFUELS S.A.",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.527.023/0001-23",
+      "nome": "ENVIRONMENTAL ESG PARTICIPAÇÕES S.A.-EM RECUPERAÇÃO JUDICIAL",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.538.973/0001-53",
+      "nome": "PDG COMPANHIA SECURITIZADORA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.584.854/0001-37",
+      "nome": "MANAUS TRANSMISSORA DE ENERGIA S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.625.321/0001-56",
+      "nome": "NORTE BRASIL TRANSMISSORA DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "09.813.204/0001-16",
+      "nome": "W2W E-COMMERCE DE VINHOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.158.356/0001-01",
+      "nome": "CPX DISTRIBUIDORA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.234.027/0001-00",
+      "nome": "LINHAS DE MACAPÁ TRANSMISSORA DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.240.186/0001-00",
+      "nome": "LINHAS DE XINGU TRANSMISSORA DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.319.900/0001-50",
+      "nome": "REGENERA RIO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.324.624/0001-18",
+      "nome": "CONCESSÃO METROVIÁRIA DO RIO DE JANEIRO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.488.244/0001-19",
+      "nome": "INFRASEC SECURITIZADORA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.502.676/0001-37",
+      "nome": "TERMELÉTRICA PERNAMBUCO III S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.531.501/0001-58",
+      "nome": "CONC AUTO RAPOSO TAVARES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.571.175/0001-02",
+      "nome": "URBA DESENVOLVIMENTO URBANO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.635.691/0001-53",
+      "nome": "VIARONDON CONCESSIONÁRIA DE RODOVIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.647.979/0001-48",
+      "nome": "CONC ROTA DAS BANDEIRAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.678.505/0001-63",
+      "nome": "CONC RODOVIAS DO TIETÊ S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.835.932/0001-08",
+      "nome": "CIA ENERGETICA DE PERNAMBUCO - CELPE",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "10.841.050/0001-55",
+      "nome": "CONC ROD AYRTON SENNA E CARV PINTO S.A.-ECOPISTAS",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "11.284.204/0001-18",
+      "nome": "YOU INC INCORPORADORA E PARTICIPAÇÕES S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "11.721.921/0001-60",
+      "nome": "ALPER CONSULTORIA E CORRETORA DE SEGUROS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "12.300.288/0001-07",
+      "nome": "NORTE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "12.489.315/0001-23",
+      "nome": "FERREIRA GOMES ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "12.592.831/0001-89",
+      "nome": "MNLT S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "13.009.717/0001-46",
+      "nome": "BCO ESTADO DE SERGIPE S.A. - BANESE",
+      "codigos": ["BGIP3", "BGIP4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "13.017.462/0001-63",
+      "nome": "ENERGISA SERGIPE - DISTRIBUIDORA DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "13.270.520/0001-66",
+      "nome": "KORA SAÚDE PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "13.444.994/0001-87",
+      "nome": "MLOG S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "negociacao-encerrada",
+      "detalhe": "2017-01-05"
+    },
+    {
+      "cnpj": "13.574.594/0001-96",
+      "nome": "ZAMP SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "13.584.310/0001-42",
+      "nome": "SUGOI S.A.",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "13.783.221/0004-78",
+      "nome": "MADERO INDÚSTRIA E COMÉRCIO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "14.292.540/0001-09",
+      "nome": "BRAZIL TOWER, CESSÃO DE INFRA-ESTRUTURAS S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "14.388.334/0001-99",
+      "nome": "PARANA BCO S.A.",
+      "codigos": ["PRBC4"],
+      "exercicio": "2025-12-31",
+      "motivo": "negociacao-encerrada",
+      "detalhe": "2017-10-17"
+    },
+    {
+      "cnpj": "14.876.090/0001-93",
+      "nome": "GAIA IMPACTO SECURITIZADORA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "14.882.295/0001-81",
+      "nome": "CBO HOLDING S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "14.998.371/0001-19",
+      "nome": "J. MACEDO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "15.090.690/0001-94",
+      "nome": "CONCESSIONARIA ECOVIAS DO ARAGUAIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "15.114.494/0001-02",
+      "nome": "CORREDOR LOGÍSTICA E INFRAESTRUTURA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "15.385.166/0001-40",
+      "nome": "EQUIPAV SANEAMENTO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "15.413.826/0001-50",
+      "nome": "ENERGISA MATO GROSSO DO SUL - DIST DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "15.440.708/0001-30",
+      "nome": "CONCESSIONÁRIA VIARIO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "15.484.093/0001-44",
+      "nome": "ECO101 CONCESSIONÁRIA DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "15.578.569/0001-06",
+      "nome": "CONC DO AEROPORTO INTERNACIONAL DE GUARULHOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "16.233.389/0001-55",
+      "nome": "CVLB BRASIL S.A EM RECUPERAÇÃO JUDICAL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "16.234.171/0001-15",
+      "nome": "METANOR SA METANOL DO NE",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "17.159.005/0001-64",
+      "nome": "FIACAO E TECELAGEM SAO JOSE SA EM RECUPERACAO JUDICIAL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "negociacao-encerrada",
+      "detalhe": "2017-03-06"
+    },
+    {
+      "cnpj": "17.159.229/0001-76",
+      "nome": "LABORATÓRIO TEUTO BRASILEIRO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "17.162.082/0001-73",
+      "nome": "MENDES JUNIOR ENGENHARIA S.A.",
+      "codigos": ["MEND3", "MEND5", "MEND6"],
+      "exercicio": "2025-12-31",
+      "motivo": "negociacao-encerrada",
+      "detalhe": "2020-01-11"
+    },
+    {
+      "cnpj": "17.184.037/0001-10",
+      "nome": "BCO MERCANTIL DO BRASIL S.A.",
+      "codigos": ["BMEB3", "BMEB4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "17.234.244/0001-31",
+      "nome": "FTL - FERROVIA TRANSNORDESTINA LOGÍSTICA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "17.359.233/0001-88",
+      "nome": "TECIDOS E ARMARINHOS MIGUEL BARTOLOMEU S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "18.080.368/0001-72",
+      "nome": "OZN HEALTH SPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "18.494.485/0001-82",
+      "nome": "PORTO SUDESTE V.M. S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "18.572.225/0001-88",
+      "nome": "CONCEBRA - CONCESSIONARIA DAS RODOVIAS CENTRAIS DO BRASIL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "18.903.785/0001-78",
+      "nome": "HOLDING DO ARAGUAIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.014.221/0001-47",
+      "nome": "CHINA THREE GORGES BRASIL ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.208.022/0001-70",
+      "nome": "ECO050 CONCESSIONÁRIA DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.403.252/0001-90",
+      "nome": "EMCCAMP RESIDENCIAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.521.322/0001-04",
+      "nome": "CONCESSIONÁRIA ROTA DO OESTE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.526.748/0001-50",
+      "nome": "COMPANHIA INDUSTRIAL CATAGUASES",
+      "codigos": ["CATA3"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.527.586/0001-75",
+      "nome": "COMPANHIA ENERGÉTICA SINOP S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.527.639/0001-58",
+      "nome": "ENERGISA MINAS RIO - DISTRIBUIDORA DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "19.642.306/0001-70",
+      "nome": "CONCESSIONÁRIA DE RODOVIA SUL-MATOGROSSENSE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "20.514.555/0001-69",
+      "nome": "ARGO VI TRANSMISSÃO DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "20.514.590/0001-88",
+      "nome": "ARGO V TRANSMISSÃO DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "20.961.867/0001-10",
+      "nome": "BRASIL TERRENOS HOLDING S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "21.110.778/0001-23",
+      "nome": "OLIVEIRA TRUST S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "21.254.073/0001-80",
+      "nome": "COMPANHIA ITAUNENSE ENERGIA E PARTICIPAÇÕES",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "21.255.567/0001-89",
+      "nome": "CIA TECIDOS SANTANENSE EM RECUPERAÇÃO JUDICIAL",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "21.414.457/0001-12",
+      "nome": "LEADS CIA. SECURITIZADORA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "21.728.083/0001-00",
+      "nome": "TRANSMISSORA JOSÉ MARIA DE MACEDO DE ELETRICIDADE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "21.748.188/0001-20",
+      "nome": "TERP GLBL BRASIL I PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "22.163.297/0001-49",
+      "nome": "CONCESSIONÁRIA PONTE RIO-NITERÓI S.A. - ECOPONTE",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "22.261.473/0001-85",
+      "nome": "COMPANHIA DE GÁS DE MINAS GERAIS - GASMIG",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "23.041.875/0001-37",
+      "nome": "ALMACENES ÉXITO S.A.",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "23.096.269/0001-19",
+      "nome": "RIO PARANA ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "23.236.821/0001-27",
+      "nome": "PATRIMAR ENGENHARIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "23.438.929/0001-00",
+      "nome": "ALARES INTERNET PARTICIPAÇÕES S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "24.396.489/0001-20",
+      "nome": "BRK AMBIENTAL PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "24.624.490/0001-65",
+      "nome": "ARGO TRANSMISSÃO DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "24.624.551/0001-94",
+      "nome": "ARGO ENERGIA EMPREENDIMENTOS E PARTICIPAÇÕES S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "24.921.465/0001-43",
+      "nome": "BLUEFIT ACADEMIAS DE GINÁSTICA E PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "24.962.466/0001-36",
+      "nome": "RUMO MALHA NORTE S.A.",
+      "codigos": ["FRRN3B", "FRRN5B"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "25.249.439/0001-83",
+      "nome": "HOSPITAL CARE CALEDONIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "25.369.840/0001-57",
+      "nome": "COMERC ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "26.609.050/0001-64",
+      "nome": "TRAVESSIA SECURITIZADORA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "26.664.057/0001-89",
+      "nome": "ENTREVIAS CONCESSIONÁRIA DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "26.845.702/0001-60",
+      "nome": "BELÉM TRANSMISSORA DE ENERGIA S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "26.982.634/0001-80",
+      "nome": "TURBI COMPARTILHAMENTO DE VEÍCULOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "27.137.879/0001-74",
+      "nome": "CIA SEC DE CRÉDITOS FINANCEIROS CARTÕES CONSIGNADOS I",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "27.157.474/0001-06",
+      "nome": "ÁGUAS DE TERESINA SANEAMENTO SPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "27.743.642/0001-37",
+      "nome": "CONSTRUTORA METROCASA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "27.902.165/0002-96",
+      "nome": "HIGHLINE BRASIL II INFRAESTRUTURA DE TELECOMUNICAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "27.967.244/0001-02",
+      "nome": "TAPAJÓS TRANSMISSORA DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "28.019.100/0001-89",
+      "nome": "VIAPAULISTA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "28.127.603/0001-78",
+      "nome": "BANESTES S.A. - BCO EST ESPIRITO SANTO",
+      "codigos": ["BEES3", "BEES4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "28.152.650/0001-71",
+      "nome": "EDP ESPIRITO SANTO DISTRIBUIÇÃO DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "28.195.667/0001-06",
+      "nome": "BCO ABC BRASIL S.A.",
+      "codigos": ["ABCB4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "28.201.130/0001-01",
+      "nome": "ENERGISA TRANSMISSÃO DE ENERGIA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "28.367.479/0001-18",
+      "nome": "QUANTUM PARTICIPAÇÕES S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "28.925.264/0001-75",
+      "nome": "COMPANHIA ENERGÉTICA JAGUARA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "28.942.127/0001-49",
+      "nome": "COMPANHIA ENERGÉTICA MIRANDA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "29.884.545/0001-90",
+      "nome": "ECORIOMINAS CONCESSIONÁRIA DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "29.980.141/0001-08",
+      "nome": "OCEÂNICA ENGENHARIA E CONSULTORIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "30.306.294/0001-45",
+      "nome": "BCO BTG PACTUAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas da Intermediação Financeira"
+    },
+    {
+      "cnpj": "31.001.230/0001-07",
+      "nome": "CELEO REDES TRANSMISSÃO DE ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "31.468.139/0001-98",
+      "nome": "CASA DE PEDRA SECURITIZADORA DE CREDITO S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-ficha-cadastral",
+      "detalhe": null
+    },
+    {
+      "cnpj": "31.748.174/0001-60",
+      "nome": "VERO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "32.021.201/0001-61",
+      "nome": "ORIGEM ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "32.161.500/0001-00",
+      "nome": "CONCESSIONÁRIA DAS RODOVIAS INTEGRADAS DO SUL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "32.431.519/0001-10",
+      "nome": "HÉLIO VALGAS SOLAR PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "32.681.371/0001-72",
+      "nome": "VIX LOGÍSTICA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "33.040.601/0001-87",
+      "nome": "MERCANTIL FINANCEIRA S.A. - SOC. CRÉDITO, FINANC E INVESTIME",
+      "codigos": ["MERC3", "MERC4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "33.050.196/0001-88",
+      "nome": "CIA PAULISTA DE FORCA E LUZ",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "33.352.394/0001-04",
+      "nome": "CIA ESTADUAL DE ÁGUAS E ESGOTOS - CEDAE",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "33.541.368/0001-16",
+      "nome": "AXIA ENERGIA NORDESTE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "33.572.408/0001-97",
+      "nome": "RUMO MALHA CENTRAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "34.169.557/0001-72",
+      "nome": "BCO MERCANTIL DE INVESTIMENTOS S.A.",
+      "codigos": ["BMIN3", "BMIN4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "35.522.178/0001-87",
+      "nome": "CIA SECURITIZADORA DE CRED. FIN. CARTÕES CONSIGNADOS II",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "35.593.905/0001-05",
+      "nome": "CONCESSIONÁRIA ECOVIAS DO CERRADO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "35.727.157/0001-06",
+      "nome": "EZ INC INCORPORAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "35.764.708/0001-01",
+      "nome": "BRASIL TECNOLOGIA E PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "35.822.503/0001-27",
+      "nome": "INSPIRALI EDUCAÇÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "35.980.592/0001-30",
+      "nome": "ELEA DIGITAL INFRAESTRUTURA E REDES DE TELECOMUNICAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "36.146.575/0001-64",
+      "nome": "EIXO SP CONCESSIONÁRIA DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "36.763.716/0001-98",
+      "nome": "CONCESSIONÁRIA CATARINENSE DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "37.663.076/0001-07",
+      "nome": "AUREN PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "37.702.340/0001-74",
+      "nome": "AUSTRAVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "38.042.694/0001-00",
+      "nome": "TRAVESSIA SECURITIZADORA DE CRÉDITOS FINANCEIROS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "38.199.406/0001-18",
+      "nome": "RIO ALTO ENERGIAS RENOVÁVEIS S.A.",
+      "codigos": ["RIOS3"],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "38.286.323/0001-66",
+      "nome": "ASSURUÁ 4 E 5 HOLDING ENERGIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "39.115.514/0001-28",
+      "nome": "RUMO MALHA OESTE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "39.580.673/0001-01",
+      "nome": "BRK AMBIENTAL - REGIÃO METROPOLITANA DE MACEIÓ S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "39.881.421/0001-04",
+      "nome": "COMPANHIA ESTADUAL DE GERAÇÃO DE ENERGIA ELÉTRICA - CEEE-G",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "40.263.170/0001-83",
+      "nome": "SOLVI ESSENCIS AMBIENTAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "40.593.395/0001-06",
+      "nome": "IFIN PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "40.997.635/0001-20",
+      "nome": "TRV XLIII SECURITIZADORA DE CREDITOS MERCANTIS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "41.052.420/0001-07",
+      "nome": "SOLAR BEBIDAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "41.096.674/0001-19",
+      "nome": "CANTU STORE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "41.508.382/0001-46",
+      "nome": "RODOVIAS DO BRASIL HOLDING S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "41.570.356/0001-48",
+      "nome": "VRENTAL LOCAÇÃO DE MÁQUINAS E EQUIPAMENTOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "41.886.692/0001-02",
+      "nome": "CONCESSIONARIA ROTA DE SANTA MARIA S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "42.233.757/0001-75",
+      "nome": "ALVAREZ & MARSAL INVESTIMENTOS I S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "42.276.907/0001-28",
+      "nome": "VLI MULTIMODAL S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "42.292.007/0001-74",
+      "nome": "RIO+ SANEAMENTO BL 3 S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "42.310.775/0001-03",
+      "nome": "ÁGUAS DO RIO 1 SPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "42.353.180/0001-35",
+      "nome": "IGUÁ RIO DE JANEIRO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "42.644.220/0001-06",
+      "nome": "ÁGUAS DO RIO 4 SPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "42.737.954/0001-21",
+      "nome": "INTER & CO, INC.",
+      "codigos": ["INBR32"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas da Intermediação Financeira"
+    },
+    {
+      "cnpj": "43.283.811/0001-50",
+      "nome": "KALUNGA S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "43.335.774/0001-86",
+      "nome": "TRAVESSIA SECURITIZADORA DE CRÉDITOS MERCANTIS VI S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "43.514.079/0001-81",
+      "nome": "CLI SUL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "43.948.405/0001-69",
+      "nome": "LUPO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "44.067.725/0001-72",
+      "nome": "VIA BRASIL BR 163 CONCESSIONÁRIA DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "44.319.688/0001-42",
+      "nome": "CONCESSIONÁRIA DO SISTEMA RODOVIÁRIO RIO-SÃO PAULO S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "44.854.238/0001-50",
+      "nome": "PARSAN S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "45.456.117/0001-12",
+      "nome": "ÁGUAS DO SERTÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "45.736.131/0001-70",
+      "nome": "UNIDAS LOCADORA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "46.119.855/0001-37",
+      "nome": "SOCIEDADE ABASTECIMENTO DE ÁGUA E SANEAMENTO S.A - SANASA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "46.568.486/0001-60",
+      "nome": "MANTIQUEIRA HOLDING S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "46.573.272/0001-81",
+      "nome": "PORTO SAÚDE PARTICIPAÇÕES S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "47.155.252/0001-53",
+      "nome": "VIA ARAUCÁRIA CONCESSIONÁRIA DE RODOVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "47.509.120/0001-82",
+      "nome": "BRADESCO LEASING S.A. ARREND MERCANTIL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "47.586.663/0001-01",
+      "nome": "NOVA SOCIEDADE DE NAVEGAÇÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "47.815.827/0001-17",
+      "nome": "CAMINHOS DA SERRA GAUCHA S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "48.127.008/0001-40",
+      "nome": "EPR SUL DE MINAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "48.127.012/0001-08",
+      "nome": "EPR TRIÂNGULO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "48.710.127/0001-20",
+      "nome": "SPE NOVO NORTE AEROPORTOS S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "48.851.242/0001-15",
+      "nome": "CONCESSIONARIA DAS RODOVIAS DO LESTE MS S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "49.314.049/0001-08",
+      "nome": "CONCESSIONÁRIA DE RODOVIAS NOROESTE PAULISTA S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "49.703.913/0001-63",
+      "nome": "PLATÃO CAPITAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "50.399.553/0001-37",
+      "nome": "CONCESSIONÁRIA RODOANEL NORTE SPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "51.136.974/0001-38",
+      "nome": "EPR INFRAESTRUTURA PR S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "51.137.031/0001-20",
+      "nome": "EPR LITORAL PIONEIRO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "51.430.503/0001-38",
+      "nome": "PORTO SERVIÇO S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "51.742.485/0001-20",
+      "nome": "EPR VIAS DO CAFÉ S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "52.475.549/0001-36",
+      "nome": "R/HOLDINGS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "52.810.883/0001-07",
+      "nome": "REVEE MCO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "55.231.969/0001-65",
+      "nome": "EPR VIA MINEIRA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "56.444.250/0001-75",
+      "nome": "HAUSCENTER SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "58.056.046/0001-02",
+      "nome": "EPR IGUAÇU S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "58.070.452/0001-20",
+      "nome": "IGUÁ SERGIPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "58.239.603/0001-20",
+      "nome": "CONCESSIONÁRIA DE RODOVIA NOVA 381 S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "59.115.685/0001-64",
+      "nome": "TUPI ENERGIAS RENOVÁVEIS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "59.196.897/0001-13",
+      "nome": "CONCESSIONÁRIA DE RODOVIAS PRVIAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "59.546.515/0001-34",
+      "nome": "FISIA COMÉRCIO DE PRODUTOS ESPORTIVOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "59.588.111/0001-03",
+      "nome": "BANCO VOTORANTIM S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "60.444.437/0001-46",
+      "nome": "LIGHT SERVICOS DE ELETRICIDADE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "60.665.981/0001-18",
+      "nome": "UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "60.746.948/0001-12",
+      "nome": "BCO BRADESCO S.A.",
+      "codigos": ["BBDC3", "BBDC4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "60.872.504/0001-23",
+      "nome": "ITAU UNIBANCO HOLDING S.A.",
+      "codigos": ["ITUB3", "ITUB4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas da Intermediação Financeira"
+    },
+    {
+      "cnpj": "60.933.603/0001-78",
+      "nome": "CESP - CIA ENERGETICA DE SAO PAULO",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "61.067.901/0001-95",
+      "nome": "ÁGUAS DO PARÁ A SPE S.A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "61.067.902/0001-30",
+      "nome": "ÁGUAS DO PARÁ B SPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "61.067.904/0001-29",
+      "nome": "ÁGUAS DO PARÁ D SPE S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "61.080.313/0001-91",
+      "nome": "COBRASMA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "61.186.680/0001-74",
+      "nome": "BANCO BMG S/A",
+      "codigos": ["BMGB11", "BMGB4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas da Intermediação Financeira"
+    },
+    {
+      "cnpj": "61.695.227/0001-93",
+      "nome": "ELETROPAULO METROP. ELET. SAO PAULO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "62.070.362/0001-06",
+      "nome": "COMPANHIA DO METROPOLITANO DE SÃO PAULO - METRÔ",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "62.144.175/0001-20",
+      "nome": "BCO PINE S.A",
+      "codigos": ["PINE3", "PINE4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "62.232.889/0001-90",
+      "nome": "BCO DAYCOVAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "62.258.884/0001-36",
+      "nome": "INTERCEMENT BRASIL S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "62.307.848/0001-15",
+      "nome": "BANCO RCI BRASIL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "65.654.303/0001-73",
+      "nome": "DIBENS LEASING S.A. - ARREND.MERCANTIL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "67.010.660/0001-24",
+      "nome": "RNI NEGÓCIOS IMOBILIÁRIOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "71.208.516/0001-74",
+      "nome": "ALGAR TELECOM S/A",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "73.903.718/0001-61",
+      "nome": "SNB PARTICIPACOES SA",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "75.609.123/0001-23",
+      "nome": "UNIDAS LOCAÇÕES E SERVIÇOS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "79.430.682/0001-22",
+      "nome": "FARMÁCIA E DROGARIA NISSEI S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "80.680.093/0001-81",
+      "nome": "SENIOR SISTEMAS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "81.616.807/0001-55",
+      "nome": "GRANJA FARIA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "82.120.676/0001-83",
+      "nome": "ALMEIDA JUNIOR SHOPPING CENTERS S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "82.981.929/0001-03",
+      "nome": "CIA INDUSTRIAL SCHLOSSER S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "84.684.455/0001-63",
+      "nome": "TIGRE S.A. PARTICIPAÇÕES",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "85.041.333/0001-11",
+      "nome": "PORTO PONTA DO FELIX S/A",
+      "codigos": [],
+      "exercicio": "2024-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "87.043.832/0001-73",
+      "nome": "SEIVA S.A. - FLORESTAS E INDÚSTRIAS",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "so-no-balcao",
+      "detalhe": null
+    },
+    {
+      "cnpj": "87.870.952/0001-44",
+      "nome": "BORRACHAS VIPAL S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "88.613.658/0001-10",
+      "nome": "PETTENATI S.A. INDUSTRIA TEXTIL",
+      "codigos": [],
+      "exercicio": "2026-06-30",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "89.723.993/0001-33",
+      "nome": "CONSTRUTORA SULTEPA S.A. - EM RECUPERAÇÃO JUDICIAL",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "90.400.888/0001-42",
+      "nome": "BCO SANTANDER (BRASIL) S.A.",
+      "codigos": ["SANB11", "SANB3", "SANB4"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "92.702.067/0001-96",
+      "nome": "BANCO DO ESTADO DO RIO GRANDE DO SUL SA",
+      "codigos": ["BRSR3", "BRSR5", "BRSR6"],
+      "exercicio": "2025-12-31",
+      "motivo": "plano-de-banco",
+      "detalhe": "Receitas de Intermediação Financeira"
+    },
+    {
+      "cnpj": "92.715.812/0001-31",
+      "nome": "CPFL TRANSMISSÃO S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "92.802.784/0001-90",
+      "nome": "CIA RIOGRANDENSE DE SANEAMENTO",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    },
+    {
+      "cnpj": "96.298.013/0001-68",
+      "nome": "PACAEMBU CONSTRUTORA S.A.",
+      "codigos": [],
+      "exercicio": "2025-12-31",
+      "motivo": "sem-acao-em-bolsa",
+      "detalhe": null
+    }
+  ]
+}

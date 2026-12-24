@@ -1,6 +1,15 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
+/* NO `shadcn/tailwind.css`, and no `shadcn` in package.json: the package is the
+   CLI, and it was being installed whole for one stylesheet from which no element
+   on this page used a rule. On 2026-12-24 it accounted for 225 of the 675
+   packages in the lockfile. `npx shadcn@latest add` works without it.
+
+   THE TRAP LEFT BEHIND: `add` does not bring that sheet, and a class that came
+   from it matches nothing, in silence. It is where the `data-horizontal:` and
+   `data-vertical:` variants, `no-scrollbar`, `scroll-fade`, `shimmer` and the
+   accordion keyframes live. A component that uses one, such as `tabs`, needs it
+   declared here. */
 
 @custom-variant dark (&:is(.dark *));
 
@@ -146,13 +155,27 @@
   --fundo: #0f1113;
   --superficie: #16191d;
   --tinta: #eef1f4;
+  --tinta-media: #c3cad1;
   --tinta-suave: #9aa3ad;
-  --tinta-fraca: #6b747e;
+  /* 4.97:1 on `--superficie` and 5.33:1 on `--fundo`. It was #6b747e, 3.72:1, on the
+       lines that say where the numbers come from: the smallest text and the faintest. */
+  --tinta-fraca: #808993;
   --linha: #262b31;
   --ensaio: #6fd3b8;
   --baixa: #f0776a;
+  /* THE NAIVE READING, and nothing else on the site: whatever is in this color is a number
+       that nobody here stands by. 9.6:1 on `--fundo`. */
+  --ingenua: #e2b04a;
+  /* THE RECEIPT IS PAPER, and so is the cell it came from: the two light things on the
+       page are the two ends of the same number. Nothing else uses these. */
+  --papel: #f1efe7;
+  --papel-tinta: #1c1f21;
+  --papel-suave: #5a5f61;
+  --papel-linha: #b9b6a9;
+  --papel-ensaio: #0b6a54;
+  --papel-baixa: #a8321f;
   /* ONE MEASURE, TWO USERS: the top bar is this tall, and this is what the
-       table panel subtracts from the screen so as to fit whole underneath it.
+       table and the receipt subtract from the screen so as to fit whole underneath it.
        Two numbers for the same measure would diverge at the first adjustment,
        and the defect would only show up by scrolling — never at build. */
   --altura-cabecalho: 3.25rem;
@@ -163,37 +186,795 @@ body {
   color: var(--tinta);
 }
 
-/* THE TABLE PANEL SCROLLS ON ITS OWN, and the reason is technical before it is
-   a matter of taste: the wrapper needs `overflow-x` for the nine columns to fit
-   on a phone, and an element with `overflow-x: auto` becomes the scroll context
+/* THE BENCH: the table and, when the screen has room, the receipt beside it. The first
+   screen is exactly this, so the glossary starts below the fold and not under a table
+   that would take the whole page. */
+.bancada-tabela {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding-top: 1.25rem;
+}
+.bancada-recibo {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .bancada-tabela {
+    gap: 1.5rem;
+    height: calc(100svh - var(--altura-cabecalho) - 1.5rem);
+    /* A phone on its side is 390px tall, and there the table takes a screen and a half
+       instead of three rows. */
+    min-height: 32rem;
+    padding-top: 1.5rem;
+  }
+}
+@media (min-width: 85rem) {
+  /* Read by `useCabeAoLado`: this is the only place that says from which width on. */
+  :root {
+    --recibo-ao-lado: 1;
+  }
+  .bancada {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23.5rem;
+    gap: 2rem;
+  }
+  /* It hangs from the top bar, which is where it is printed. */
+  .bancada-recibo {
+    display: block;
+    height: calc(100svh - var(--altura-cabecalho));
+    min-height: 33.5rem;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--linha) transparent;
+  }
+}
+
+/* THE TABLE PANEL SCROLLS ON ITS OWN, on every screen but a phone's, and the reason is technical before it is
+   a matter of taste: the wrapper needs `overflow-x` for the columns to fit
+   on a tablet, and an element with `overflow-x: auto` becomes the scroll context
    for whatever is inside it. Measured on 2026-09-08 — with the panel scrolling
    along with the page, the `sticky` head climbed as far as −1083px, which is to
    say it stuck to nothing. Give the panel a height and the head sticks to the
-   top of IT, which is what is wanted.
-
-   The height subtracts the top bar and the margin, so the panel ends inside the
-   first screen instead of pushing the glossary down to the fifth. */
-.painel-tabela {
+   top of IT, which is what is wanted. */
+/* THE FRAME, with what it says about itself on top: a picture of the table is a picture of
+   this, and the reading it is in goes along. */
+.quadro {
+  display: flex;
+  flex-direction: column;
   /* `flex` so the panel takes whatever is left of the first screen when the
-       parent has a defined height, and `max-height` as the floor for when it
-       does not — narrow screens, where the column is the natural layout.
-       `min-height: 0` because without it a flex child refuses to shrink below
-       its own content, and "the content" here is 272 rows. */
+       parent has a defined height. `min-height: 0` because without it a flex child
+       refuses to shrink below its own content, and "the content" here is over three
+       hundred rows. */
   flex: 1 1 auto;
   min-height: 0;
-  max-height: calc(100svh - var(--altura-cabecalho) - 6rem);
+  /* `clip`, and not `hidden`: it cuts the corners the same way and does not become what the
+       head sticks to, which on a phone is the page. */
+  overflow: clip;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  /* The layers of the table are counted in here, and never against the bar of the site. */
+  isolation: isolate;
+}
+.moldura {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.painel-tabela {
+  flex: 1 1 auto;
+  min-width: 0;
   overflow: auto;
+  /* Walking with the arrows brings the focused number out from under the head and from
+       under the first column, and not only into the panel. */
+  scroll-padding: 4.75rem 0.5rem 3rem var(--coluna-da-companhia);
+}
+/* THERE IS MORE TO THE SIDE: a shadow over the last column while there is something to
+   scroll to, and a line under the first one once it has left its place. */
+.moldura::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 3.5rem;
+  background: linear-gradient(to right, transparent, var(--fundo));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+.moldura[data-mais]::after {
+  opacity: 0.92;
+}
+.moldura[data-andou] .tabela :is(th, td):first-child {
+  border-right-color: var(--linha);
 }
 
-/* THE TABLE HEAD STICKS, and it is not decoration: there are 272 rows and nine
-   columns of numbers. Without this, scrolling three screens leaves the reader
-   with no idea which column they are reading — and a table of indicators whose
-   header has been lost is a table of numbers without meaning. */
-.tabela-cabeca th {
+/* HOW TO WALK THROUGH THE NUMBERS, said when it is of use: to whoever got to one with the
+   keyboard. The focused row stops above it, by the `scroll-padding` of the panel. */
+.dica {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--linha);
+  background: var(--superficie);
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  visibility: hidden;
+}
+.moldura:has(.numero:focus-visible) .dica {
+  visibility: visible;
+}
+
+.tabela {
+  --coluna-da-companhia: 16rem;
+  width: 100%;
+  min-width: 60rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  /* `fixed`: with the widths following the content, every new order moved the columns a
+       few pixels to the side, under the eyes of whoever was reading one. */
+  table-layout: fixed;
+  /* `separate`, and not `collapse`: a collapsed border belongs to the table and stays
+       behind when the head sticks. */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.painel-tabela {
+  --coluna-da-companhia: 16rem;
+}
+.tabela :is(th, td) {
+  padding: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--linha) 65%, transparent);
+  font-weight: 400;
+}
+.tabela tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+/* THE HEAD AND THE COMPANY STICK, and it is not decoration: there are over three hundred
+   rows and seven columns of numbers. Without the first, scrolling three screens leaves
+   the reader with no idea which column they are reading; without the second, scrolling
+   to the side leaves a number that is nobody's. */
+.tabela thead th {
+  position: sticky;
+  top: 0;
+  /* Over the rows on their way to another place, which go up to 1. */
+  z-index: 2;
+  background: var(--fundo);
+  border-bottom-color: var(--linha);
+  vertical-align: bottom;
+}
+.tabela :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  width: var(--coluna-da-companhia);
+  background: var(--fundo);
+  border-right: 1px solid transparent;
+  text-align: left;
+}
+.tabela thead th:first-child {
+  z-index: 3;
+}
+
+/* SORTING IS A BUTTON the size of the head cell: it is reached with Tab, pressed with
+   Enter, and found by a thumb. The active column gets the arrow and the full ink, two
+   cues for the same piece of information, because color on its own is no use to whoever
+   cannot tell it apart. */
+.tabela thead button {
+  position: relative;
+  display: flex;
+  /* On the line above the numbers, whether the name takes one line or three. */
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem 0.5rem 0;
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  text-align: inherit;
+}
+.tabela thead th {
+  text-align: right;
+}
+.tabela thead button:hover,
+.tabela thead [aria-sort$='ending'] button {
+  color: var(--tinta);
+}
+/* In the margin, so that the name of the column ends where its numbers end, with the arrow
+   and without it. */
+.seta {
+  position: absolute;
+  right: 0.0625rem;
+  bottom: 0.5rem;
+  color: var(--ensaio);
+}
+.tabela thead th:first-child button {
+  justify-content: flex-start;
+  padding-left: 0.75rem;
+}
+.tabela thead th:first-child .seta {
+  position: static;
+  margin-left: 0.25rem;
+}
+
+.tabela tbody th {
+  padding: 0.5rem 0.75rem;
+}
+.linha-nome {
+  display: block;
+  color: var(--tinta);
+  font-size: 0.8125rem;
+  /* WHOLE PIXELS, here and in every line of a row. With 1.3 a row was 52.08px tall, and
+     after the rows move the browser rounds the first column, that sticks, and the others
+     apart: the rule under one row in seven went missing on half of the table. */
+  line-height: 1.0625rem;
+}
+/* They cross each other on the way to a new order, and a row with no background would be
+   two names in one line. */
+.tabela tbody tr {
+  background: var(--fundo);
+}
+/* THE POSITION IN THE RANKING, counted by the stylesheet over the rows that are in it: a
+   number written by the page would be every row drawn again at every new order. Outside a
+   ranking, and by name there is none, nobody gets one. */
+.tabela tbody {
+  counter-reset: lugar;
+}
+.tabela tbody tr:not([data-sem-lugar]) {
+  counter-increment: lugar;
+}
+@media (min-width: 40rem) {
+  .tabela tbody th {
+    padding-left: 2.5rem;
+  }
+  .tabela tbody tr:not([data-sem-lugar]) th::before {
+    content: counter(lugar) / '';
+    position: absolute;
+    left: 0;
+    width: 1.75rem;
+    color: var(--tinta-fraca);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: right;
+  }
+  /* With a filter on, what is on the screen is not what the place is counted over. */
+  .tabela tbody tr:not([data-sem-lugar]) th[data-lugar]::before {
+    content: attr(data-lugar) / '';
+  }
+}
+.linha-notas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.625rem;
+  margin-top: 0.125rem;
+  color: var(--tinta-suave);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.linha-codigos {
+  color: var(--ensaio);
+}
+
+/* A NUMBER OPENS ITS RECEIPT, and the open one is a piece of the same paper. */
+.tabela td {
+  color: var(--tinta-media);
+  text-align: right;
+  white-space: nowrap;
+}
+.numero {
+  display: block;
+  margin: 0 0.125rem;
+  padding: 0.5rem;
+  line-height: 1.25rem;
+  border-radius: 0.25rem;
+}
+.numero:hover {
+  background: var(--superficie);
+  box-shadow: inset 0 0 0 1px var(--linha);
+  color: var(--tinta);
+}
+/* THE TWO READINGS, side by side in every cell. The frame says which one is on, and from
+   here down it is only that: the number the formula gives loses its stroke, and everything
+   the check wrote leaves the screen. */
+.riscado {
+  position: relative;
+  display: inline-block;
+  color: var(--tinta-suave);
+}
+.riscado::after {
+  content: '';
+  position: absolute;
+  inset: 52% -0.1875rem auto;
+  border-top: 1.5px solid var(--baixa);
+  transform-origin: left;
+  transition: transform 200ms calc(var(--n, 0) * 30ms) ease-out;
+}
+.riscado + .so-conferida {
+  display: block;
+}
+.linha-ingenua {
+  display: none;
+  color: var(--ingenua);
+}
+[data-leitura='ingenua'] .riscado {
+  color: inherit;
+}
+[data-leitura='ingenua'] .riscado-negativo {
+  color: var(--baixa);
+}
+[data-leitura='ingenua'] .riscado::after {
+  transform: scaleX(0);
+  transition: none;
+}
+.quadro[data-leitura='ingenua'] .so-conferida,
+[data-ordem='ingenua'] .linha-aviso {
+  display: none;
+}
+[data-ordem='ingenua'] .linha-ingenua {
+  display: inline;
+}
+/* Between the strokes and the new order, each reason comes in after its stroke. */
+[data-leitura='conferida'][data-ordem='ingenua'] .riscado + .so-conferida {
+  animation: surgir 200ms calc(var(--n, 0) * 30ms + 90ms) both;
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+.sem-numero,
+.outros-anos {
+  color: var(--tinta-suave);
+  font-size: 0.75rem;
+  /* Under a number it makes 52px, like the name and the code on the other end of the row. */
+  line-height: 0.9375rem;
+}
+.sem-numero {
+  white-space: normal;
+}
+/* Hung in the margin, so that a marked number ends where the others end. */
+.valor {
+  position: relative;
+}
+.marca {
+  position: absolute;
+  left: 100%;
+}
+.outros-anos {
+  display: block;
+}
+.numero[aria-current] {
+  --baixa: var(--papel-baixa);
+  --tinta-suave: var(--papel-suave);
+  background: var(--papel);
+  box-shadow: none;
+  color: var(--papel-tinta);
+}
+@media (min-width: 85rem) {
+  .numero-exemplo {
+    --baixa: var(--papel-baixa);
+    --tinta-suave: var(--papel-suave);
+    background: var(--papel);
+    box-shadow: none;
+    color: var(--papel-tinta);
+  }
+}
+
+/* ON A PHONE IT SCROLLS WITH THE PAGE. As a box of its own it was taller than what was left
+   of the screen, and every swipe that began on it moved the box: the glossary, the list of
+   who was left out and the files could only be reached by whoever put the thumb above it.
+   There the columns fit, so nothing has to scroll sideways, and the head sticks to the page,
+   under the bar. The page is short because the first rows come alone: `PRIMEIRAS`, in the
+   table, and the button that brings the others. */
+.mostrar {
+  display: none;
+}
+@media (max-width: 39.99rem) {
+  html {
+    /* The bar and the head of the table, three lines tall in Portuguese, for the row the
+       focus goes to. */
+    scroll-padding-top: calc(var(--altura-cabecalho) + 4.75rem);
+  }
+  .quadro,
+  .moldura {
+    display: block;
+  }
+  .painel-tabela {
+    overflow: visible;
+  }
+  .tabela thead th {
+    top: var(--altura-cabecalho);
+  }
+  /* The end of the table can be far below the screen. */
+  .dica {
+    position: fixed;
+    z-index: 4;
+  }
+}
+@media (max-width: 39.99rem) and (scripting: enabled) {
+  .mostrar {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border-top: 1px solid var(--linha);
+    color: var(--ensaio);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .quadro:has([data-inteira]) .mostrar {
+    display: none;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .tabela,
+  .painel-tabela {
+    /* So that "exercício até 31/03/2026" takes one line, and five companies fit. */
+    --coluna-da-companhia: 48%;
+  }
+  .bancada-tabela {
+    padding-top: 1rem;
+  }
+  .tabela {
+    min-width: 0;
+  }
+  .numero {
+    min-height: 2.75rem;
+    align-content: center;
+  }
+  /* With no mouse there is no hover to say that it opens. */
+  .numero .valor,
+  [data-leitura='ingenua'] .riscado {
+    text-decoration: underline dotted color-mix(in oklab, currentColor 45%, transparent);
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* The narrowest phones. "62.343,8%" struck out, with the stroke past its ends, takes 74px,
+   and a "†" hangs 8px outside of its number: at 320 they went past the frame, and the table
+   seemed to have more to the side. */
+@media (max-width: 24rem) {
+  .tabela,
+  .painel-tabela {
+    --coluna-da-companhia: 42%;
+  }
+  .numero {
+    margin: 0;
+    padding: 0.5rem 0.625rem 0.5rem 0.25rem;
+  }
+}
+
+/* THE FOCUS, the same everywhere: a ring outside the thing, in a color that is on both
+   the dark page and the paper at more than 3:1. */
+:focus-visible {
+  outline: 2px solid var(--ensaio);
+  outline-offset: 2px;
+}
+.painel-tabela:focus-visible,
+.tabela :focus-visible {
+  outline-offset: -2px;
+}
+.papel :focus-visible {
+  outline-color: var(--papel-ensaio);
+}
+.numero[aria-current]:focus-visible {
+  outline-color: var(--papel-ensaio);
+}
+
+/* THE SWITCH: the one solid thing on the page besides the paper, because it is the one that
+   changes what all the others say. */
+.chave {
+  position: relative;
+  display: flex;
+  flex: none;
+  padding: 0.1875rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.5rem;
+  background: var(--superficie);
+}
+.chave::before {
+  content: '';
+  position: absolute;
+  inset: 0.1875rem 50% 0.1875rem 0.1875rem;
+  border-radius: 0.3125rem;
+  background: var(--ingenua);
+  transition:
+    transform 180ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    background-color 180ms;
+}
+.chave:has([data-qual='conferida'] :checked)::before {
+  background: var(--ensaio);
+  transform: translateX(100%);
+}
+.chave label {
+  position: relative;
+  display: grid;
+  width: 5.5rem;
+  /* 44px with the border and the padding around it. */
+  min-height: 2.25rem;
+  place-items: center;
+  color: var(--tinta-suave);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 120ms;
+}
+.chave:disabled label {
+  cursor: default;
+}
+.chave:enabled label:hover {
+  color: var(--tinta);
+}
+.chave label:has(:checked),
+.chave:enabled label:has(:checked) {
+  color: var(--fundo);
+}
+.chave:has(:focus-visible) {
+  outline: 2px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+.faixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--linha);
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+.convite,
+.de-fora-link,
+.numero-no-texto {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.convite {
+  color: var(--ingenua);
+}
+.convite:hover {
+  color: var(--tinta);
+}
+.numero-no-texto {
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted color-mix(in oklab, currentColor 45%, transparent);
+}
+.numero-no-texto:hover {
+  text-decoration-color: currentColor;
+}
+/* WHO WAS LOOKED FOR AND IS NOT HERE, under what was found. */
+.de-fora {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem 0.75rem 1rem;
+  border-top: 1px solid var(--linha);
+  color: var(--tinta-suave);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+.de-fora-titulo {
+  color: var(--tinta);
+  font-weight: 600;
+}
+.de-fora [lang] {
+  color: var(--tinta);
+}
+.papel .linha-codigos {
+  color: inherit;
+}
+/* One line of text, that breaks where it has to: the title of the list and its items. */
+.caidos ul {
+  display: inline;
+}
+.caidos li {
+  display: inline-block;
+  margin-right: 0.75rem;
+}
+.caidos > span {
+  margin-right: 0.375rem;
+}
+.caidos s {
+  text-decoration-color: var(--baixa);
+  text-decoration-thickness: 1.5px;
+  font-variant-numeric: tabular-nums;
+}
+.caidos a > span {
+  color: var(--ensaio);
+}
+.caidos a:hover {
+  color: var(--tinta);
+}
+/* THE NAIVE FRAME CANNOT BE TAKEN FOR THE OTHER: the color, the tape along the top and the
+   sentence, and on each row the words that say it. */
+.quadro[data-leitura='ingenua'] {
+  border-color: var(--ingenua);
+}
+[data-leitura='ingenua'] .faixa {
+  position: relative;
+  padding-top: 0.875rem;
+  border-color: color-mix(in oklab, var(--ingenua) 45%, var(--linha));
+  background: color-mix(in oklab, var(--ingenua) 9%, var(--fundo));
+  color: var(--ingenua);
+}
+[data-leitura='ingenua'] .faixa::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.375rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ingenua) 0 0.4375rem,
+    var(--fundo) 0.4375rem 0.875rem
+  );
+}
+
+.campo-busca {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--linha);
+  border-radius: 0.375rem;
+  background: var(--superficie);
+  /* 16px: below that, an iPhone zooms the page in when the field takes the focus. */
+  font-size: 1rem;
+}
+.campo-busca::placeholder {
+  color: var(--tinta-fraca);
+}
+@media (min-width: 40rem) {
+  .campo-busca {
+    font-size: 0.875rem;
+  }
+}
+
+/* THE PICKER OF THE PHONE: all six at once, because a list that scrolls to the side hides
+   the ones that matter most to whoever does not know them yet. */
+.escolha {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  border-radius: 0.375rem;
+  background: var(--linha);
+}
+.escolha label {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  background: var(--fundo);
+  color: var(--tinta-suave);
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+.escolha label:has(:checked) {
+  background: color-mix(in oklab, var(--ensaio) 16%, var(--fundo));
+  color: var(--tinta);
+}
+.escolha label:has(:focus-visible) {
+  outline: 2px solid var(--ensaio);
+  outline-offset: -2px;
+}
+@media (min-width: 40rem) {
+  .escolha {
+    display: none;
+  }
+}
+
+/* ── the receipt ─────────────────────────────────────────────────────────── */
+
+.papel {
+  padding: 0 1.375rem 1.875rem;
+  background: var(--papel);
+  color: var(--papel-tinta);
+  /* Torn off at the bottom: teeth of 5px, cut out of the sheet and not drawn on it. */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 10px 100%;
+}
+/* It stays in sight in a receipt longer than the screen: the way out is here. */
+.papel-topo {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--fundo);
+  display: flex;
+  height: 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--papel);
+  font-size: 0.8125rem;
+}
+.papel-marca {
+  width: 1.125rem;
+  height: 1.125rem;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+.papel-fechar {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 -0.875rem 0 auto;
+  place-items: center;
+}
+.papel-parte {
+  margin-top: 1.125rem;
+  padding-top: 1.125rem;
+  border-top: 1px dashed var(--papel-linha);
+}
+.papel-total {
+  margin-top: 0.875rem;
+  padding-top: 0.625rem;
+  border-top: 3px double var(--papel-tinta);
+}
+.papel-valor {
+  font-size: 2.375rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.papel-link {
+  color: var(--papel-ensaio);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.papel-botao {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: baseline;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.75rem;
+  border: 1px solid var(--papel-tinta);
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+}
+.papel-botao:hover {
+  background: var(--papel-tinta);
+  color: var(--papel);
+}
+
+/* IT COMES OUT IN STEPS, a line at a time, as from a till. It is the only movement on the
+   page, and it says where the receipt came from. */
+.impressora {
+  animation: imprimir 480ms steps(16);
+}
+@keyframes imprimir {
+  from {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impressora {
+    animation: none;
+  }
+  .moldura::after,
+  .riscado::after,
+  .chave::before,
+  .chave label {
+    transition: none;
+  }
+}
+
+.caixa {
+  width: min(24rem, 100vw - 1.5rem);
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden auto;
+  padding: 0 0 1.5rem;
+  background: none;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+.caixa::backdrop {
+  background: rgb(6 7 8 / 0.78);
+}
+html:has(.caixa[open]) {
+  overflow: hidden;
 }
 
 /* THE SITE HEADER sticks too, because the brand mark is the only point of
@@ -201,24 +982,8 @@ body {
 .cabecalho-fixo {
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: 3;
   height: var(--altura-cabecalho);
-  background: color-mix(in oklab, var(--fundo) 88%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--fundo);
   border-bottom: 1px solid var(--linha);
-}
-
-.linha-companhia:hover {
-  background: var(--superficie);
-}
-
-/* Sorting: the arrow appears only on the active column, and the active column
-   gets the full ink. Two cues for the same piece of information, because color
-   on its own is no use to whoever cannot tell it apart. */
-.ordenavel {
-  cursor: pointer;
-  user-select: none;
-}
-.ordenavel:hover {
-  color: var(--tinta);
 }

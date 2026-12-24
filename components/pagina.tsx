@@ -1,13 +1,23 @@
 import type { ReactNode } from 'react'
 
 import { Cabecalho } from '@/components/cabecalho'
-import { Companhias, Glossario } from '@/components/companhias'
-import { linkWhatsapp, site, type Contato } from '@/conteudo/carregar'
+import { Companhias } from '@/components/companhias'
+import { Glossario } from '@/components/glossario'
+import { linkWhatsapp, naPasta, sites, type Contato, type Idioma } from '@/conteudo/carregar'
+import { companhias } from '@/conteudo/dados'
+import { glossarios } from '@/conteudo/indicadores'
+import recibos from '@/conteudo/recibos.json'
+import { formatosDe } from '@/lib/formatos'
+import { enderecoDoRecibo, type Registro } from '@/lib/recibo'
+import { abertura, manchete } from '@/lib/tabela'
 
 /**
+ * THE PAGE, once, for the two languages. `app/(pt)/page.tsx` and `app/en/page.tsx` only
+ * say which one.
+ *
  * NO CONTENT LITERAL INSIDE. Every visible text is an `{expression}` read from
- * `conteudo/site.json`; what is left in the `.tsx` is structure and Tailwind
- * classes.
+ * `conteudo/site.json` or from its translation; what is left in the `.tsx` is structure
+ * and Tailwind classes.
  *
  * ─────────────────────────────────────────────────────────────────────────
  * THE ORDER OF THE PAGE IS THE DESIGN DECISION, and it changed on 2026-09-08.
@@ -81,32 +91,68 @@ const CONTATOS = {
   // lying that it is code.
 } satisfies { [Bloco in keyof Contato]: (contato: Contato) => ReactNode }
 
-export default function Pagina() {
+/**
+ * The receipt already printed when the page opens, on a screen with room for it: the one of
+ * the headline, so that the sentence has its proof next to it. When the data gives no
+ * headline, the biggest company with a return struck out, or the first one of the table.
+ *
+ * Its lines go in the HTML; the others are only asked for when somebody opens one.
+ */
+const RETORNO = 'retornoSobrePatrimonio'
+const ACHADO = manchete(companhias)
+const EXEMPLO =
+  ACHADO?.campea ??
+  companhias.find((c) => c.indicadores[RETORNO].ingenuo !== undefined) ??
+  companhias[0]
+const PRIMEIRO = {
+  cnpj: EXEMPLO.cnpj,
+  coluna: RETORNO,
+  registro: (recibos.recibos as Record<string, Registro>)[EXEMPLO.cnpj],
+}
+
+export function Pagina({ idioma }: { idioma: Idioma }) {
+  const site = sites[idioma]
+  const glossario = glossarios[idioma]
+  const f = formatosDe(site.meta.idioma, glossario.grandezas)
+  const { titulo, subtitulo } = abertura(companhias, glossario, site.home, f)
+  // The number of the headline opens its receipt, like all the others: on a phone, where
+  // there is no paper beside the table, that is where the proof is.
+  const retorno = ACHADO && f.indicador(ACHADO.retorno, 'porcento')
+  const [antes, depois] = retorno ? subtitulo.split(retorno) : [subtitulo]
   return (
     <>
-      <Cabecalho />
+      <Cabecalho idioma={idioma} />
 
-      <main className="mx-auto flex min-h-svh max-w-[92rem] flex-col gap-14 px-6 pt-6 pb-24">
+      <main className="mx-auto flex min-h-svh max-w-[100rem] flex-col gap-14 px-4 pb-24 sm:px-6">
         {/* THE INTRODUCTION AND THE TABLE ARE A SINGLE BLOCK, with the short
             spacing between them — the wide spacing separates sections, and
             there are no two sections here: there is one sentence saying what
             you are about to see, and what you are about to see. Every extra
             paragraph up here is one row of the table pushed off the first
             screen. */}
-        <div className="flex min-h-0 flex-col gap-6 sm:h-[calc(100svh-var(--altura-cabecalho)-3rem)]">
-          <section className="flex flex-col gap-3">
-            <h1 className="max-w-3xl text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">
-              {site.home.titulo}
+        <Companhias
+          idioma={site.meta.idioma}
+          textos={glossario}
+          marca={naPasta('/marca.svg')}
+          primeiro={PRIMEIRO}
+        >
+          <section className="flex flex-col gap-2 sm:gap-3">
+            <h1 className="max-w-3xl text-2xl leading-tight font-semibold tracking-tight text-balance sm:text-3xl">
+              {titulo}
             </h1>
-            <p className="max-w-3xl text-sm leading-relaxed text-[var(--tinta-suave)]">
-              {site.home.subtitulo}
+            <p className="max-w-3xl text-sm leading-relaxed text-pretty text-[var(--tinta-suave)]">
+              {antes}
+              {ACHADO && depois !== undefined && (
+                <a href={enderecoDoRecibo(ACHADO.campea, RETORNO)} className="numero-no-texto">
+                  {retorno}
+                </a>
+              )}
+              {depois}
             </p>
           </section>
+        </Companhias>
 
-          <Companhias />
-        </div>
-
-        <Glossario />
+        <Glossario idioma={site.meta.idioma} textos={glossario} />
 
         <ul className="grid gap-6 border-t border-[var(--linha)] pt-10 sm:grid-cols-3">
           {site.home.destaques.map((destaque) => (
@@ -118,7 +164,16 @@ export default function Pagina() {
         </ul>
 
         <footer className="mt-auto flex flex-col gap-1 border-t border-[var(--linha)] pt-8 text-sm text-[var(--tinta-fraca)]">
-          <p>{site.identidade.nome}</p>
+          <p>
+            {site.identidade.nome}
+            {' · '}
+            <a
+              href={site.meta.repositorio}
+              className="underline decoration-[var(--linha)] underline-offset-4 hover:text-[var(--tinta)] hover:decoration-current"
+            >
+              {site.navegacao.codigo}
+            </a>
+          </p>
           {Object.entries(CONTATOS).map(([bloco, montar]) => {
             const linha = montar(site.identidade)
             // An absent block returns `null` and does not become an empty
