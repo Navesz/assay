@@ -58,7 +58,6 @@ export const formaDoGlossario = objeto({
     foraDaConta: linha,
     contaRecusada: linha,
     documento: linha,
-    versao: linha,
     recebido: linha,
     baixar: linha,
     formato: linha,

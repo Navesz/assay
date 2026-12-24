@@ -50,9 +50,8 @@
     "taxa": "por ano, em {anos} anos",
     "foraDaConta": "fora da conta",
     "contaRecusada": "A conta daria",
-    "documento": "documento",
-    "versao": "versão {versao}",
-    "recebido": "Recebido pela CVM em {data}",
+    "documento": "documento CVM",
+    "recebido": "Versão {versao}, recebida em {data}",
     "baixar": "Baixar",
     "formato": "ZIP",
     "copiar": "Copiar o link deste recibo",
@@ -105,7 +104,7 @@
       {
         "chave": "patrimonio-negativo",
         "curto": "PL negativo",
-        "texto": "A companhia deve mais do que tem. Prejuízo dividido por patrimônio negativo dá retorno positivo, e as maiores perdas virariam os melhores retornos da tabela."
+        "texto": "A companhia deve mais do que tem. Prejuízo dividido por patrimônio negativo dá retorno positivo, e as maiores perdas virariam os melhores retornos da tabela. A alavancagem sairia abaixo de zero, como se ela não devesse nada."
       },
       {
         "chave": "patrimonio-zero",

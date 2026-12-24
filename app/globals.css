@@ -352,7 +352,10 @@ body {
    cannot tell it apart. */
 .tabela thead button {
   position: relative;
-  display: block;
+  display: flex;
+  /* On the line above the numbers, whether the name takes one line or three. */
+  align-items: flex-end;
+  justify-content: flex-end;
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
@@ -375,6 +378,9 @@ body {
   right: 0.0625rem;
   bottom: 0.5rem;
   color: var(--ensaio);
+}
+.tabela thead th:first-child button {
+  justify-content: flex-start;
 }
 .tabela thead th:first-child .seta {
   position: static;

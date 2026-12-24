@@ -292,11 +292,9 @@ function Documento({
       <p className="text-[13px] leading-relaxed first-letter:uppercase">
         {varios && `${e.refer.slice(0, 4)}: `}
         {r.documento} <span className="font-mono">{e.documento}</span>
-        {', '}
-        {preencher(r.versao, { versao: e.versao })}
         <br />
         <span className="text-[var(--papel-suave)]">
-          {preencher(r.recebido, { data: f.data(e.recebidaEm) })}
+          {preencher(r.recebido, { versao: e.versao, data: f.data(e.recebidaEm) })}
         </span>
       </p>
       <a href={enderecoDaEntrega(e.documento)} className="papel-botao" rel="noopener">

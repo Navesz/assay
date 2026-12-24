@@ -302,8 +302,8 @@ naAba(
       await aba.tecla(tecla, modificador)
       if (chega) assert.equal(await aba.rodar(focoEm), chega, tecla)
     }
-    // The focused number is out from under the head and the first column: its corners are
-    // its own, and not of something drawn on top.
+    // Row by row, up and down a whole screen, the focused number comes out from under the
+    // head and from over the hint: its corners are its own, and not of something on top.
     const descoberto = () => {
       const { left, right, top, bottom } = document.activeElement.getBoundingClientRect()
       return [
@@ -311,10 +311,13 @@ naAba(
         [right - 4, bottom - 4],
       ].every((canto) => document.activeElement.contains(document.elementFromPoint(...canto)))
     }
-    await aba.tecla('End', 2)
-    for (let n = 0; n < 3; n++) {
-      await aba.tecla('PageUp')
-      assert.ok(await aba.rodar(descoberto), `PageUp ${n + 1}`)
+    await aba.tecla('PageDown')
+    await aba.tecla('PageDown')
+    for (const tecla of ['ArrowUp', 'ArrowDown']) {
+      for (let n = 0; n < 16; n++) {
+        await aba.tecla(tecla)
+        assert.ok(await aba.rodar(descoberto), `${tecla} ${n + 1}`)
+      }
     }
 
     // How to do it is said to whoever is doing it, and only then.
@@ -332,7 +335,7 @@ naAba(
     assert.equal(await aba.rodar(focoEm), '#PETR3/margemLiquida')
     // One stop for two thousand links: the next Tab leaves the table, and then gets to the paper.
     await aba.tecla('Tab')
-    assert.equal(await aba.rodar(() => document.activeElement.closest('.tabela')), null)
+    assert.ok(await aba.rodar(() => !document.activeElement.closest('.tabela')))
     assert.equal(await aba.rodar(dica), 'hidden')
     await aba.tecla('Tab')
     assert.ok(await aba.rodar(() => document.activeElement.closest('.papel') !== null))

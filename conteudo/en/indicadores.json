@@ -50,9 +50,8 @@
     "taxa": "a year, over {anos} years",
     "foraDaConta": "not in the sum",
     "contaRecusada": "The sum would give",
-    "documento": "filing",
-    "versao": "version {versao}",
-    "recebido": "Received by the CVM on {data}",
+    "documento": "CVM filing",
+    "recebido": "Version {versao}, received {data}",
     "baixar": "Download",
     "formato": "ZIP",
     "copiar": "Copy the link to this receipt",
@@ -99,7 +98,7 @@
       {
         "chave": "patrimonio-negativo",
         "curto": "negative equity",
-        "texto": "The company owes more than it has. A loss divided by negative equity gives a positive return, and the biggest losses would become the best returns in the table."
+        "texto": "The company owes more than it has. A loss divided by negative equity gives a positive return, and the biggest losses would become the best returns in the table. Leverage would come out below zero, as if it owed nothing."
       },
       {
         "chave": "patrimonio-zero",
