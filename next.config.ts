@@ -29,6 +29,17 @@ const nextConfig: NextConfig = {
     // Without this line the build fails the moment it meets an <Image>.
     unoptimized: true,
   },
+
+  experimental: {
+    // Two reasons, both from Next 16.5's own documentation of this option. On, the
+    // default: when an advisory comes out, `next build` run by a coding agent
+    // STOPS and asks for the upgrade, so `npm run verificar` would give one answer
+    // here and another in CI. And `next dev` writes into AGENTS.md a block telling
+    // the agent to follow whatever the CLI prints, in the file where the rules of
+    // this project live. Whoever announces a version here is Dependabot, in a pull
+    // request, which has to pass the gate.
+    agentUpgrade: false,
+  },
 }
 
 export default nextConfig
